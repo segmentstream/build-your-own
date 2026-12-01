@@ -241,6 +241,29 @@ below are minor units.
   unchanged, and the next issued invoice prints the new address. Clear the company's
   `legalName`, then issue: refused, naming the missing field.
 
+## Invoice artifacts and delivery
+
+### 28. Issuing and producing an invoice are distinct, recoverable steps
+
+- **Why**: a saved ledger entry or editable document is not the invoice a customer receives.
+- **Test**: a draft with no number shows a trusted confirmation; cancellation leaves
+  its number and recognition empty. Confirm once, inject a print failure, then retry
+  printing. Expect one invoice number and one recognition journal, and a downloadable
+  invoice-owned PDF. Inspect its actual text and rendered pages: correct seller and
+  bill-to snapshots, full lines, totals, currency, no clipped text or draft label.
+  Repeating the request returns the same artifact identity under the freeze policy.
+
+### 29. An invoice's amount, current balance and delivery each have their own evidence
+
+- **Why**: a positive total does not mean unpaid; a ledger's base currency does not
+  change an invoice's currency; printing does not prove delivery.
+- **Test**: issue a USD invoice in a GBP book, settle it, then print. The invoice
+  retains its USD total, shows a dated zero due and no payment request. A partially
+  paid case shows the remaining amount. A draft is visibly marked and has no number.
+  Fail attachment delivery: no "sent" claim or receipt is recorded. Retry using the
+  original delivery identity, without another invoice or posting. A caller without
+  finance access cannot retrieve the PDF via the UI, agent or storage grant.
+
 ## Tests for the optional bookkeeping extensions
 
 - **A bank movement can claim an existing posting once.** Import two statement

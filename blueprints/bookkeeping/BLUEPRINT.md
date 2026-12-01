@@ -277,6 +277,37 @@ exactly to the converted total.
 
 ### Sales invoices
 
+An invoice record and its recognition journal are not the customer-facing invoice.
+The standard build completes the whole path: draft, review, issue, produce a
+PDF, retrieve that PDF, and deliver it through the channel the member requested.
+An editable document editor, journal link or confirmation that a record exists
+does not complete a request for an invoice or PDF.
+
+Add an invoice-owned `pdf` blob, content hash and print timestamp. Preview a draft
+with a visible draft label and no official number. The issue confirmation must
+work while the number is empty: build its trusted summary from the seller,
+customer, date and document-currency total, never a fake number. Only successful
+issue consumes the series number. Print from the issued seller/bill-to snapshots,
+immutable lines, totals and payment instructions. Tax wording comes from verified
+tax configuration, never an invented exemption. Preserve the invoice currency;
+the ledger's base currency belongs to the posting, not the invoice total.
+
+Printing after issue is independently retryable and must never issue or post
+again. Store the PDF before reporting it ready. Freeze the issued artifact;
+keep later editions with their identity if the chosen policy permits regenerated
+payment statements. A balance printed on it is explicitly dated; the app shows
+the current balance from the ledger. For a settled invoice printed after payment,
+show zero due and omit payment instructions without changing its positive total.
+Keep a failed PDF as a recoverable print failure, not a failed issue.
+
+Expose preview and print actions plus authenticated retrieval of the invoice's
+own PDF to the app and agent. Attaching it to the current chat and sending it to
+the customer are separate operations, each using the member's permissions and
+the intended audience. Verify the delivery receipt and keep its ID before saying
+"sent". Customer email requires a configured sender and explicit recipient/content
+approval; a read-only mailbox connection cannot send. If email is excluded or
+awaits setup, record that dependency and provide the supported download/chat path.
+
 | Action | Who | Checks and effect |
 | --- | --- | --- |
 | `sales_invoice.draft`, `updateDraft` | bookkeeper | Customer, currency, date, due days, lines; tax computed per line from its rate. Repeated `key` returns the draft. |
@@ -448,6 +479,32 @@ the question and is not permission to post.
 
 ## 9. Build order
 
+Before implementation, make a completion matrix in `BLUEPRINTS.md`. For every
+row below, record **included**, **explicitly excluded**, or **blocked on a named
+dependency**, followed by the action, discoverable screen, artifact/delivery
+where applicable, permissions, and verification evidence. An entity alone does
+not count as a completed workflow. Do not label a build "complete accounting"
+while an included row has no usable path or a dependency is hidden.
+
+| Area | Acceptance outcome |
+| --- | --- |
+| Legal entities and setup | Own companies, books, chart, opening balances, document series, tax and payment details |
+| General ledger | Draft/post/reverse, balanced entries, audit trail, lock dates and idempotency |
+| Receivables | Create/edit draft, confirmation without a number, issue, readable invoice page, preview/PDF, requested delivery, payments and credits |
+| Payables and expenses | Receive the original, review/coding, approve, payable balance, payment, evidence retrieval and duplicate control |
+| Bank and cash | Record payments; if feeds are included, import, matching, ambiguous review and reconciliation without duplicate postings |
+| Currency and tax | Document versus base currency, missing-rate refusal, rounding, configured tax treatment and reporting |
+| Fixed assets and period allocation | Depreciation/disposal; prepayments/accruals where selected, explicit plan approval, retries and locked-period behavior |
+| Close and reports | Trial balance, general ledger, profit and loss, balance sheet, ageing, export, close/reopen |
+| Documents and access | Correct artifact/version, least-privilege reads and writes, restricted evidence, current member's source access when enabled |
+| Agent and recovery | Capability discovery, verified links/results, unavailable versus absent function, feedback receipt and recovery after failed print/delivery |
+| Migration and operations | Reconciled opening/import totals, cutover ownership, scheduled work, failed-run visibility and version compatibility checks |
+
+Payroll, inventory, statutory filings, consolidation and jurisdiction-specific
+tax reports are not silently implied. Resolve them against the interview and
+variations, mark exclusions, and name extensions required for the agreed scope.
+Do the same for email delivery and bank feeds rather than assuming they exist.
+
 1. Build the foundation, with `isOwn`, `registeredAddress` and `company.setOwn`.
    Check: a Company and a Contact exist, and an admin marks Northwind as own.
 2. `Book` with its `company`, `LedgerAccount`, `Journal`, `JournalLine` and the
@@ -463,6 +520,13 @@ the question and is not permission to post.
 5. `TaxRate`, `PaymentInstruction`, sales invoices, `recordPayment`, `allocate`,
    `book.ageing`. Check: issue, part-pay and age a seed invoice, and see Northwind's
    legal name and address on it; void refuses while it is part-paid.
+   Exercise the entire invoice path with invented records, as the target finance
+   role: create and edit a draft, preview it, cancel and then approve its issue
+   card, open the invoice page, print/download the actual PDF, and verify currency,
+   parties, lines and totals in the PDF bytes. Retry print without another journal
+   or number. Check paid, partial, credit-note, long-description and unauthorized
+   cases. Verify a requested attachment/delivery in an isolated test destination;
+   a successful print does not prove successful delivery.
 6. Documents, bills, expenses, evidence status and `book.missingEvidence`. Check: an
    expense without a receipt shows `missing`; attaching one makes it `complete`.
 7. `FixedAsset`, depreciation, disposal, `book.revalue` and `monthEndClose`. Check:

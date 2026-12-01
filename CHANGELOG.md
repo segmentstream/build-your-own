@@ -7,6 +7,22 @@ project's `BLUEPRINTS.md` (see [AGENTS.md](AGENTS.md#updating-a-build)).
 Each entry names the blueprint and its new version, what changed, and what a
 project built from the previous version should do.
 
+## Bookkeeping 3.2.0 and Company agent 0.3.0
+
+Bookkeeping now has an explicit completion matrix across the accounting scope.
+Outgoing invoices include readable draft confirmation, an invoice-owned PDF,
+independent print recovery, authenticated retrieval and verified requested delivery.
+Builders upgrading an existing implementation should check the actual user path,
+not just whether invoice entities and posting actions exist. Add the artifact and
+permission acceptance tests, and document excluded or unconfigured delivery channels.
+
+Company agents must establish capabilities from tools and deployed source, using
+the installed SDK's current source tools. Distinguish unavailable inspection from
+missing functionality and refused access; escalate with a verified feedback receipt.
+Rerun these scenarios as the intended member after SDK upgrades.
+Confirmed unsupported methods require verified SDK/instruction migration without
+retry or restoration; an unclassified HTTP error must not be called retirement.
+
 ## Bookkeeping 3.1.0
 
 Builders adding bank feeds can now test one-to-one matching under retries and

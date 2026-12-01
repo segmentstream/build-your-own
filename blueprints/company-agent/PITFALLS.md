@@ -1,5 +1,17 @@
 # Company agent: pitfalls
 
+## Capability guessed from a tool failure
+
+- **Symptom**: after source inspection returns 404, the agent says invoicing is
+  absent, promises a nonexistent app button, or asks a permitted member for admin.
+- **Cause**: capability, authorization and service availability were treated as
+  the same fact; authored instructions kept a retired SDK tool name.
+- **Instead**: inspect catalog/schema and deployed code when available, pin source
+  reads, distinguish denied/unavailable/absent, and report the concrete blocker.
+  Test the target role against the upgraded runtime. For a confirmed unsupported
+  method, explain the verified SDK and instruction migration, then stop retrying
+  that call. Do not propose restoring it. A bare 404 does not confirm retirement.
+
 Mistakes already made by agents building company agents on the platform.
 
 ## 1. A schedule in the agent that never runs
