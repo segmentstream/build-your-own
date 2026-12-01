@@ -275,6 +275,14 @@ successful report ID. Never claim escalation, completion or delivery without the
 corresponding result. Keep infrastructure/provider details out of ordinary user
 flows; actionable product errors and a support reference are enough.
 
+For an explicitly unsupported method, preserve the terminal diagnostic and
+explain the replacement API, verified SDK versions and required instruction
+changes. Upgrade the related SDKs together as their published migration requires;
+do not invent a version or assume an observed minimum is the latest release.
+Do not repeat a confirmed unsupported call or recommend restoring the old method.
+An unclassified HTTP error is not evidence of retirement; report the failed
+inspection and check versions, contract and diagnostic reference instead.
+
 A chat account is nobody until a member pairs it: the first message gets the
 pairing text and a link to `/agent/connect`, where the member signs in and
 approves. Every later call carries that member and the roles they hold at that

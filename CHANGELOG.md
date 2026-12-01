@@ -20,6 +20,8 @@ Company agents must establish capabilities from tools and deployed source, using
 the installed SDK's current source tools. Distinguish unavailable inspection from
 missing functionality and refused access; escalate with a verified feedback receipt.
 Rerun these scenarios as the intended member after SDK upgrades.
+Confirmed unsupported methods require verified SDK/instruction migration without
+retry or restoration; an unclassified HTTP error must not be called retirement.
 
 ## Bookkeeping 3.1.0
 

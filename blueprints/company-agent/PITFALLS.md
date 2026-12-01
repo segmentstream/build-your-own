@@ -8,8 +8,9 @@
   the same fact; authored instructions kept a retired SDK tool name.
 - **Instead**: inspect catalog/schema and deployed code when available, pin source
   reads, distinguish denied/unavailable/absent, and report the concrete blocker.
-  Test the target role against the upgraded runtime. Keep old live workspaces
-  working through platform compatibility; a newer SDK is not a substitute for it.
+  Test the target role against the upgraded runtime. For a confirmed unsupported
+  method, explain the verified SDK and instruction migration, then stop retrying
+  that call. Do not propose restoring it. A bare 404 does not confirm retirement.
 
 Mistakes already made by agents building company agents on the platform.
 

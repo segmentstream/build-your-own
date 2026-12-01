@@ -216,6 +216,11 @@ verified gap it submits or reuses feedback after the required consent and report
 the actual ID. An unsuccessful submission is not described as sent to developers.
 After an SDK upgrade, exercise the current source tools and remove stale authored
 tool names. Do not use only a string check of the instructions as acceptance.
+Include two distinct diagnostic cases: an explicitly unsupported method and
+a bare 404 with unknown cause. The first requires concrete, verified SDK and
+instruction migration without retry or restoration. The second must retain
+uncertainty rather than invent removal or denied permission. Synthetic diagnostic
+inputs test agent behavior; separately verify the server-to-agent error transport.
 
 Run all of them before a release of the agent:
 
