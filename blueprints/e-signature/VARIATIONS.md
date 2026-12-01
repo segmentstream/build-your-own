@@ -67,6 +67,22 @@ Each of the business's own legal entities is a foundation Company marked
 | Anchor text | Fields placed where the PDF contains a marker such as `[[sign:customer]]`; `addDocument` finds the text positions. |
 | Online documents from the drive | Fields come from markers in the drive's text and are measured when the drive prints the PDF; the envelope still signs the printed PDF. |
 
+### Image-only and mixed PDFs
+
+Offer manual placement on rendered pages by default. An optional placement
+assistant can use text extraction or OCR to suggest rectangles. Render the
+exact PDF held by the envelope. For a page without a usable text layer, read
+the rendered page and show the proposed fields over it. Map the preview through
+the same page rotation, crop box and coordinate transform used for sealing.
+Keep source bytes and digest intact.
+
+Show the sender each document, page, signing party and proposed field before
+submission. Make fields movable and allow the sender to place a missing field.
+A printed name can identify a signer without needing a second name field.
+Use the document's language for custom labels. If a signature line or its
+owner remains unclear, leave it for manual placement. Approval applies to the
+reviewed field layout through the envelope fingerprint.
+
 ## The seal
 
 | Option | Changes |

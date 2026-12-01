@@ -37,6 +37,21 @@ core properties.
 Spam control is the website's job (a challenge, rate limits). The CRM may add
 a list of disposable email domains that `lead.submit` rejects.
 
+### Website chat intake and attribution
+
+For one lead per conversation, derive the submission key on the server from
+the source account and conversation ID. Resolve the conversation from the
+authenticated chat context. Pass the same key to the intake action on retries
+and trigger the new-lead notification only on creation. A returning visitor
+can submit another lead in a different conversation.
+
+When marketing analytics is installed, emit a consent-aware visit event with
+an opaque conversation reference. In the pipeline, link the lead to the visit
+for that conversation at or before submission. When several visits qualify,
+use the containing session or a documented time window and deterministic
+tie-breaker. Keep the lead with unknown attribution if no eligible visit
+exists. The analytical event needs neither the message body nor contact details.
+
 ## Pipelines and stages
 
 | Option | Changes | |

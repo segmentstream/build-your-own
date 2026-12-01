@@ -244,6 +244,14 @@ Extend the foundation's `company.mergeInto` to move `Contact.company`,
 `Lead.company`, `Deal.company` and `Activity.company` before it deletes the
 duplicate (section 10).
 
+When another module references companies as legal parties, extend the merge
+action in that workspace. Inspect both sides in the same transaction before
+moving any CRM relationships. Keep the protected legal party as the surviving
+record. A plain duplicate may contribute CRM relationships after identity
+checks pass. Refuse a conflicting registered identity or an attempted deletion
+of a protected party. Keep the original counterparties on signed and posted
+records. Model their relationships with restrictive deletion.
+
 ## 4. Roles
 
 | Role | Holder | Permissions |
@@ -621,7 +629,9 @@ mergeInto: action({
       }
       const duplicate = yield* self.get(input.duplicate, { forUpdate: true });
       const keep = yield* self.get(input.keep, { forUpdate: true });
-      // …refuse when both carry a different registrationNumber or taxId, or when duplicate.isOwn
+      // …check the foundation identity rules and reject duplicate.isOwn.
+      // In builds with legal-party links, also reject a protected duplicate
+      // or conflicting legal identity before moving any relationships.
       const leads = yield* Lead.find({ where: { companyId: duplicate.id }, limit: MERGE_PAGE + 1 });
       const deals = yield* Deal.find({ where: { companyId: duplicate.id }, limit: MERGE_PAGE + 1 });
       // …contacts and activities the same way

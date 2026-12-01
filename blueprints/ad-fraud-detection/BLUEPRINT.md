@@ -10,11 +10,10 @@ published address lists; invalid traffic is reported by reason, class, channel, 
 network and country; invalid sessions and conversions never reach the numbers that steer
 marketing. It observes and reports. It blocks nothing and deletes nothing.
 
-This is SegmentStream's complete production rule set, rules version `2026.10.2`: every
-rule, threshold, precedence, reference list, report and screen below is what runs on
-SegmentStream's own website, recalculated hourly over all retained history. Where
-production does less than a company may want (review records, click reports, exclusions,
-cryptographic signature checks), VARIATIONS.md says so and labels it.
+Version the classifier, catalogue and reports together. A rebuild applies the
+selected rules to retained history. Choose the refresh schedule for the volume
+and freshness the company needs. VARIATIONS.md covers optional review records
+and cryptographic signature checks.
 
 ## 2. Records (ontology)
 
@@ -218,7 +217,7 @@ except `CCBot`, which uses `commoncrawl`:
   (stackdetector), LocalExitResearch (localexit), DataForSeoBot (dataforseo), MJ12bot
   (majestic), DotBot (moz), Screaming Frog SEO Spider (screamingfrog), BLEXBot (webmeup),
   serpstatbot (serpstat), SEOkicks (seokicks), UptimeRobot (uptimerobot), Pingdom
-  (pingdom), GTmetrix (gtmetrix), Lighthouse (google), W3C_Validator (w3c), validator.nu
+  (pingdom), GTmetrix (gtmetrix), Lighthouse and Chrome-Lighthouse (both key `lighthouse`, google), W3C_Validator (w3c), validator.nu
   (validatornu).
 
 Last, `chatgpt_agent` ("ChatGPT agent", openai, autonomous_agent): no user-agent pattern
@@ -310,11 +309,13 @@ prefix and bucket, then `start_bytes ≤ ip ≤ end_bytes`. Exact bounds, no ful
 `mobile|android|iphone|ipad|ipod`, case-insensitive. JA4 splits on `_` into `ja4_a`,
 `ja4_b` (cipher hash) and `ja4_c`. `has_client_hints`: Sec-CH-UA present.
 
-**Signature.** `signature_host` is the host of `Signature-Agent`, read as an optional
-double-quoted `https://host` with an optional path, lowercased. A signed request with no
-catalogue user agent takes the agent of its signer host (`agent.bot.goog` → Google-Agent,
-`chatgpt.com` → ChatGPT agent), else `unknown_signed_agent` ("Unknown signed agent",
-vendor `unknown`).
+**Agent declaration.** Extract the lowercased hostname from the HTTPS URL in
+`Signature-Agent`. The collector may receive a bare URL, a quoted URL or a
+labelled value such as `sig2="https://reader.example/directory"`. Keep the raw
+header in Silver. When there is no catalogue user agent, a known host supplies
+its catalogue identity. For another parsed host, use `declared:<host>` as the
+key, the hostname as the display name and `unknown` as the vendor. Use
+`unknown_signed_agent` for a nonempty declaration whose host cannot be parsed.
 
 **Network.** Of all ranges containing the IP, one display network: `private_relay` first,
 then `cloud` or `hosting`, then the rest; within that the longest prefix, then
@@ -330,10 +331,11 @@ then `cloud` or `hosting`, then the rest; within that the longest prefix, then
 - `identity_verified` (from the list) is true when the IP lies in any range of the
   agent's own list and false when it does not, but only when the list is fresh, the IP
   parsed and the agent has a list; otherwise null.
-- Then `identity_verification_method` is `vendor_ip` when that check gave true or false;
-  else `signature_host_declared` when the request was signed, with `identity_verified` =
-  whether the signer host is in the catalogue (a declaration, not a cryptographic check);
-  else null. `vendor_ip_verified` is the list result with null read as false.
+- Set `identity_verification_method` to `vendor_ip` when the list check returned a
+  boolean. Otherwise a nonempty `Signature-Agent` gives method
+  `signature_host_declared` and leaves `identity_verified` null, including for a
+  known host. With neither signal the method is null. `vendor_ip_verified` reads
+  a null list result as false for counting verified fetches.
 - `agent_ip_ranges_fresh`: the agent's list is fresh, or the agent has none.
   `ip_ranges_fresh`: every expected list is present, the oldest snapshot is within 60
   days and the newest is not in the future.
@@ -355,7 +357,9 @@ Terms, per hit. A null value makes a comparison false, so a missing signal never
 rule by itself.
 
 - **UA**: the user agent, null read as empty. **JS**: the hit has a tracker page view.
-- **declared**: a catalogue agent matched the UA. **signed**: `Signature-Agent` present.
+- **Declared** means a catalogue agent matched the UA. **Agent header** means a
+  nonempty `Signature-Agent`. Count `hits_with_signature` from the separate
+  `Signature` header.
   **undeclared**: neither.
 - **cloud**: display category `cloud` or `hosting` (never `private_relay`).
 - **no-JS IP**: the IP is present and none of its hits that UTC day ran the tracker.
@@ -381,7 +385,7 @@ rule by itself.
 | 1 | `internal_test` | GIVT | internal | The UA starts with one of your internal tool prefixes; or `utm_medium` equals your reserved test marker; or the landing host is `localhost` or `127.0.0.1` (any port) or ends with your preview-deployment suffix; or, on conversion requests only, the submission ID is on your list of confirmed test submissions, matched exactly. | user_agent, utm_medium, landing_host, confirmed_test_submission_id |
 | 2 | `ua_spoofed_agent` | SIVT | spoofed | Declared agent with an IP list, the list fresh, method `vendor_ip`, and `identity_verified` false. Checked before rule 3 so a fake crawler cannot hide behind its claim. | agent_key, ip, agent_snapshot_date |
 | 3 | `ua_declared_agent` | GIVT | the agent's class | Declared. | agent_key, identity_verified, agent_snapshot_date |
-| 4 | `signature_agent_declared` | | autonomous_agent | Signed. | signature_agent, signature_present, signature_host |
+| 4 | `signature_agent_declared` | | autonomous_agent | Agent header. | signature_agent, signature_present, signature_host |
 | 5 | `ua_automation` | SIVT | script | Undeclared, and `navigator.webdriver` is true, or the UA matches `HeadlessChrome\|PhantomJS\|Electron`, or Sec-CH-UA contains `"HeadlessChrome";` (case-insensitive). | webdriver, user_agent, sec_ch_ua |
 | 6 | `ua_scripted_client` | GIVT | script | Undeclared, no JS, and the UA is empty or matches `curl\|wget\|python\|urllib\|requests\|aiohttp\|httpx\|go-http-client\|^bun/\|node(-fetch)?\|undici\|axios\|okhttp\|java/\|libwww\|scrapy\|php/\|ruby\|perl` (case-insensitive). | user_agent |
 | 7 | `ua_generic_bot` | GIVT | script | Undeclared, and the UA matches `bot\|crawl\|spider\|scrap\|fetch\|slurp\|archiver\|monitor\|validator\|checker` (case-insensitive). | user_agent |
@@ -407,7 +411,7 @@ rule by itself.
 | `fast_form` | 1 | Conversions only: submitted less than 3 seconds (strictly) after its conversion session's first hit. | seconds from first hit |
 | `no_js_session` | 1 | Conversions only: its conversion session exists and has no tracker page view. | page views in session |
 | `ja4_ua_mismatch_post` | 1 | Conversion requests only: undeclared and JA4 mismatch. | ja4, ja4_b |
-| `signature_agent_unknown` | 2 | Signed, and the signer host is not in the catalogue. | signature_host |
+| `signature_agent_unknown` | 2 | Agent header, and the signer host is not in the catalogue. | signature_host |
 | `no_asset_request` | 1 | Reserved: never fires until asset capture is deployed and calibrated. | |
 
 Continents for `geo_tz_mismatch`: America = US, CA, MX, BR, AR, CL; Europe = GB, DE, FR,
@@ -634,10 +638,10 @@ with every rules release.
   campaign, click IDs, query parameters); and up to 100 raw hits, each expandable.
 - **AI agents and crawlers** (marketing-analytics' page, extended). Tiles: crawl hits,
   AI fetches (IP-verified), AI search index fetches (verified), and human sessions and
-  conversions referred by AI assistant sites. A daily chart by class. Tables "AI agents
-  for people" and "Crawlers": per agent, hits, pages, verified and unverified hits, JS
-  hits, signed hits, AI and index fetches, distinct IPs (from Silver), last seen, docs
-  link. "Spoofed claims": hits whose `class_reason` is `ua_spoofed_agent`, by claimed
+  conversions referred by AI assistant sites. A daily chart by class. For each
+  declared agent or crawler, show hits, pages, IP check results (matched,
+  failed or unchecked), JS hits, hits with a signature header, AI and index
+  fetches, distinct IPs (from Silver), last seen and a documentation link. "Spoofed claims": hits whose `class_reason` is `ua_spoofed_agent`, by claimed
   agent, with pages, IPs and last seen. Landing pages (top 50): crawl hits, AI fetches by
   agent, index fetches, agent hits, and human sessions by AI source.
 - **With the crm blueprint**: a lead shows its class and verdict badge from its
@@ -765,7 +769,7 @@ The catalogue and the hit decision (`pipeline/models/_traffic/rules.py`, abridge
 from dataclasses import dataclass
 import ibis
 
-RULES_VERSION = "2026.10.2"  # bump with every rule, threshold or catalogue change
+RULES_VERSION = "example-v2"  # bump with every rule, threshold or catalogue change
 SCANNER_AIDS, HOURLY_HITS, DAILY_HITS, CHROME_JA4_B = 20, 60, 300, "8daaf6152771"
 
 @dataclass(frozen=True)

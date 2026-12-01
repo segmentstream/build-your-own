@@ -104,6 +104,12 @@ signature on it.
 `customer` signer: rejected naming `company`. Two signers, one without a
 signature field: rejected naming that signer. Fix both: submitted.
 
+**Placement test for scans:** use a synthetic two-page PDF with two signing
+parties, one image-only page and a rotated page with a printed name. Place and
+preview the fields. Check page, party and rectangle against the rendered lines
+at two zoom levels, then compare their positions in the sealed PDF. Replacing
+the file or changing a rectangle must require review of the revised layout.
+
 ## 8. Only authorised people sign for one of our own companies
 
 **Rule:** a recipient with capacity `ownCompany` names in `signsFor` a company

@@ -76,6 +76,13 @@ invented files. "Fixtures" below means that set.
     `attached: false`. `sha256` equals the SHA-256 of the canonical snapshot JSON,
     recomputed in the test, or of the file bytes.
 
+    With e-signature installed, create an upload and a sealed edition with
+   different digests. The viewer, download and attachment picker for the signed
+   edition all return the sealed digest. An explicit request for the upload
+   returns the original digest to an authorised reader. With a later draft,
+   opening the current document returns the draft. Exercise the signer's
+   envelope download and a different member's denied request separately.
+
 11. **A concurrent edit is merged or refused, never lost.**
     Why: two people editing one contract is normal.
     Test: Ada and a colleague load a section; each changes a different block and

@@ -7,6 +7,49 @@ project's `BLUEPRINTS.md` (see [AGENTS.md](AGENTS.md#updating-a-build)).
 Each entry names the blueprint and its new version, what changed, and what a
 project built from the previous version should do.
 
+## Bookkeeping 3.1.0
+
+Builders adding bank feeds can now test one-to-one matching under retries and
+competing claims. The supplier intake variation covers duplicate deliveries
+and the distinction between invoice total and balance due. For monthly
+prepayments, review the source line, base carrying amount, activation and
+per-period posting key before enabling a schedule. For migrations, check the
+last import boundary and assign each write path to its new owner.
+
+## E-signature 2.1.0 and Drive 2.1.0
+
+Builders accepting scanned PDFs can add field placement on rendered pages and
+check the overlay against the sealed PDF. Builds combining signing with Drive
+should resolve preview, download and attachments to the selected edition.
+Test a completed signature, an older upload and a subsequent draft under the
+caller's permissions.
+
+## CRM 0.4.0 and Email marketing 2.2.0
+
+For website chat intake, scope the lead submission key to the conversation
+and join an eligible visit by its conversation reference. If another module
+uses companies as legal parties, guard both sides of the merge transaction.
+Builders using product membership for audience segmentation should test the
+send-time consent check with a member who opted out after preparation.
+
+## Ad fraud and bot detection 2.0.0
+
+Projects built from 1.0.0 should remove the signer-host fallback from
+`identity_verified`. A declared hostname identifies the service claimed by a
+request. Only a completed vendor IP check supplies the IP badge. Group previously
+uncatalogued declarations by the parsed hostname. Update saved filters for the
+old unknown-agent bucket and make each hostname open its sessions. Recognize the
+full Chrome-Lighthouse token as a tool. Record a new classifier version and
+rebuild the retained hit, session and report tables together. Reconcile total hits
+and check the verification and per-agent breakdowns against Silver.
+
+## Marketing analytics 1.1.1
+
+Add `lnkd.in` to the default social referrer list alongside `linkedin.com`.
+Projects with custom channel definitions should review the alias before rebuilding
+the affected session dates and their dependent reports. Compare channel totals and
+first-click credit on the same date basis before and after the rebuild.
+
 ## Foundation: our own companies are companies
 
 The business's own legal entities are modelled once, as foundation companies.
