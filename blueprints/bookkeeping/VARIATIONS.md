@@ -66,15 +66,37 @@ people. The extension points:
 - A `bank_account` record behind each money account, and a `bank_line` record per
   real bank movement, imported by a workflow that reads the bank or aggregator page by
   page through a connection, keyed by the bank's own id so reruns add nothing.
-- `journal_line.bankLine`: a line on a money account names the bank line it records.
-  A bank line is reconciled when the posted lines naming it add up to its amount.
-- `journal.recordPayment` gains an optional `bankLine` input; nothing else in the
-  posting path changes.
+- A reconciliation link joins a bank line to the posted line on its money account
+  and records the amount matched in the account currency. A movement is
+  reconciled when its matched amounts sum to its signed statement amount.
+- `journal.recordPayment` can accept a bank line and write the link alongside
+  the new posting in the same transaction. A payment already in the ledger
+  uses the matching action below.
 - Reconciliation compares the bank's balance with the ledger balance and lists bank
   lines not yet posted and ledger lines that name no bank line.
 - Suggestions (same amount as an open document, the payee's earlier coding) are a
   read action that stores nothing; posting stays a person's decision or a narrow,
   rule-bound workflow.
+
+### Matching a bank movement to an existing posting
+
+Import through a read-only connection. Key a movement by source account and
+provider transaction ID. Two equal debits on one day can be two purchases.
+Preserve both IDs, the account currency and the signed minor-unit amount.
+
+When money has already been posted, record a reconciliation link through an
+ontology action. Keep the posted journal immutable. For a one-to-one match,
+scope candidates to the same book, bank account, currency, direction and amount.
+Use the statement date window and available references to narrow the candidates.
+Show ambiguous candidates for review. If a book permits interchangeable rows,
+define the evidence that makes them equivalent and a stable order for pairing
+them. A tie on amount and date alone goes to review.
+
+The action checks that both sides are still available and saves the pair in one
+transaction. Enforce uniqueness on each side of a one-to-one link. A replay of
+the same pair returns its link. A competing claim must reread the candidates.
+For a split payment, use explicit allocations that sum to the movement in its
+own currency. Keep reconciliation separate from the decision to post a payment.
 
 ## Payroll (future blueprint)
 
@@ -138,6 +160,24 @@ Pay calculation is country law.
   a workflow records each with `sales_invoice.record` under its number and settles it
   with the payout.
 
+## Supplier invoices received through several channels
+
+For an optional inbox or billing connection, have a workflow read one page per
+step and file each original through the same intake action used for uploads.
+Resolve the book from the configured source and verified buyer identity. Route
+an ambiguous buyer to review before creating a bill.
+
+Use a key scoped to the source account and invoice ID for delivery retries.
+Within the book, compare the supplier, its invoice number and the original
+file's digest with evidence already filed. Attach a second delivery to an exact
+match. A reused number with different contents requires review. A digest match
+in another book grants no access to that book's document.
+
+Read the invoice total, tax and currency from the invoice. A provider's balance
+due may be zero after settlement. Keep the invoice and its settlement as separate
+facts. File a genuine zero-total document as evidence and leave the posting
+decision to the book's accounting policy.
+
 ## Evidence policy
 
 - **Source document makes evidence complete** (default).
@@ -159,14 +199,31 @@ Pay calculation is country law.
   month by month.
 - **No migration**: a new company starts with an opening capital journal.
 
+At a migration cutover, record the last source boundary, reconcile through it
+and hand each write path to one owner. Retire scheduled imports for records the
+new system now owns. Replaying the last imported batch must preserve a later
+authorised edit as well as the posted balances.
+
 ## Accounting basis and period-end entries
 
 - **Accrual basis** (default): income when invoiced, costs when billed.
 - **Cash basis reporting**: a report that counts revenue and costs when paid, from
   the payment journals' settled documents. The ledger stays the same.
-- **Accruals, prepayments and deferred revenue**: monthly releases built like
-  depreciation: a plan on the line, one keyed journal per book and month posted by
-  `monthEndClose`.
+- **Accruals and deferred revenue** can also use a line-level plan and
+  accountant-approved period-end postings through the ledger posting path.
+- **Monthly prepayment releases** are optional. For supplier prepayments, an accountant
+  identifies the part of a booked bill line carried on the prepayment account,
+  the expense account and the service months. One schedule belongs to one
+  source line. Use its original base-currency carrying amount. If the cost was
+  already expensed, the accountant first authorises the reclassification.
+- Drafting a schedule lays out monthly amounts in minor units. Assign the
+  rounding remainder to the final month. Activation checks the reviewed revision.
+  Editing future months creates a new draft revision and preserves posted months.
+  A month-end workflow calls the posting action for due months of active schedules.
+  Key each release by schedule and accounting month across all revisions. Post a debit to expense and a credit to the prepayment asset. Write
+  the balanced journal and its link to the instalment atomically. Respect the
+  book's time zone and lock date. A refused release stays outstanding for review.
+  Compute the unreleased amount from the original amount and posted releases.
 - **Year-end closing journal**: by default retained earnings are computed, not
   posted; some accountants want an explicit closing journal.
 

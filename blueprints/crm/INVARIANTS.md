@@ -34,6 +34,11 @@ Live metric totals (13) and chat posts (17) are checked again after deploy.
   two calls concurrently: still one lead, and the losing call succeeds on
   retry.
 
+- **Website chat variation:** submit twice in one conversation and again from
+  a second conversation for the same contact. Expect two leads and two
+  creation notifications. Supply a tracked visit for the first conversation
+  only. Its lead links to that visit and the other lead remains unattributed.
+
 ### 2. A repeated submission changes only what was submitted.
 
 - **Why:** a second delivery of the same form must not reopen a disqualified
@@ -205,6 +210,11 @@ Live metric totals (13) and chat posts (17) are checked again after deploy.
 - **Test:** two companies, each with a lead, a deal and an activity. Merge one
   into the other: the kept company has two leads, two deals and two
   activities; the duplicate is gone.
+
+- **Test with legal-party links:** merge a plain prospect card into the legal
+  party it duplicates. The contact and lead move, and the signed agreement
+  still names its original party. Try the reverse direction and a duplicate
+  with conflicting registration details. Each refusal leaves all links intact.
 
 ### 21. Activities are written as their author.
 

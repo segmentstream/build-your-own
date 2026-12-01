@@ -85,6 +85,12 @@ address in `footer` when it differs), opt-outs applied at once.
 ## Audiences
 
 - **Segments and topic audiences** (default).
+- **Product-account segments:** a connection can supply product membership or
+  plan facts as audience criteria. Resolve the workspace contact through the
+  configured account identity and leave an ambiguous match for review. Keep
+  source facts distinct from topic subscriptions. Test a product member who
+  opted out after campaign preparation. The send step must still exclude them.
+
 - **Static lists:** a `rel.many` from `Audience` to `Contact`, filled by an
   action from, for example, an event's attendees. Consent still applies at
   preparation.

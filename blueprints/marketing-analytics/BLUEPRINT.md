@@ -415,7 +415,7 @@ platform of the session's paid click ID.
 | 4 | `ai_assistant` | source or referrer host on the AI assistant list (`chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`, `copilot.microsoft.com`), or its subdomains |
 | 5 | `email` | medium `email`; or source in the email-tool list (`newsletter`, `mailchimp`, `klaviyo`, `brevo`, `hubspot`) |
 | 6 | `affiliate` | medium `affiliate` |
-| 7 | `organic_social` | medium in `social`, `social-network`, `social_media`; or source on the social-site list (`facebook.com`, `instagram.com`, `t.co`, `x.com`, `linkedin.com`, `reddit.com`, `youtube.com`, `tiktok.com`, and their subdomains) |
+| 7 | `organic_social` | medium in `social`, `social-network`, `social_media`; or source on the social-site list (`facebook.com`, `instagram.com`, `t.co`, `x.com`, `linkedin.com`, `lnkd.in`, `reddit.com`, `youtube.com`, `tiktok.com`, and their subdomains) |
 | 8 | `organic_search` | medium `organic` |
 | 9 | `direct` | source `(direct)` |
 | 10 | `referral` | every other session |
@@ -639,6 +639,9 @@ Pages check the read permissions of what they show, take a date range (default: 
    one each model credited, the key names that linked them).
 4. **AI agents and crawlers**: verified assistant fetches, crawler hits by class and
    vendor, pages agents read most, spoofed claims, human sessions from AI assistants.
+   Show the IP badge from the vendor IP check. When the ad-fraud blueprint supplies
+   a declared hostname, link its row to sessions by agent identity, including when
+   the hostname appears only in a request header.
 5. **Data quality**: tracking health, the share of sessions with consent, stitching
    diagnostics, identity coverage and conflicts, cost freshness, failing checks,
    annotations.

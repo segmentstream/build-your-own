@@ -77,6 +77,11 @@ at M1.
      `gclid` landing, then the newsletter UTM again → three sessions: newsletter,
      paid search, newsletter.
 
+   - Channel lookup test with the default config: arrivals from `linkedin.com`
+     and `lnkd.in` with no campaign signals both give `organic_social`. A referrer
+     at `lnkd.in.example.org` stays `referral`. An explicit paid-social campaign
+     through the short URL still gives `paid_social`.
+
 9. **An internal referrer is never an acquisition signal.**
    - Why: navigation between the company's own domains would otherwise split sessions
      and steal credit.

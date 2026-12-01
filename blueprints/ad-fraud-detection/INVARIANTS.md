@@ -29,7 +29,7 @@ as test macros so the same expressions execute offline.
      from 2001:db8::1, `OAI-SearchBot` from 192.0.2.8, `GPTBot` from 192.0.2.9 → their
      classes, `ua_declared_agent`; `Amazonbot/0.1` → `ai_training`, verification null;
      `Googlebot/2.1` → `search_crawler`; `Twitterbot/1.0` → `link_preview`;
-     `StackDetectorBot/1.0` → `tool`; a page view with `Signature-Agent:
+     a browser UA ending in `Chrome-Lighthouse` with a JS hit and `StackDetectorBot/1.0` each → `tool`; a page view with `Signature-Agent:
      "https://chatgpt.com"` → `autonomous_agent`, `signature_agent_declared`. Every
      reason is in `reason_codes` and has a non-null entry in `rule_evidence`.
 
@@ -101,10 +101,13 @@ as test macros so the same expressions execute offline.
 
 11. **A claim is not verification.**
     - Why: any script can send a crawler user agent or a `Signature-Agent` header.
-    - Test: a signed request has method `signature_host_declared` and
-      `vendor_ip_verified` false. In the agent report, a verified `ChatGPT-User` hit adds
-      1 to `ai_fetches`; a signed hit adds 1 to `hits_with_signature` and 0 to
-      `ai_fetches`.
+    - Test a catalogue host and two uncatalogued hosts with no vendor IP check.
+      Each has method `signature_host_declared`, `identity_verified` null and
+      `vendor_ip_verified` false. The IP badge reads unchecked. Bare, quoted
+      and labelled forms of the same host group together. The two uncatalogued
+      hosts have separate report rows and each opens its own sessions. Adding
+      a `Signature` header increments `hits_with_signature` only. A vendor-IP
+      verified `ChatGPT-User` hit adds one to `ai_fetches`.
 
 ## Conversions
 

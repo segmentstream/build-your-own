@@ -242,6 +242,20 @@ embeds the document fonts: no browser, no account. Page size, margins, letterhea
 and fonts are code. Printing the app's HTML with headless Chromium or a PDF
 service is a variation. Never print from a person's browser session.
 
+**Opening an edition when e-signature is installed.** Use one server-side
+edition selection for the viewer, download and attachment picker. Resolve the
+requested document and version under the caller's access. Return the version's
+recorded file revision for an upload, or its stored PDF and digest for a signed
+edition. When the current edition is signed, the default opens that sealed
+PDF. An explicit historical selection opens exactly the selected edition. If
+a new draft becomes current, it takes precedence over an older signed edition.
+If sealing is still running, show its status on the signed-copy link.
+
+For an envelope with several files, give each signed PDF a distinct name and
+offer the certificate separately where provided. The signer's download uses the
+scoped envelope document described in the e-signature blueprint. Selecting an
+edition in the app still requires the corresponding file-read grant.
+
 ### Shares and requests
 
 | Action | Who | Checks | Changes |

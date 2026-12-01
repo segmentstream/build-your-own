@@ -240,3 +240,23 @@ below are minor units.
   changes the company's registered address: the issued invoice's seller copy is
   unchanged, and the next issued invoice prints the new address. Clear the company's
   `legalName`, then issue: refused, naming the missing field.
+
+## Tests for the optional bookkeeping extensions
+
+- **A bank movement can claim an existing posting once.** Import two statement
+  IDs with the same amount and date. Match each to a different eligible
+  journal line. Repeat the import and match concurrently. Expect two movements,
+  two links and the original journal count. Two workers claiming the same
+  journal line for different movements can establish only one link. A tie
+  between different payees stays open for review.
+- **A prepayment releases exactly its carrying amount.** Spread 1,000 minor
+  units across three months. The draft posts nothing. Replaying an approved
+  month's release returns its journal. Edit the remaining months, try the old
+  approval and close a period before its due run. Assert that the old approval
+  is refused, the closed month has no posting and the earlier journal still
+  has its original lines. After authorised completion, releases sum to 1,000.
+- **A paid invoice can have a positive total.** Deliver an invented invoice
+  for 800 minor units with a zero balance due, first through a billing
+  connection and then by file upload. Approve it once. Expect one bill for 800 and one original
+  linked as evidence. A different file with the same supplier number goes to
+  review. Repeat the import after cutover and check the ledger totals again.
