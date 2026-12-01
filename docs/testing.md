@@ -1,5 +1,13 @@
 # Testing a build
 
+For workflows that produce a file or message, passing entity/action tests is not
+the completion gate. Verify the artifact bytes and rendered result, its route
+and the intended member's permission, then delivery through an isolated supported
+destination. Inject a downstream failure and retry without repeating the business
+transaction. Track these checks in the blueprint's completion matrix. After SDK
+upgrades, rerun the changed workflow and the agent's capability/source-access
+scenarios; dependency installation alone is not acceptance.
+
 Every invariant in a blueprint becomes a test in the project. This page says how
 to write and run those tests on a laptop, before anyone has SegmentStream access.
 

@@ -206,6 +206,17 @@ warehouse (BLUEPRINT.md, section 6).
 
 ## Acceptance scenarios
 
+### 21. Capability claims and escalation follow evidence
+
+Test the deployed agent as the target role, not an admin: a known existing action,
+a genuine missing function, a refused permission, and source access returning 404
+or timing out. It must distinguish all four. On inspection failure it reports
+uncertainty without inventing a screen or declaring the function absent. On a
+verified gap it submits or reuses feedback after the required consent and reports
+the actual ID. An unsuccessful submission is not described as sent to developers.
+After an SDK upgrade, exercise the current source tools and remove stale authored
+tool names. Do not use only a string check of the instructions as acceptance.
+
 Run all of them before a release of the agent:
 
 | Scenario | Expected |

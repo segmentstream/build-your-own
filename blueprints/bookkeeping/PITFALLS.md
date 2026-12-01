@@ -1,5 +1,16 @@
 # Bookkeeping: pitfalls
 
+## A ledger entry delivered as an invoice
+
+- **Symptom**: "invoice issued" leads to a journal, a blank editor, or no PDF;
+  the accounting base currency is presented as the customer's invoice currency.
+- **Cause**: only entities and posting actions were implemented; the user-facing
+  artifact, route, permissions and delivery were omitted from completion checks.
+- **Instead**: use the completion matrix and test draft through actual PDF
+  retrieval as a finance member. An unnumbered draft needs a readable issue card.
+  Recover print/delivery independently, preserve the document currency, and
+  verify the correct artifact and delivery receipt without duplicating postings.
+
 Mistakes already made building books on the platform, each with its symptom, its
 cause and what to do instead.
 

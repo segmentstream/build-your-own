@@ -214,7 +214,7 @@
     },
     {
       "id": "bookkeeping",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "title": "Bookkeeping",
       "tagline": "One general ledger for invoices, bills, expenses with receipts, fixed assets and multi-currency, with the reports your accountant reads.",
       "replaces": [
@@ -350,7 +350,7 @@
     },
     {
       "id": "company-agent",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "title": "Company agent",
       "tagline": "An AI agent in your team's chats that works on your own records, with the permissions of whoever asks.",
       "replaces": [
