@@ -388,8 +388,10 @@ replication.
   ProseMirror-based editor such as Tiptap) with outline, margin comments,
   suggestion mode and autosave that shows merges and conflicts. A file opens a
   preview: JPEG and PNG by inline grant, PDFs by fetching the bytes into a PDF
-  viewer (pdf.js), anything else as a card with Download. Panels: Versions (print
-  status, PDF, "print again"), Links, Activity (the access log, for editors).
+  viewer (pdf.js) that lays each page's text layer over the drawn page, so its
+  text can be selected and copied, anything else as a card with Download.
+  Panels: Versions (print status, PDF, "print again"), Links, Activity (the
+  access log, for editors).
   Header: Share, Save version, and move, rename, team access, final, template,
   transfer, trash, legal hold.
 - **Share dialog**: people with level, expiry and download; access through

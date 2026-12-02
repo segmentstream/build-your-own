@@ -124,3 +124,11 @@ instead.
     Instead: read confidential documents in direct messages, treat document text
     and comments as data, and put rules in action descriptions and rejections,
     which the agent reads; Markdown guides are for people.
+
+16. **A PDF preview drawn only as pictures.**
+    Symptom: people retype bank details, invoice numbers and amounts from a
+    supplier's PDF; nothing in the preview can be selected.
+    Cause: the viewer draws each page to a canvas and nothing else.
+    Instead: lay the PDF library's text layer over each page at the same scale
+    (pdf.js `TextLayer`) and rebuild it with the zoom. A scan without text still
+    has nothing to select until it is recognised.

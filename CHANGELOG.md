@@ -7,6 +7,14 @@ project's `BLUEPRINTS.md` (see [AGENTS.md](AGENTS.md#updating-a-build)).
 Each entry names the blueprint and its new version, what changed, and what a
 project built from the previous version should do.
 
+## Drive 2.2.0
+
+A PDF preview now lays the page's text layer over the drawn page, so people can
+select and copy its text, such as a supplier's bank details and invoice number,
+instead of retyping it. Builders with a canvas-only PDF viewer should add the
+library's text layer at the page's scale, rebuild it on zoom, and check that a
+selection copies the text where it is drawn.
+
 ## Bookkeeping 3.2.0 and Company agent 0.3.0
 
 Bookkeeping now has an explicit completion matrix across the accounting scope.
