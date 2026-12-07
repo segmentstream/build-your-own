@@ -56,8 +56,9 @@ agent picks up their actions when they deploy.
 
 ## What it is not
 
-- Not a general chatbot. It has no web browsing, and its file sandbox has no
-  network, which is designed so that what it reads cannot send company data out.
+- Not a general chatbot. It can search the web when your role allows it. To
+  use a browser, your workspace must enable it and your role must allow it.
+  The file sandbox has no network access.
 - Not an autopilot. It sends nothing to customers, signs nothing and moves no
   money unless a person asks and confirms. Unattended routines get a narrow role
   and mostly propose.
