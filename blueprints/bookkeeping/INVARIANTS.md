@@ -283,3 +283,12 @@ below are minor units.
   connection and then by file upload. Approve it once. Expect one bill for 800 and one original
   linked as evidence. A different file with the same supplier number goes to
   review. Repeat the import after cutover and check the ledger totals again.
+
+- **A page boundary cannot decide a match.** Put the second matching open
+  balance on page two, or fail the page fetch. Neither permits allocation.
+  With only one match, change its balance before approval and refuse the
+  stale proposal. Keep the original receipt caption visible to the reviewer.
+- **An advance is cleared once.** For the fixed asset option pay 800 minor
+  units in advance, receive the asset, repeat the event and reverse. Expect
+  no duplicate payable. Reject closed periods and roll back the entire
+  journal on a failed line. Verify equal debits and credits after each step.

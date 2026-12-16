@@ -30,7 +30,7 @@ core properties.
 | --- | --- | --- |
 | Website server with an API key | The site's server calls `lead.submit` with an `intake` key and a submission id it generates once per form and reuses on retry. | **Default** |
 | Form tool webhook | A `webhook(...)` workflow receives the form tool's delivery (a token URL, or a signature where the provider signs), parses it in a step, and calls `lead.submit` with the tool's response id as `submissionId`. Its role holds `lead:submit` only. | |
-| Shared inbox | A Gmail connection per mailbox; a workflow syncs threads into `Conversation` and `Message` records keyed by provider ids, and a new inbound thread from an unknown sender calls `lead.submit` with the thread id. A conversation's status says who owes the next reply. An agent task may draft a reply into a draft field; a member edits and sends it through an action. Nothing is sent without a member. | |
+| Shared inbox | With Company agent, use named mailboxes or numbers, registered chats and held drafts. Verify the customer and link threads to deals. For imported message history keep a single ingestion owner. See [reviewed sales inbox](BLUEPRINT.md#reviewed-sales-inbox). | |
 | Chat or phone | A provider's webhook (WhatsApp, a call-tracking tool) feeds the same `lead.submit`, keyed by the provider's conversation or call id. | |
 | Manual only | Members type leads in the app; `submissionId` is generated per form open. | |
 
@@ -79,8 +79,8 @@ exists. The analytical event needs neither the message body nor contact details.
 | Open team | Everyone in `sales` reads and changes every lead and deal. | **Default** |
 | Own records | `sales` changes only leads and deals it owns: scoped permissions `{ permission: "deal:moveStage", where: { owner: me }, readsAll: true }` and the same for the other deal and lead actions. Managers keep unscoped grants. | |
 | Private by team | Reads scoped too, by an owner's team through a path from `me`. Metric queries refuse some path scopes; check the project's `docs/ontology.md` before choosing. Whoever can query the warehouse still reads every team's records. | |
-| Whole company reads CRM | `member` keeps `*:read`. | **Default** if the project already has it |
-| CRM is sales-only | `member` loses CRM reads; roles grant them. Do this before finance or HR blueprints add members who should not see leads. | |
+| Wider staff access | Give selected staff roles named CRM reads. Keep external users outside these roles. | Optional |
+| CRM is sales-only | Grant CRM access to sales roles only. Check legacy inherited reads before admitting external users. | **Default** |
 
 ## Routing
 
@@ -93,16 +93,15 @@ exists. The analytical event needs neither the message body nor contact details.
 
 ## Notifications
 
-Workflows post to team chats only in Telegram today. The company agent also
-answers paired members in Slack and WhatsApp, but a workflow cannot post
-there yet, so with those channels only the owner email is available.
+Use the installed SDK's channel bindings. Verify the destination and
+permissions with an invented lead before enabling a scheduled notice.
 
 | Option | Changes | |
 | --- | --- | --- |
-| Team chat and owner email | `announceNewLead`, `announceWonDeal`, `salesDigest` post to the Telegram chat with purpose `sales`; owners get a sign-in-link email. | **Default** when the team chat is Telegram |
-| Owner email only | `announceNewLead` calls `lead.emailOwner` only; no `announceWonDeal`, no `salesDigest`, no `agent_chat` grants. | **Default** otherwise, including Slack and WhatsApp |
-| Updates in thread | Telegram only. On qualify or disqualify, a reply to the original post (`replyTo` with its message id stored on the lead) saying who did what. The original post is never edited. | |
-| Per-owner direct messages | Telegram only. The digest goes to each owner's private chat (`telegram:private:<member id>`) instead of the group. | |
+| Owner email only | `announceNewLead` calls `lead.emailOwner`. Omit group delivery permissions and chat workflows. | **Default** |
+| Team chat and owner email | Post to the approved sales group in Telegram or Slack using the configured connection. Require a unique eligible destination. | Optional |
+| Updates in thread | Where supported, store the original message reference and reply there. | Optional |
+| Private digest | Resolve each owner's verified personal destination. Exclude items they cannot access. | Optional |
 
 ## Talking to leads
 
@@ -110,7 +109,7 @@ there yet, so with those channels only the owner email is available.
 | --- | --- | --- |
 | No automatic email to submitters | The website shows its own thank-you. | **Default** |
 | Confirmation email | A workflow after `submit` sends one email through an email provider connection marked `delivers: true`, keyed `crm:confirmation:<lead id>`. Its words are the company's, in the submitter's language. Consent for anything beyond this one reply belongs to email-marketing. | |
-| AI-assisted replies | An agent task drafts a reply from the lead and the reply rules in the agent's instructions (the agent does not receive entity guides); a member approves and sends. The task's role can save a draft and nothing else. | |
+| AI-assisted replies | Hold the reply for a member. For an existing channel use the platform draft and its approval path. For a form-only lead let a restricted task propose text and require a separate authorised send. | |
 | Enrichment | An action calls an enrichment provider in `prepare` for one lead and fills empty company fields. Provider data in bulk belongs in the warehouse. | |
 
 ## Bringing data over
@@ -136,3 +135,12 @@ Defaults are country-neutral. Where they apply, build these as variations:
 - **Contracts and e-signature law** belong to the e-signature blueprint.
 - **Phone and address formats** are stored as given; formatting rules are
   display only.
+
+## Marketplace enquiry relays
+
+Identify the relay separately from the buyer. A notification with an existing
+verified external request key can update the linked thread. Without sufficient
+buyer evidence, retain the notification for review. Never merge customers on
+a relay address or create a second deal from a partial resend. Replay a full
+request and a redacted reminder in both orders. Verify a single enquiry,
+one owner and no private details returned to an unverified party.

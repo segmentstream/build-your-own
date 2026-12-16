@@ -10,7 +10,7 @@ current versions; the CLI tells you when a newer release is available, and
 | `segmentstream` CLI | `curl -fsSL https://segmentstream.com/install.sh \| sh` | Create, check, run and deploy projects; authorize connections; query the warehouse | All |
 | [`@segmentstream/ontology`](https://www.npmjs.com/package/@segmentstream/ontology) | npm | Entities, properties, relationships, actions, roles, workflows and metrics: the app's backend, its API and MCP tools | All with records |
 | [`@segmentstream/app`](https://www.npmjs.com/package/@segmentstream/app) | npm | Sign-in, the ontology client and warehouse queries in the Next.js app | All with screens |
-| [`@segmentstream/agent`](https://www.npmjs.com/package/@segmentstream/agent) | npm | The workspace agent in Slack, Telegram or WhatsApp | company-agent, and every blueprint's agent skills |
+| [`@segmentstream/agent`](https://www.npmjs.com/package/@segmentstream/agent) | npm | The workspace agent in web chat, Slack, Telegram, WhatsApp or email | company-agent, and every blueprint's agent skills |
 | [`@segmentstream/web-tracker`](https://www.npmjs.com/package/@segmentstream/web-tracker) | npm | Browser page views and server request evidence sent to an event stream | marketing-analytics, ad-fraud-detection |
 | [`segmentstream-pipeline`](https://pypi.org/project/segmentstream-pipeline/) | PyPI (pre-release) | Ingestions, SQL models, checks, jobs and schedules in the warehouse | marketing-analytics, ad-fraud-detection, bookkeeping |
 | [`segmentstream-connections`](https://pypi.org/project/segmentstream-connections/) | PyPI | Declaring OAuth and API-key connections to providers | Any blueprint that reads a provider |

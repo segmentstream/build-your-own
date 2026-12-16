@@ -139,3 +139,10 @@ time, and no workflow or agent task role is granted them:
 - changing a book's settings, the chart of accounts or a tax rate;
 - marking a company as one of your own, or unmarking it, and changing an own
   company's legal name, address, registration or tax id.
+
+## Optional intake and asset decisions
+
+Which evidence may suggest a bank match? Who approves a match when several
+balances qualify? Do suppliers require advances before equipment arrives?
+Default to manual review for ambiguous entries. Enable advance clearing
+only after the accountant confirms the posting and reversal rules.

@@ -14,7 +14,7 @@ those examples: each one is the design, the questions to ask, the rules that
 must always hold and the mistakes to avoid, taken from software already running
 in production.
 
-Nothing here is installed. Give your coding agent this repository and say what
+Give your coding agent this repository and say what
 you want. It asks about your company, shows you a plan, and builds your own
 version on [SegmentStream](https://segmentstream.com), the platform for a
 company's custom software and AI agents. Your agent writes the business logic;
@@ -46,7 +46,7 @@ Paste that into Claude Code, Codex or Cursor. Other things to ask for:
 | [Email marketing](blueprints/email-marketing/) | Consent, audiences on your own CRM data, campaigns with approval, delivery events | Mailchimp, Klaviyo | stable |
 | [Bookkeeping](blueprints/bookkeeping/) | One journal, invoices, bills, fixed assets, multi-currency, P&L and balance sheet | Xero, QuickBooks | stable |
 | [Ad fraud detection](blueprints/ad-fraud-detection/) | A verdict with evidence for every website session: bots, automation, data-centre and proxy traffic, AI agents; the full rule set we run in production | ClickCease, traffic verification vendors | stable |
-| [Company agent](blueprints/company-agent/) | An AI agent in Slack, Telegram or WhatsApp that works on your records with each person's permissions | Microsoft 365 Copilot, Slack AI | preview |
+| [Company agent](blueprints/company-agent/) | [One agent, several bots and inboxes](docs/agent-examples.md), with each person’s permissions and reviewed sales replies | Microsoft 365 Copilot, Slack AI | preview |
 | [Drive](blueprints/drive/) | Folders, online documents, versions, sharing and comments, linked to your records | Google Drive, Google Docs | stable |
 | [E-signature](blueprints/e-signature/) | Envelopes, signers, a signing page and sealed, timestamped PDFs | DocuSign | stable |
 
@@ -75,7 +75,7 @@ screens and reports that make the software yours.
 | **Pipelines.** Managed orchestration of ingestions and models: schedules, daily partitions, backfills, retries, checks and lineage, each step in its own isolated worker. | An orchestrator, its workers and a transformation tool |
 | **Secure connections.** OAuth and API-key connections to the tools you use, in and out. Credentials stay in SegmentStream and reach the provider through a proxy; your code never sees them. | A secrets store, token refresh and connectors |
 | **Workflows and webhooks.** Durable processes started by an action, a schedule or a webhook, with retries and a record of every run. | A job queue, its workers and webhook endpoints |
-| **A company agent.** Your team's agent in Telegram, Slack or WhatsApp, acting with each member's own permissions. | An agent runtime and chat integrations |
+| **A company agent.** One agent can answer through multiple Telegram bots, WhatsApp numbers, Gmail mailboxes, Slack apps and web chat. | An agent runtime and chat integrations |
 | **Hosting and safe change.** Deploys from your Git repository to your own domain or a segmentstream.app address, previews, and development sessions on a private copy of production data, in the region you choose (EU or US). | Servers, CI and staging environments |
 
 Public pages, your own domain, work that takes minutes, AI models without API
@@ -116,15 +116,15 @@ repository.
 
 The full procedure your agent follows is in [AGENTS.md](AGENTS.md).
 
-## Why blueprints, not open source
+## Run an open source example
 
-In April 2026 Andrej Karpathy [suggested](https://x.com/karpathy/status/2040470801506541998) that, with coding agents, there is less
-point in sharing code: share the idea, and the other person's agent builds a
-version for their needs. We agree, with one change. For a ledger, an
-e-signature or an identity graph, an idea is not enough: some rules must never
-break, and agents keep making the same mistakes. So each blueprint carries the
-idea, the questions to ask, the invariants with their tests, and the pitfalls
-we hit in production. [How it works](docs/how-it-works.md) explains the format.
+The [examples](examples/README.md) show how to implement and test difficult
+parts of each blueprint. Try the [E-signature example](examples/README.md#e-signature)
+to see how a changed PDF, wrong recipient or mismatched timestamp is rejected.
+The local tests use invented data and require no SegmentStream account.
+The [agent guide](docs/agent-examples.md) walks through a sale across several
+channels. [How it works](docs/how-it-works.md) explains how these examples fit
+into a full project.
 
 ## Taken from software in production
 

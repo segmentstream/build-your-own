@@ -53,23 +53,19 @@ Mistakes already made building CRMs on the platform, and what to do instead.
   action's `prepare` before the transaction committed, or by editing the post
   before the write.
 - **Instead:** an `after(Lead.actions.submit)` workflow posts with
-  `AgentChat.actions.postMessage` and a key built from the lead id. Never send
+  `AgentChat.actions.send` as `"me"` and a key built from the lead id. Never send
   from `prepare` for a write that may still fail; never resend an `uncertain`
   post.
 
-## 6. A notification sender built from scratch, or one promised for Slack
+## 6. Two senders for the same reply
 
-- **Symptom:** a `notification` entity, a Telegram or Slack client in ontology
-  code, bot tokens in environment variables, chat ids in constants; or a plan
-  that promises new-lead posts in Slack or WhatsApp.
-- **Cause:** not knowing the platform posts exact text to agent chats, and
-  only to Telegram team chats today. The agent answering members in Slack does
-  not mean a workflow can post there.
-- **Instead:** the built-in `chat_post_message` through the agent's Telegram
-  connection, with the chat found by `purpose`. Posts cannot be edited and
-  carry no buttons; link to the app. With Slack, WhatsApp or no chat, email
-  the owner with `lead.emailOwner` and say in the plan that chat posts wait
-  for the platform.
+- **Symptom:** a customer gets a duplicate email or the wrong mailbox replies.
+- **Cause:** a mailbox workflow and the agent channel both own sending, or
+  an integration guessed the sender from a provider name.
+- **Instead:** assign one intake and one delivery path per source. Keep
+  customer replies on the original channel. Use built-in delivery for an
+  approved sales group with a stable key. Verify access, bindings and receipt
+  before relying on it. Fall back to the owner email for internal notices.
 
 ## 7. A link in the chat that changes a record
 

@@ -32,7 +32,9 @@ include credentials, customer data or exports.
 Most improvements are small and valuable: a missing invariant, a pitfall you
 hit, a variation for your country or industry, a better interview question.
 Open a pull request against the blueprint's files. Run `node scripts/check.mjs`
-first.
+first. For example changes, follow [the local setup](examples/README.md)
+and run `npm run check`. Use only invented inputs and test doubles or
+local services. Document what a passing example leaves unverified.
 
 ## Contribute a blueprint
 

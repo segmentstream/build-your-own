@@ -129,7 +129,7 @@ cause and what to do instead.
 
 - **Symptom**: a new sales hire sees salaries, margins and the bank balance in the app
   and through the agent.
-- **Cause**: `member` kept the default `*:read`, which covers every business entity,
+- **Cause**: a legacy role kept `*:read`, which covers every business entity,
   restricted documents included.
 - **Instead**: list `member`'s reads by name, give finance reads through finance
   roles, put sensitive files in Drive's confidential class or a `restricted_document`

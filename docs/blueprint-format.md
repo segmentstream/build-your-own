@@ -59,6 +59,11 @@ says which exist.
   a way built projects must follow. Every change gets an entry in
   [CHANGELOG.md](../CHANGELOG.md), which is how an agent updates a project built
   from an earlier version.
+- `examples` is an optional list of repository-relative TypeScript paths
+  in `examples/<id>/`. Include every file once and supply a `.test.ts`.
+  Keep the scope and omissions in [the example guide](../examples/README.md).
+  Examples have their own dependency lock and CI tests. `reference: true`
+  is reserved for a complete workspace reference.
 - `testedWith`: the SDK versions of the last build that followed the blueprint
   end to end and passed every invariant test. Optional; leave it out until such a
   build exists.

@@ -77,6 +77,19 @@ for (const id of ids) {
   for (const component of meta.components ?? []) {
     if (!COMPONENTS.includes(component)) fail(`${where}: unknown component "${component}"`);
   }
+  // Examples are independent slices. Only a complete workspace earns reference: true.
+  const folder = join(root, "examples", id);
+  const actual = existsSync(folder)
+    ? readdirSync(folder).filter((file) => file.endsWith(".ts")).map((file) => `examples/${id}/${file}`)
+    : [];
+  const examples = meta.examples ?? [];
+  if (!Array.isArray(examples) || examples.some((file) => typeof file !== "string") ||
+      JSON.stringify([...examples].sort()) !== JSON.stringify(actual.sort())) {
+    fail(`${where}: examples must list the TypeScript files in examples/${id}/ exactly once`);
+  }
+  if (actual.length && !actual.some((file) => file.endsWith(".test.ts"))) {
+    fail(`${where}: runnable examples need a .test.ts file`);
+  }
   blueprints.push(meta);
 }
 
@@ -92,6 +105,12 @@ for (const meta of blueprints) {
   }
 }
 
+for (const id of readdirSync(join(root, "examples"))) {
+  if (statSync(join(root, "examples", id)).isDirectory() && !known.has(id)) {
+    fail(`examples/${id}: unknown blueprint`);
+  }
+}
+
 const rank = (id) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
 blueprints.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
 
@@ -102,6 +121,7 @@ const registry = {
   description:
     "Blueprints for building a company's own software with a coding agent on SegmentStream. Read AGENTS.md first.",
   procedure: "AGENTS.md",
+  exampleGuide: "examples/README.md",
   foundation: "foundation/FOUNDATION.md",
   blueprints: blueprints.map((meta) => ({
     ...meta,
@@ -121,6 +141,8 @@ const llms = [
   `- [AGENTS.md](${RAW}/AGENTS.md): the build procedure a coding agent follows`,
   `- [What the platform supports](${RAW}/docs/platform.md): public pages, sign-up, website guests, your own domain, the framework, where data lives, work that takes minutes, AI models without API keys and pricing, in short answers`,
   `- [registry.json](${RAW}/registry.json): every blueprint with its metadata`,
+  `- [Runnable examples](${RAW}/examples/README.md): SDK role tests, PDF timestamps and decision rules. Use each registry entry's examples array for source paths.`,
+  `- [Company agent examples](${RAW}/docs/agent-examples.md): bots, permissions, email, WhatsApp and external assistants over MCP`,
   `- [Foundation](${RAW}/foundation/FOUNDATION.md): shared companies, contacts, members and conventions`,
   `- [SDKs](${RAW}/SDKS.md): the public SDKs and where they are documented`,
   `- [Testing](${RAW}/docs/testing.md): milestones, the test harness in kernel/, and how to test each kind of invariant`,

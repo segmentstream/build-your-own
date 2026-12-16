@@ -54,12 +54,14 @@ invented files. "Fixtures" below means that set.
    colleague, approved with `editor` and no end, gets at most `commenter`, the
    same end and no downloads; narrowing Grace's share narrows the colleague's.
 
-8. **An expired share opens nothing through any action from its expiry instant,
-   and nothing anywhere after the next sweep.**
-   Why: an end date is a promise to the owner.
-   Test: give Grace a share ending at T. At T plus one second, `open` is refused.
-   Run the sweep. Expected: the share is `expired` and `document_find` as Grace
-   returns nothing.
+8. **Expired grants no longer authorise use.**
+   Why: a delayed background task must not extend a promised deadline.
+   Test: extend a deadline from T to U, then run the old timer. It must leave
+   the new grant intact. At U, delay the worker and attempt to open, list,
+   export and fetch bytes via the direct route, a derived share and an agent.
+   No access through that grant. Run timer and sweep twice. Assert the
+   effective grantees are cleared, keeping independent valid grants intact.
+   If timed access is disabled, test that creation of timed grants fails.
 
 9. **People outside the company never receive an internal comment or note.**
    Why: internal notes hold negotiating positions and opinions about the reader.
@@ -159,3 +161,21 @@ invented files. "Fixtures" below means that set.
     Test: scan the app's source for queries through `segmentstream.warehouse`.
     Expected: none names a Drive entity's view (`ontology.document`,
     `ontology.document_…`, `ontology.drive_settings`).
+
+23. **An approved copy records its exact source when review is enabled.**
+    Why: drafts should not alter signed or issued terms.
+    Test: approve v1, leave v2 pending and copy. Expect v1. Approve v2.
+    A second copy uses v2 and the first stays unchanged. Without any
+    approved version or with an unresolved clause, release fails.
+
+24. **An archive enforces each download rule.**
+    Why: a bulk export is another delivery path.
+    Test: let a guest download the current view without reading history.
+    Compare a direct export and a ZIP entry. Revoke download and retry
+    both. Compare stored sealed bytes and each exported signed digest.
+
+25. **Optional public editions publish and withdraw as a unit.**
+    Why: changing permissions on HTML alone could leave its PDF public.
+    Test: ambiguous edit, failed cover, mismatched PDF and unknown version
+    cannot switch the pointer. Withdraw a published deck and retry every
+    route. Check one slide per PDF page and token-free events and logs.

@@ -42,6 +42,11 @@ It is built to replace DocuSign, Adobe Acrobat Sign and similar tools.
 - Durable workflows for sending, reminders and sealing, and hosting for the
   signing page people outside your company open.
 
+## Try it locally
+
+[Run two examples](../../examples/README.md#e-signature) with invented PDFs.
+See a changed document fail acceptance and verify a test timestamp offline.
+
 ## Build it
 
 ```text

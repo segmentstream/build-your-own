@@ -14,6 +14,7 @@ need one, add a thumbs-up to its request or
 | Hotel and short-stay operations | Hotels, guest houses, serviced apartments | Cloudbeds, Mews | Room inventory by night, rate plans, channel availability, check-in and housekeeping states |
 | Restaurant operations | Restaurants, cafés, dark kitchens | Toast, Square for Restaurants | Menus and modifiers, orders by station, stock depletion by recipe, shifts and tips |
 | Field service | Trades, maintenance, installation, cleaning | ServiceTitan, Jobber, Housecall Pro | Jobs, dispatch and routes, quotes to invoices, technicians on mobile, parts used on site |
+| Architecture and interiors | Design studios | Studio management tools | Project permissions, revision history, licensed materials, rendered previews, approval and delivery |
 | Construction projects | General contractors, builders | Procore, Buildertrend | Budgets and change orders, subcontractors, RFIs and submittals, retention |
 | Property management | Landlords, property managers | AppFolio, Buildium | Units, leases, rent schedules and arrears, maintenance requests, owner statements |
 | Legal practice | Law firms, legal teams | Clio | Matters, time and expenses, trust accounting, conflict checks, deadlines |

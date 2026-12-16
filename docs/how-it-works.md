@@ -1,12 +1,9 @@
 # How it works
 
-## Blueprints, not packages
+## Blueprints and executable examples
 
-Open source software is finished code you install and then bend to fit your
-company. A template is a copy that starts drifting from its source the day you
-fork it. A blueprint is neither. It is what we learned running a piece of
-company software in production, written so a coding agent can build your own
-version of it:
+Each blueprint describes a piece of company software and gives the coding
+agent the following information.
 
 - **the design**: records, actions, roles, workflows, data flow and screens;
 - **the interview**: what to ask you, and what each answer changes;
@@ -18,6 +15,10 @@ Your agent reads the blueprint, asks you the questions, shows you a plan, and
 writes the software into your own repository. Two companies that build from the
 same blueprint end up with different software, because they sell, invoice and
 report differently.
+
+[Runnable examples](../examples/README.md) use open source code and synthetic
+data to demonstrate individual rules. Read the tests to see which cases pass.
+The application still needs its own integrations, permission checks and tests.
 
 ## What SegmentStream provides
 

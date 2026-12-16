@@ -160,9 +160,21 @@ action trigger on `contact.subscribe` starts a per-contact workflow that `sleep`
 between steps and sends each step as an `EmailMessage` through the same consent
 and suppression checks, with its own approved content.
 
+Pin an approved sequence version per enrolment. For each step record the
+wake-up time, permitted branch, owner and stable key (enrolment, step,
+recipient). After a wait, reload current consent, suppression, lead status
+and approved content before branching and again before sending. Exit on
+withdrawal or disqualification. A human decision may pause or end the run.
+A changed message needs a new test and approval. Reserve one delivery
+atomically. Reconcile uncertain outcomes before retrying. Never choose a
+transactional path merely because a marketing send was blocked.
+
 ## Transactional email
 
 Out of scope. If the company sends receipts or notices from the same project,
 give them a sender of kind `transactional`, a separate subdomain, and a send path
 that checks `emailStatus` but never marketing consent, so a person who left the
 newsletter still gets their invoice.
+
+Only allowlisted service events can invoke the transactional sender with
+their corresponding reviewed templates. No sender-selected category switch.

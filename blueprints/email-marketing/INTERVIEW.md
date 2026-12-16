@@ -106,6 +106,12 @@ already said. Never ask for API keys, passwords or real subscriber lists in chat
 - **Default:** a plain single-column layout with the logo, the heading, the
   body and the sender's footer, plus a plain-text part.
 
+### 12. Do you need a sequence with waits or human decisions?
+
+Name the trigger, owner, stop conditions, approval scope and allowed branches.
+Default to one campaign. Keep receipts and required service notices on a
+separate allowlisted path.
+
 ## Decisions a person makes every time
 
 - **Approving a send**, with its exact recipient count and time. Never an agent

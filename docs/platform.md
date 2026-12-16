@@ -8,6 +8,10 @@ or going online, and its `AGENTS.md`, `docs/` and `.agents/skills/` describe eve
 platform. An agent whose sandbox cannot reach segmentstream.com asks the person to allow that
 domain in the sandbox's network settings.
 
+**Can one workspace have two bots?** Yes. Name each channel and give it its own connection.
+One bot can also serve several roles. Your staff can separately connect a personal assistant
+over MCP. [See how a sale moves from a conversation to a reviewed quote](agent-examples.md).
+
 **Can people open pages without signing in?** Yes. The paths listed in `publicPaths` in
 `app/src/proxy.ts` are open to anyone, such as a landing page or a public form, and each covers
 the paths under it, so `/` opens the whole app. Every other page asks for sign-in.

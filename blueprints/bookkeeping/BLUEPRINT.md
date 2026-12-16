@@ -1,5 +1,7 @@
 # Bookkeeping: design
 
+[Run the local example](../../examples/README.md#more-examples) · [match.test.ts](../../examples/bookkeeping/match.test.ts)
+
 ## 1. Purpose
 
 Keep a company's books: one general ledger per own legal entity, fed by sales invoices,
@@ -366,8 +368,8 @@ reopening periods are `destructive: true`; reads are `readOnly: true`.
 
 Roles are named for jobs. The foundation's single `finance` job is split in four here;
 a company that wants one role gives `finance` the `accountant` permissions. Finance
-records are confidential, so `member` must not keep the default `*:read`: list the
-non-finance entities members read by name.
+records are confidential. Give staff explicit named reads and remove any
+legacy `*:read` baseline before inviting people outside finance.
 
 | Role | Holder | Permissions |
 | --- | --- | --- |
@@ -532,7 +534,7 @@ Do the same for email delivery and bank feeds rather than assuming they exist.
 7. `FixedAsset`, depreciation, disposal, `book.revalue` and `monthEndClose`. Check:
    three months of depreciation stop at the residual; revaluation posts the expected
    difference.
-8. `FinanceQuestion`, the finance roles, `member` without `*:read`, and
+8. `FinanceQuestion`, the finance roles, a check for legacy wildcard reads, and
    `restricted_document` if needed. Check: a viewer can read but not post; a member
    without a finance role sees no journal.
 9. Agent instructions, the posting rules in descriptions and, with the

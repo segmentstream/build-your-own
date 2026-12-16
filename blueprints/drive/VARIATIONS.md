@@ -5,14 +5,13 @@ changes, and the default this blueprint takes.
 
 ## Who is inside
 
-- **Options:** a `team` role held by employees (default); every member is staff,
-  so `member` holds the team permissions; several teams with their own company
-  folders.
-- **Changes:** with no outsiders signing in, `member` may hold the team's fenced
-  reads and actions, and `guest` disappears. Per-team areas are top-level folders
+- **Options:** a `team` role held by employees (default), or several explicit
+  roles with their own company folders.
+- **Changes:** with no outsiders signing in, omit `guest` and keep staff
+  grants explicit. Per-team areas are top-level folders
   with `defaultTeamAccess: restricted` shared with that team's members, or a
   confidential class per team when it must be closed to admins too.
-- **Default:** a `team` role; `member` reads nothing of Drive.
+- **Default:** a `team` role; no shared baseline reads.
 
 ## Outside sharing
 
@@ -174,3 +173,18 @@ changes, and the default this blueprint takes.
 - **Options:** 100 MiB per file (default); up to the platform's per-file limit for
   video or design files.
 - **Default:** 100 MiB.
+
+## Optional publication of a page or slide deck
+
+Default to named invitations. Publication needs an explicit owner decision
+and a separate permission. Freeze sanitised HTML, fonts and approved assets
+as one edition. Reject active content and unapproved external resources.
+Generate the cover and PDF from that edition, one slide per page for decks.
+Verify all outputs before atomically switching the public pointer. Apply a
+text edit only if its target is unique. A failed update leaves the previous
+edition intact.
+
+A file link follows its field. For immutable output, link a field on that
+edition. Apply expiry and withdrawal to page, assets, preview, PDF and cached
+routes. Never expose a private source, token or other edition through a
+public URL. Previously downloaded copies cannot be recalled.

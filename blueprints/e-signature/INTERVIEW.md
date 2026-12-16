@@ -129,3 +129,12 @@ what will happen, and waits for a yes:
   marking a company as own.
 - **Running the seed script** anywhere but development: submitting emails
   people.
+
+## Before choosing the signing and sealing path
+
+Who can issue and verify a human signing challenge? Which timestamp authorities
+and assurance policy are acceptable? Must staff wait in the app for rendering?
+Default to a ready PDF. Enable background preparation only if its immutable
+output can be reviewed before consent. If the policy needs a qualified service
+or no trusted proof issuer is available, use a suitable provider or leave live
+signing disabled. Run the offline examples before designing the integration.

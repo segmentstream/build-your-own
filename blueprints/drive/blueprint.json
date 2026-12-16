@@ -1,6 +1,6 @@
 {
   "id": "drive",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "title": "Drive",
   "tagline": "Company files and online documents in one folder tree, with versions, PDFs, sharing, comments and an access log.",
   "replaces": [
@@ -42,5 +42,9 @@
   "screens": [],
   "authors": [
     "segmentstream"
+  ],
+  "examples": [
+    "examples/drive/edition.test.ts",
+    "examples/drive/edition.ts"
   ]
 }

@@ -117,3 +117,19 @@ reviewed field layout through the envelope fingerprint.
 | Outside access ends | A workflow deactivates outside members a set number of days after their last envelope completes. |
 | Bulk send | One document to many separate recipients becomes one envelope each, created by a workflow from a list. |
 | Public verification | `/verify` open to anyone, answering only whether a file matches a sealed envelope and when it was sealed. Default: members only. |
+
+## Asynchronous preparation of a PDF
+
+By default wait for the printed version before adding an online document.
+If preparation is slow, add a separate preparation request. Pin the immutable
+snapshot revision, hash, renderer and font versions. Wait for both a verified
+Drive PDF for that snapshot and the sender's request. Either event may arrive
+first. Under a lock check freshness, cancellation and current permissions,
+freeze once, then show those bytes for review. Never collect consent on a
+placeholder or change the PDF under an existing approval.
+
+Key the job by document, snapshot and preparation request. Reuse its result
+after a retry. Bound retries, surface stuck jobs and reconcile missed events.
+Test simultaneous completion, duplicate events, an edit, a late print after
+cancellation and a failed render. Expect at most one frozen item and no email
+until an authorised submit. After acceptance, resume sealing from saved items.

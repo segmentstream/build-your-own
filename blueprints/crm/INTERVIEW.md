@@ -88,7 +88,7 @@ routing rules and the roles; none of them is ever a real customer record.
 
 - **Why it matters:** small teams want everyone to see everything; larger ones
   keep reps to their own records and managers over all.
-- **What changes:** whether `member` reads CRM records; whether `sales` changes
+- **What changes:** which staff roles read CRM records and whether `sales` changes
   any deal or only its own (scoped permissions on `owner: me`); who holds
   `salesManager`.
 - **Default:** everyone in `sales` sees and changes every lead and deal; one
@@ -98,16 +98,10 @@ routing rules and the roles; none of them is ever a real customer record.
 
 - **Why it matters:** a notification is useful only where people look, and a
   group chat often includes people who should not read a lead's message.
-- **What the platform can do today:** the company agent answers paired members
-  in Telegram, Slack and WhatsApp, but workflows post to team chats only in
-  Telegram. With Slack, WhatsApp or no team chat, the plan offers owner emails
-  and never promises chat posts.
-- **What changes:** with Telegram, whether the announcement and digest
-  workflows are built, the chat whose purpose is `sales`, whether owners also
-  get an email, and the fields the message may carry. Otherwise only the owner
-  email.
-- **Default:** in Telegram, post to the `sales` chat with name, company, source
-  and a link, and email the owner; otherwise email the owner only.
+- **What changes:** choose a supported destination, the sender, the
+  authorised audience and the fields the chat may carry. Verify the
+  connection before promising a notice. Check the original thread.
+- **Default:** email the owner. Add a configured sales group only by choice.
 
 ## 11. What do you have today that must come over?
 
@@ -126,6 +120,18 @@ routing rules and the roles; none of them is ever a real customer record.
 - **Default:** reads, claims, stage moves, next steps and logged activities
   run at once; qualifying, disqualifying, won, lost and corrections show a
   card.
+
+## 13. Should the team review replies in a shared inbox?
+
+- Which addresses, numbers and bots receive enquiries? When is a new message
+  about the same deal? What verifies the customer, especially after a channel
+  change or a forwarded message?
+- Who owns the next step, verifies current price and availability, reviews
+  files and recipients and takes over a conversation? Which changes to the
+  sales playbook require approval?
+- **Default:** leave inbox intake off. When selected, use one path per
+  message, review every external sales reply and leave ambiguous matches
+  for staff. Show a proposed deal before creating it.
 
 ## Always a human decision
 

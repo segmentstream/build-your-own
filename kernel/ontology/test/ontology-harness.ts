@@ -20,8 +20,8 @@ import {
   migrate,
   type Ontology,
   type OntologyServiceRuntime,
-  permissionsOf,
-  principalScopes,
+  resolvePrincipalByIdentity,
+  type Where,
   type Principal,
   reconcileWorkflowUsers,
   resolvePrincipalByApiKey,
@@ -60,7 +60,7 @@ export interface TestOntology {
   /** One record as the runtime decodes it, read without permission checks. */
   record(entity: string, id: string): Promise<Record<string, unknown>>;
   /** Records matching a find query (wire names, limit at most 200), read without permission checks. */
-  find(entity: string, where: Record<string, unknown>, limit?: number): Promise<ReadonlyArray<Record<string, unknown>>>;
+  find(entity: string, where: Where, limit?: number): Promise<ReadonlyArray<Record<string, unknown>>>;
   /** A signed-in member holding the roles, created on first use. */
   member(email: string, roles: ReadonlyArray<string>, name?: string): Promise<Principal>;
   /** A service user whose API key holds exactly the roles. */
@@ -150,15 +150,14 @@ export async function openOntology(ontology: Ontology, options: OpenOptions = {}
         )
       ).items,
     async member(email, roles, name) {
-      const summary = await exec(grantMemberRoles(ontology, { email, name, roles: roles.map(wire) }));
-      const held = ["member", ...summary.roles];
-      return {
-        id: summary.id,
-        kind: "member",
-        roles: held,
-        permissions: permissionsOf(ontology.roles, held),
-        ...principalScopes(ontology.roles, held),
-      };
+      await exec(grantMemberRoles(ontology, { email, name, roles: roles.map(wire) }));
+      // Use the SDK's sign-in rules for both explicit roles and the earlier built-in member.
+      return exec(resolvePrincipalByIdentity(ontology, {
+        identityProvider: "test",
+        identitySubject: email.trim().toLowerCase(),
+        email,
+        name,
+      }));
     },
     async apiKey(name, roles) {
       const created = await exec(createServiceUser(ontology, { name, roles: roles.map(wire), keyLabel: name }));

@@ -235,3 +235,11 @@ to repeat. Ibis and SDK mistakes that every pipeline blueprint shares (self-join
   `visitors` counts distinct IDs.
 - **Instead**: show visitors and people with consent (`consent` = `granted`) next to the
   totals, and say on the page which one a number is.
+
+## The overview disagrees with the agent
+
+A channel filter applied only to the chart leaves the aggregate numerator
+open to organic sales. Inspect the metric's own filters and aligned keys.
+Compare the ungrouped result against paid allocations divided by total
+matching cost. Never sum values across attribution models or show a
+demonstration feed as live revenue.

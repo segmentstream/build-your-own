@@ -4,19 +4,20 @@ Ask these in one message, with the default for each. Skip what the person
 already said. Never ask for bot tokens, passwords or real records in chat; the
 person authorizes connections in the console after deploy.
 
-## 1. Where does your team talk?
+## 1. Who writes to you and where should each reply come from?
 
-Slack, Telegram, WhatsApp, or several?
+List the website, app, Telegram bots, WhatsApp numbers, Slack apps and Gmail
+mailboxes. Do two teams need different senders, or can one bot serve both?
+Would anyone prefer their own assistant, such as ChatGPT or Claude?
 
-- Why: the channel decides the connection, how groups and threads work, and how
-  members link their accounts.
-- Changes: Telegram is set up by `segmentstream agent init`. Slack needs a
-  Slack app created from the console. WhatsApp chats are one person each, so
-  there are no groups and messages outside a 24-hour window are limited. Several
-  channels share one agent and one set of instructions. Routines post to team
-  chats through the built-in delivery, which today serves Telegram; check your
-  `docs/agent.md` before promising scheduled posts elsewhere.
-- Default: the tool the team already uses most; Telegram if none.
+- Why: one agent can have multiple channels of the same kind. A personal
+  assistant uses a separate connection to the workspace over MCP.
+- Changes: record the job, audience, channel name, connection, persona,
+  account verification, permitted actions, review policy and fallback for
+  each route. Check the installed SDK for delivery and attachment limits.
+- Default: start with one staff channel. Leave customer intake, public access
+  and additional connections off until chosen. If all you need is personal
+  access to existing records, offer read-only MCP without provisioning a bot.
 
 ## 2. Which group chats should it join, and what is each one for?
 
@@ -26,7 +27,7 @@ For example: the whole team, sales, finance, a place to drop documents.
   them to decide when to speak there, and routines use them to find where to
   post.
 - Changes: the purposes (`team`, `sales`, `finance`, `filing`, ...), the routing
-  examples in `groups.smart.instructions.append`, and which routine posts where.
+  examples in `agent/groups/instructions.md`, and which routine posts where.
   A group's members see everything the agent says there, so finance work needs
   its own group.
 - Default: one team chat, plus one chat per department that has its own records,
@@ -44,12 +45,12 @@ For example: the whole team, sales, finance, a place to drop documents.
 
 ## 4. Who should be able to use it, and with which roles?
 
-- Why: the agent has no permissions of its own. It does exactly what the person
-  asking may do. If roles are too broad, the agent is too.
-- Changes: which members are invited, their roles, and whether `member` keeps a
-  broad read such as `*:read` (routines inherit it).
-- Default: invited members only, each with the job roles from the foundation;
-  `member` reads only what everyone may read.
+- Why: a person can be a customer in the app. A bot name cannot certify staff.
+- Changes: decide who can join, how accounts are linked, what a guest can do,
+  who can see only their own records and who can act across the queue. Name
+  the reviewer and test people with more than one role.
+- Default: explicit staff roles. No customer access to staff records. No
+  unverified lookup by name, phone number or order number alone.
 
 ## 5. What should it call itself, and what do people call it in groups?
 
@@ -125,15 +126,33 @@ open questions.
 - Default: the starter's model and a cap of 2 US dollars per session, after which
   the member is asked to continue.
 
+## 13. What should happen when a customer asks for a quote?
+
+- Which steps need live stock, dates, pricing or a policy document? Who
+  checks the recipients, files, promise and next step? Where should a person
+  take over if the facts are missing or the customer writes again?
+- Default: no outbound sales reply without staff review. Hold the draft,
+  keep internal notes separate, recheck changed inputs and use one sender.
+  For live web chat, offer a handoff. Use the CRM interview for deal rules.
+
+## 14. Which assistants and which data may leave the workspace?
+
+- Decide per workspace which personal clients may connect, who grants access,
+  how to revoke it, which data may reach each client, what messages and files
+  are kept, who can read them and what aggregate measures show success.
+- Default: only approved clients with read-only OAuth. Collect counts before
+  considering transcripts. Test with invented records.
+
 ## Always a human decision
 
 Whatever the answers, the agent never decides these on its own, and routines
 never do them unattended:
 
-- sending anything to a customer, supplier or other outsider;
+- sending a sales reply, formal notice or document to an outsider;
 - signing, or sending a document for signature;
 - moving money, posting to the ledger beyond rules the company agreed, filing
   a tax return;
 - deleting or merging records;
 - granting or revoking access, inviting or deactivating members;
-- posting in a chat other than the one the request came from.
+- posting outside the current chat unless a person approved the specific
+  routine, destination and content policy in advance.

@@ -1,5 +1,7 @@
 # Ad fraud and bot detection: blueprint
 
+[Run the local example](../../examples/README.md#more-examples) · [evidence.test.ts](../../examples/ad-fraud-detection/evidence.test.ts)
+
 ## 1. Purpose
 
 Judge every request to the company's website, every session and every conversion
@@ -111,8 +113,9 @@ actions (VARIATIONS.md).
   uses the CRM's `lead:read` ("traffic quality comes with access to leads"); without the
   crm blueprint, use `conversion:read`. Holders see raw IPs and user agents there. A
   narrower evidence permission is a variation.
-- `member` (built in): never `*:read` for analytics unless the company decides everyone
-  may see it, as marketing-analytics says.
+- Grant analytics reads explicitly. Check legacy implicit roles for
+  `*:read`. A shared document, signing invitation or guest chat must never
+  open evidence or CSV exports. Check permissions again at download time.
 - No workflow role or API key reads raw evidence. The agent acts with the member's
   permissions.
 

@@ -1,5 +1,7 @@
 # Marketing analytics
 
+[Run the local example](../../examples/README.md#more-examples) · [ratios.test.ts](../../examples/marketing-analytics/ratios.test.ts)
+
 ## 1. Purpose
 
 Show a company where its visitors come from, what its advertising costs and which
@@ -118,8 +120,26 @@ conversion, as above; an online store's defaults:
   `sessionDate`, `channelGroup` ↔ `channelGroup`, and `{ adCost: "currency",
   attributedConversion: null }` so a currency filter reaches spend only. For lead
   generation, `cpaLeadLastClick` over `leadsLastClick`.
-- `roasPurchaseLastClick` = `purchaseValueLastClick` ÷ `adCost.spend`, aligned on date,
-  channel group and currency. Requests filter one currency.
+- `paidRoasPurchaseLastClick` = `paidPurchaseValueLastClick` divided by
+  `adCost.spend`. The numerator includes only purchase allocations to
+  `paid_search`, `paid_social` and `other_paid` under `last_click`. Use the
+  same reviewed list for costs, attribution and reports. Align session day
+  to cost day, channel group and currency. For a first-click report define
+  the same pair with `first_click`. Use filtered paid credit for overall paid
+  CPA too. Keep the older `roasPurchaseLastClick` only in an explicitly
+  filtered paid channel breakdown. Never average channel ratios.
+- Optional `mer` = all net sales by order day divided by total spend for
+  that day. Use one final row per order including unattributed orders. Read
+  the order table directly, so joining to allocations cannot multiply sales.
+  MER has no attribution model or channel breakdown. Show it only when the
+  store supplies complete orders.
+
+The dashboard and assistant must call the same named metric. Include model,
+currency, effective date basis, reporting zone and period in the answer.
+Require one currency per ratio and matching day boundaries on both sides.
+If ad account time zones differ, reconcile before aggregation or split the
+report. Show an unavailable result for zero or missing spend. Distinguish
+missing source data from a verified zero. [Run the example](../../examples/marketing-analytics/ratios.test.ts).
 - `conversionRatePurchaseLastClick` = `purchasesLastClick` ÷ `webSession.sessions`,
   aligned on session date and channel group.
 
@@ -147,8 +167,9 @@ and identity policy are code.
   `annotation:read`, `annotation:add`, and `annotation:edit` / `annotation:remove` scoped
   to `{ author: me }` with `readsAll: true`.
 - `analytics_admin`: owns the setup; `marketing` plus unscoped edit and remove.
-- `member`: the starter grants `*:read`; narrow it to leave analytics out unless the
-  company decides everyone may see it. Conversion rows carry pseudonymous person IDs.
+- Grant report access explicitly. Audit earlier implicit `member` grants
+  for `*:read`. Conversion rows carry pseudonymous person IDs. Separate
+  aggregate access from row access and test both as an invited outsider.
 
 `analytics_admin` also answers the members' feedback about the reports:
 `defineOntology({ feedback: { builders: ["analytics_admin"] } })`. Without a builder role,
@@ -627,7 +648,7 @@ then channels, campaigns and rows; record each cause as a `parity_finding` annot
 Pages check the read permissions of what they show, take a date range (default: the last
 28 complete days), and read numbers with `queryMetrics`, diagnostics with bound SQL.
 
-1. **Overview** (`/analytics`): sessions, people, conversions, value, spend, CPA, ROAS; a
+1. **Overview** (`/analytics`): sessions, people, conversions, value, spend, paid CPA, paid ROAS and optional MER, a
    daily trend with annotation markers (add one from a day); a channel table drilling to
    source / medium and campaign. Switches: model, date basis (session or conversion
    date), traffic (people, or people and agents). Every number names model and basis.
@@ -655,7 +676,7 @@ Pages check the read permissions of what they show, take a date range (default: 
 A member can ask "how many purchases did paid search bring last month under last click,
 at what CPA in EUR?" (`purchasesLastClick`, `cpaPurchaseLastClick`; `leadsLastClick` and
 `cpaLeadLastClick` for lead generation), "which campaigns had ROAS below 1 last week?"
-(`roasPurchaseLastClick` by `campaign.name`), "why did sessions drop on Tuesday?"
+(`paidRoasPurchaseLastClick` grouped by the aligned campaign key), "why did sessions drop on Tuesday?"
 (tracking health, annotations, diagnostics, channels against the week before), "which AI
 assistants read our pricing page?" (`agentVisit`), "where did this order come from?"
 (`conversion` with its `attributedConversion` rows) and "why does our purchase count
@@ -850,16 +871,28 @@ export const AdCost = entity("adCost", {
   metrics: { spend: m.sum("spendMinor", { unit: "currency", description: "Ad spend in minor units. Filter or group by currency." }) },
 });
 
-// ontology/index.ts: a model metric whose date, channel and currency filters reach both inputs.
+// In attributedConversion.metrics, alongside the all-channel purchase value.
+paidPurchaseValueLastClick: m.sum("allocatedValueMinor", {
+  where: [
+    { property: "conversionName", operator: "equals", value: "purchase" },
+    { property: "model", operator: "equals", value: "last_click" },
+    { property: "channelGroup", operator: "in", values: ["paid_search", "paid_social", "other_paid"] },
+  ],
+  unit: "currency",
+  description: "Purchase value allocated to paid sessions by last click, in minor units.",
+}),
+
+// ontology/index.ts. Both campaignKey fields use the same platform-qualified key.
 metrics: {
-  roasPurchaseLastClick: m.divide(m.ref("attributedConversion.purchaseValueLastClick"), m.ref("adCost.spend"), {
+  paidRoasPurchaseLastClick: m.divide(m.ref("attributedConversion.paidPurchaseValueLastClick"), m.ref("adCost.spend"), {
     align: [
       { attributedConversion: "sessionDate", adCost: "date" },
       { attributedConversion: "channelGroup", adCost: "channelGroup" },
       { attributedConversion: "currency", adCost: "currency" },
+      { attributedConversion: "campaignKey", adCost: "campaignKey" },
     ],
     unit: "ratio",
-    description: "Purchase value credited by last click to a day's sessions, over that day's spend. One currency.",
+    description: "Purchase value credited to paid sessions by last click, over that day's spend. One currency.",
   }),
 },
 

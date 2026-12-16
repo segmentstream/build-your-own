@@ -108,7 +108,7 @@
 
 14. **Raw evidence exposed by a wildcard.**
     - Symptom: every member can read visitors' addresses through the app or the agent.
-    - Cause: the starter's `member: { permissions: ["*:read"] }`, or app queries that
+    - Cause: a legacy `member: { permissions: ["*:read"] }`, or app queries that
       read Silver without a permission check.
     - Instead: no entity holds raw evidence; the evidence pages check their permission in
       server code before every Silver read.

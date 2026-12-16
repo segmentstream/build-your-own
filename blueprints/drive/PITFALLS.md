@@ -3,11 +3,10 @@
 Mistakes already made building document stores on the platform, and what to do
 instead.
 
-1. **The starter's `member: ["*:read"]` left in place.**
+1. **A wildcard read survives a migration.**
    Symptom: a client invited to one document finds every document, folder and
    member through `document_find` or an MCP client.
-   Cause: outsiders become app members, and `member` defaults to reading
-   everything.
+   Cause: an old implicit role or shared role grants `*:read` to outsiders.
    Instead: take `*:read` out of `member` before the first share; give each
    blueprint's reads to its own roles; test with an invented guest that every
    other entity answers 403 or nothing.
