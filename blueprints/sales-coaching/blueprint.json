@@ -1,0 +1,45 @@
+{
+  "id": "sales-coaching",
+  "category": "Sales",
+  "version": "0.1.0",
+  "title": "Sales coaching",
+  "tagline": "Compare responses to fictional sales conversations using a common rubric and turn reviewed lessons into guidance.",
+  "replaces": [
+    "Mindtickle",
+    "Seismic Learning",
+    "Second Nature"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "crm",
+    "model-evaluation"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "qualifies",
+      "summary": "Enforce minimum scores on mandatory criteria even when the average passes.",
+      "limits": "Use validated server inputs. Keep real calls and employee performance decisions out of the exercise. Validate the rubric independently."
+    }
+  ]
+}

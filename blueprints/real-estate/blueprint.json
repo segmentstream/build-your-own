@@ -1,0 +1,44 @@
+{
+  "id": "real-estate",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Real estate brokerage",
+  "tagline": "Coordinate listings, private showings and competing offers with clear representation boundaries.",
+  "replaces": [
+    "Follow Up Boss",
+    "Real Geeks"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "crm"
+  ],
+  "worksWith": [
+    "booking-scheduling",
+    "sales-commissions"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "present",
+      "summary": "Reject a withdrawn listing, revised offer or expired presentation.",
+      "limits": "Use validated server inputs. Licensed advisers should review disclosures, representation and commissions. Keep closing and escrow external."
+    }
+  ]
+}

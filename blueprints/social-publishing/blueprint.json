@@ -1,0 +1,45 @@
+{
+  "id": "social-publishing",
+  "category": "Marketing",
+  "version": "0.1.0",
+  "title": "Social publishing",
+  "tagline": "Plan a campaign across channels and publish only the approved version for each account.",
+  "replaces": [
+    "Buffer",
+    "Hootsuite",
+    "Later"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "editorial-cms",
+    "mention-monitoring"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "pending",
+      "summary": "Exclude previously delivered and uncertain placements from a campaign retry.",
+      "limits": "Use validated server inputs. Provider publishing APIs, moderation policies and live rate limits require separate integration."
+    }
+  ]
+}

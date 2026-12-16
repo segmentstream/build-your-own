@@ -1,0 +1,45 @@
+{
+  "id": "spend-approvals",
+  "category": "Finance",
+  "version": "0.1.0",
+  "title": "Spend and approvals",
+  "tagline": "Reserve budget for expenses and advances, then reconcile card receipts and cash returns.",
+  "replaces": [
+    "Expensify",
+    "Spendesk",
+    "Pleo",
+    "Ramp"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "bookkeeping"
+  ],
+  "worksWith": [
+    "bill-intake"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "reserve",
+      "summary": "Reserve budget after prior spending and pending holds, rejecting self-approval.",
+      "limits": "Use validated server inputs. An accountant should review expense policy and tax treatment. Card issuance and cash movement remain external."
+    }
+  ]
+}

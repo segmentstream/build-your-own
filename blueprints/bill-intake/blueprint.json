@@ -1,0 +1,45 @@
+{
+  "id": "bill-intake",
+  "category": "Finance",
+  "version": "0.1.0",
+  "title": "Supplier bill intake",
+  "tagline": "File incoming supplier invoices, check duplicates across channels and prepare a reviewed bill.",
+  "replaces": [
+    "Dext",
+    "Hubdoc",
+    "GetMyInvoices"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "bookkeeping",
+    "drive"
+  ],
+  "worksWith": [
+    "spend-approvals"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "classify",
+      "summary": "Distinguish repeated files, new scans and changed supplier totals.",
+      "limits": "Use validated server inputs. Keep payment execution separate. Have an accountant review tax, credits and posting treatment."
+    }
+  ]
+}

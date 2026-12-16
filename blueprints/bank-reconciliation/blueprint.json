@@ -1,0 +1,44 @@
+{
+  "id": "bank-reconciliation",
+  "category": "Finance",
+  "version": "0.1.0",
+  "title": "Bank reconciliation",
+  "tagline": "Extend the journal with bank statement controls, transfer pairing and reviewed matching exceptions.",
+  "replaces": [
+    "Xero reconciliation",
+    "QuickBooks reconciliation"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "bookkeeping"
+  ],
+  "worksWith": [
+    "bill-intake",
+    "receivables"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "reconciles",
+      "summary": "Verify the statement line count and reconcile signed movements.",
+      "limits": "Use validated server inputs. Use the existing bookkeeping journal and matching actions. An accountant should verify transfer fees and statement controls."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "recurring-checklists",
+  "category": "Operations",
+  "version": "0.1.0",
+  "title": "Recurring checklists",
+  "tagline": "Create recurring duties from versioned checklists and keep evidence of each completed occurrence.",
+  "replaces": [
+    "MaintainX",
+    "SafetyCulture",
+    "Asana",
+    "Process Street"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "chat-tasks",
+    "field-service"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "missing",
+      "summary": "Find required checklist steps missing from a deduplicated completion set.",
+      "limits": "Use validated server inputs. Device evidence collection and offline synchronization need separate testing."
+    }
+  ]
+}

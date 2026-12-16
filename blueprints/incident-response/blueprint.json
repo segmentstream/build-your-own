@@ -1,0 +1,45 @@
+{
+  "id": "incident-response",
+  "category": "Service",
+  "version": "0.1.0",
+  "title": "Incident response",
+  "tagline": "Group repeated alerts into an incident with an owner, an acknowledgement deadline and a verified recovery.",
+  "replaces": [
+    "incident.io",
+    "PagerDuty",
+    "Rootly"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "support-desk",
+    "chat-tasks"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "escalate",
+      "summary": "Suppress a repeated escalation after acknowledgement or a prior page.",
+      "limits": "Use validated server inputs. Keep monitoring and reliable paging infrastructure. Drill delayed events and provider outages before relying on automation."
+    }
+  ]
+}

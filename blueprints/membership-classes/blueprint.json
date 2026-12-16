@@ -1,0 +1,47 @@
+{
+  "id": "membership-classes",
+  "category": "Service",
+  "version": "0.1.0",
+  "title": "Membership and classes",
+  "tagline": "Review club applications, invite members and allocate class seats against active passes.",
+  "replaces": [
+    "Circle",
+    "Mighty Networks",
+    "Memberstack",
+    "Mindbody",
+    "Glofox"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "booking-scheduling",
+    "digital-delivery"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "promote",
+      "summary": "Skip frozen passes when filling an open class seat.",
+      "limits": "Use validated server inputs. Keep recurring payments separate. Review cancellation and renewal terms before charging members."
+    }
+  ]
+}

@@ -19,6 +19,14 @@ this repository as the company application.
 
 Tell the person which blueprints you will use and why, in two or three lines.
 
+For a software assessment, start with [the workflow catalog](docs/catalog.md)
+and [product index](docs/alternatives.md). Identify the specific tasks, required
+integrations, remaining tools and a synthetic acceptance test for each.
+Stop at the assessment if that is all the person requested. A preview indicates
+a design with local examples. It gives no evidence of a completed migration.
+When building several workflows, reconcile shared records and follow the
+[review and retry rules](docs/action-pattern.md).
+
 ## 2. Prepare the project
 
 1. Check the SegmentStream CLI: `segmentstream --version`. If it is missing,

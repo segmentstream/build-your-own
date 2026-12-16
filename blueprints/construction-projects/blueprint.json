@@ -1,0 +1,44 @@
+{
+  "id": "construction-projects",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Construction projects",
+  "tagline": "Track requests for information, submittals, signed changes and retained balances by construction package.",
+  "replaces": [
+    "Procore",
+    "Buildertrend"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "drive"
+  ],
+  "worksWith": [
+    "design-review",
+    "projects-time"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "committed",
+      "summary": "Apply approved budget adjustments while excluding pending proposals.",
+      "limits": "Use validated server inputs. Have construction and legal professionals review scope, certification and retention before payment."
+    }
+  ]
+}

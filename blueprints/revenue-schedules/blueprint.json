@@ -1,0 +1,44 @@
+{
+  "id": "revenue-schedules",
+  "category": "Finance",
+  "version": "0.1.0",
+  "title": "Contract revenue schedules",
+  "tagline": "Map contract obligations to invoice dates and proposed revenue periods while keeping billing separate from recognition.",
+  "replaces": [
+    "Maxio",
+    "Chargebee RevRec",
+    "Stripe Revenue Recognition"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "bookkeeping"
+  ],
+  "worksWith": [
+    "subscription-billing"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "allocate",
+      "summary": "Split a fixed fee across service periods while preserving the final remainder.",
+      "limits": "Use validated server inputs. An accountant must approve recognition rules and journal entries. Complex amendments require separate review."
+    }
+  ]
+}

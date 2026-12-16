@@ -1,0 +1,44 @@
+{
+  "id": "pos-settlement",
+  "category": "Commerce",
+  "version": "0.1.0",
+  "title": "Point-of-sale settlement",
+  "tagline": "Reconcile register shifts and calculate brand balances from sales, returns and consignment agreements.",
+  "replaces": [
+    "Shopify POS reports",
+    "Lightspeed Reports",
+    "ConsignCloud"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "bookkeeping"
+  ],
+  "worksWith": [
+    "inventory"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "cash-gap",
+      "summary": "Compute a cash drawer difference using signed movements.",
+      "limits": "Use validated server inputs. Keep the payment terminal and acquirer reports. An accountant must verify fees, taxes and settlement terms."
+    }
+  ]
+}

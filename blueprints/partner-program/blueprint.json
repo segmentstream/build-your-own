@@ -1,0 +1,44 @@
+{
+  "id": "partner-program",
+  "category": "Sales",
+  "version": "0.1.0",
+  "title": "Partner program",
+  "tagline": "Review partner applications, attribute a converted customer and calculate an eligible reward basis.",
+  "replaces": [
+    "PartnerStack",
+    "Rewardful",
+    "FirstPromoter"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "crm"
+  ],
+  "worksWith": [
+    "sales-commissions"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "eligible",
+      "summary": "Exclude self-referrals and sales outside an agreement window.",
+      "limits": "Use validated server inputs. A finance professional should review payouts, refunds and tax treatment. Transfers stay external."
+    }
+  ]
+}

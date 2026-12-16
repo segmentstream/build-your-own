@@ -1,0 +1,45 @@
+{
+  "id": "sales-commissions",
+  "category": "Sales",
+  "version": "0.1.0",
+  "title": "Sales commissions",
+  "tagline": "Calculate seller shares for paid deals and retain the original split when a refund arrives.",
+  "replaces": [
+    "CaptivateIQ",
+    "Spiff",
+    "QuotaPath"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "crm"
+  ],
+  "worksWith": [
+    "bookkeeping",
+    "partner-program"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "adjustment",
+      "summary": "Calculate an adjustment from cumulative receipts, plan rate and prior credit.",
+      "limits": "Use validated server inputs. Have payroll and finance specialists review eligibility, rounding and recoveries. No transfer is initiated."
+    }
+  ]
+}

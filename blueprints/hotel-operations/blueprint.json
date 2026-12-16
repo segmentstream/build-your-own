@@ -1,0 +1,44 @@
+{
+  "id": "hotel-operations",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Hotel and short-stay operations",
+  "tagline": "Manage room nights, rate plans, check-in and housekeeping readiness across direct and channel bookings.",
+  "replaces": [
+    "Cloudbeds",
+    "Mews"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "booking-scheduling",
+    "recurring-checklists"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "free-stay",
+      "summary": "Check every occupied local date within a stay while allowing same-day turnover.",
+      "limits": "Use validated server inputs. Keep channel distribution and door access separate. Review local registration and lodging taxes."
+    }
+  ]
+}

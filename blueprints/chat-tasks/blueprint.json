@@ -1,0 +1,46 @@
+{
+  "id": "chat-tasks",
+  "category": "Agents",
+  "version": "0.1.0",
+  "title": "Tasks from chat",
+  "tagline": "Capture a task in a conversation, assign work and return a verified progress report to an authorized destination.",
+  "replaces": [
+    "Linear",
+    "Jira",
+    "Asana",
+    "Trello"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "company-agent"
+  ],
+  "worksWith": [
+    "cloud-routines",
+    "projects-time"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "current-report",
+      "summary": "Reject results from earlier attempts or former assignees.",
+      "limits": "Use validated server inputs. Task capture creates no execution privileges. Connect external workers and delivery channels separately."
+    }
+  ]
+}

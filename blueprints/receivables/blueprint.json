@@ -1,0 +1,44 @@
+{
+  "id": "receivables",
+  "category": "Finance",
+  "version": "0.1.0",
+  "title": "Receivables follow-up",
+  "tagline": "Prioritize overdue invoices and suspend collection drafts when receipts, disputes or payment promises change.",
+  "replaces": [
+    "Chaser",
+    "Upflow",
+    "Kolleno"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "bookkeeping"
+  ],
+  "worksWith": [
+    "shared-inbox"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "due",
+      "summary": "Hold reminders for disputes, promises or paid balances.",
+      "limits": "Use validated server inputs. Review collection terms with a qualified adviser. Keep mail transport and bank feeds connected separately."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "restaurant-operations",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Restaurant operations",
+  "tagline": "Route kitchen tickets by station and reconcile menu modifiers, ingredient consumption and shift totals.",
+  "replaces": [
+    "Toast",
+    "Square for Restaurants"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "inventory"
+  ],
+  "worksWith": [
+    "manufacturing",
+    "pos-settlement",
+    "time-attendance"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "voided",
+      "summary": "Separate releasable reservations from prepared portions on a void.",
+      "limits": "Use validated server inputs. Keep terminal integration and food safety procedures separate. Verify gratuity and tax rules with specialists."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "property-management",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Property management",
+  "tagline": "Manage unit leases, rent schedules, maintenance and owner statements with separate tenant access.",
+  "replaces": [
+    "AppFolio",
+    "Buildium"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "receivables",
+    "field-service"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "overlap",
+      "summary": "Detect intersecting lease terms with exclusive end dates.",
+      "limits": "Use validated server inputs. Review deposits, notices and rental rules with local professionals. Keep trust funds separate."
+    }
+  ]
+}

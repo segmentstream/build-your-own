@@ -7,6 +7,28 @@ project's `BLUEPRINTS.md` (see [AGENTS.md](AGENTS.md#updating-a-build)).
 Each entry names the blueprint and its new version, what changed, and what a
 project built from the previous version should do.
 
+## Company agent 0.5.0 and new previews at 0.1.0
+
+Company agent now links optional personal Gmail, calendar and Claude Code
+workflows. Existing builds require no migration. Keep shared channels separate
+from member-owned credentials. Enable each integration only after reviewing
+the installed SDK, approved scopes, background use and recipient checks.
+
+The [catalog](docs/catalog.md) groups workflows by job. The registry adds
+optional categories. The following previews have independent decision tests.
+Adopt only the modules you need and test each integration separately.
+
+- **Agents** — [personal-mail-calendar](blueprints/personal-mail-calendar/), [cloud-routines](blueprints/cloud-routines/), [model-evaluation](blueprints/model-evaluation/), [chat-tasks](blueprints/chat-tasks/)
+- **Commerce** — [digital-delivery](blueprints/digital-delivery/), [inventory](blueprints/inventory/), [product-orders](blueprints/product-orders/), [manufacturing](blueprints/manufacturing/), [pos-settlement](blueprints/pos-settlement/), [wholesale-portal](blueprints/wholesale-portal/)
+- **Design** — [architecture-interiors](blueprints/architecture-interiors/), [materials-library](blueprints/materials-library/), [design-review](blueprints/design-review/)
+- **Finance** — [revenue-schedules](blueprints/revenue-schedules/), [receivables](blueprints/receivables/), [bill-intake](blueprints/bill-intake/), [spend-approvals](blueprints/spend-approvals/), [equity](blueprints/equity/), [cloud-costs](blueprints/cloud-costs/), [subscription-billing](blueprints/subscription-billing/), [bank-reconciliation](blueprints/bank-reconciliation/)
+- **Industry** — [hotel-operations](blueprints/hotel-operations/), [restaurant-operations](blueprints/restaurant-operations/), [field-service](blueprints/field-service/), [construction-projects](blueprints/construction-projects/), [property-management](blueprints/property-management/), [legal-practice](blueprints/legal-practice/), [practice-management](blueprints/practice-management/), [courses-cohorts](blueprints/courses-cohorts/), [fundraising](blueprints/fundraising/), [insurance-agency](blueprints/insurance-agency/), [real-estate](blueprints/real-estate/)
+- **Marketing** — [social-publishing](blueprints/social-publishing/), [mention-monitoring](blueprints/mention-monitoring/), [editorial-cms](blueprints/editorial-cms/), [cohort-analytics](blueprints/cohort-analytics/)
+- **Operations** — [recurring-checklists](blueprints/recurring-checklists/), [data-import](blueprints/data-import/), [projects-time](blueprints/projects-time/)
+- **People** — [time-attendance](blueprints/time-attendance/), [payroll-preparation](blueprints/payroll-preparation/), [recruiting](blueprints/recruiting/), [hr-leave](blueprints/hr-leave/)
+- **Sales** — [shared-inbox](blueprints/shared-inbox/), [sales-proposals](blueprints/sales-proposals/), [sales-coaching](blueprints/sales-coaching/), [lead-routing](blueprints/lead-routing/), [partner-program](blueprints/partner-program/), [sales-commissions](blueprints/sales-commissions/)
+- **Service** — [support-desk](blueprints/support-desk/), [booking-scheduling](blueprints/booking-scheduling/), [incident-response](blueprints/incident-response/), [product-feedback](blueprints/product-feedback/), [knowledge-base](blueprints/knowledge-base/), [membership-classes](blueprints/membership-classes/)
+
 ## Blueprint format and discovery
 
 Every blueprint now contains executable source and tests in `code/`.

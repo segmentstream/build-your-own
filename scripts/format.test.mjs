@@ -70,3 +70,23 @@ test("the privacy check rejects invented credentials and local settings without 
   expect(clean.status, clean.stderr).toBe(0);
   expect(existsSync(join(root, "registry.json"))).toBe(true);
 });
+
+test("the catalog links every decision and circular prerequisites are rejected", () => {
+  cpSync(template, join(root, template), { recursive: true });
+  cpSync(template, join(root, folder), { recursive: true });
+  for (const dir of ["scripts", "examples"]) mkdirSync(join(root, dir));
+  for (const file of ["scripts/check.mjs", "scripts/blueprint-code.mjs"]) {
+    cpSync(file, join(root, file));
+  }
+  writeFileSync(join(root, "examples/README.md"), "# Examples");
+  const check = () => spawnSync(process.execPath, ["scripts/check.mjs", "--write"], { cwd: root, encoding: "utf8" });
+  const metadata = join(root, folder, "blueprint.json");
+  writeFileSync(metadata, JSON.stringify({ ...meta, category: "Service", dependsOn: [meta.id] }));
+  expect(check().stderr).toContain("Circular prerequisite");
+  writeFileSync(metadata, JSON.stringify({ ...meta, category: "Service", dependsOn: ["foundation"] }));
+  const clean = check();
+  expect(clean.status, clean.stderr).toBe(0);
+  const catalog = readFileSync(join(root, "docs/catalog.md"), "utf8");
+  expect(catalog).toContain("## Service");
+  expect(catalog).toContain(folder + "/code/release.test.ts");
+});

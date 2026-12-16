@@ -1,18 +1,21 @@
-# Build your own CRM, analytics, books and e-signature with your AI agent
+# Build your own company software with an AI agent
 
-**Blueprints for the era of custom software. Give one to your coding agent and it builds software shaped to your company: marketing analytics, CRM, email marketing, bookkeeping, ad fraud detection, a company agent, a document drive and e-signature. The [SegmentStream platform](https://segmentstream.com) runs it and does the heavy lifting: the company database, permissions, warehouse, real-time event collection, pipelines and secure connections.**
+**Which parts of the software you pay for could you build yourself?** Give your agent the [workflow catalog](docs/catalog.md) or start with a [product you use](docs/alternatives.md). Try one decision with invented data before connecting a real account.
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-black)](LICENSE)
 ![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-black)
 ![Works with Codex](https://img.shields.io/badge/works%20with-Codex-black)
 ![Works with Cursor](https://img.shields.io/badge/works%20with-Cursor-black)
 
-Companies no longer have to rent software built for someone else's process, or
-install someone else's code and bend it to fit. With a good example, a coding
-agent can build software shaped to your company. These blueprints are
-those examples: each one is the design, the questions to ask, the rules that
-must always hold and the mistakes to avoid, taken from software already running
-in production.
+Each blueprint describes the records, decisions, permissions and tests for one workflow. A preview gives you a design to try. A stable design has been used in production. Every project needs its own validation.
+
+```text
+Read https://github.com/segmentstream/build-your-own/blob/main/AGENTS.md.
+Start with a read-only assessment. Ask which tools and features we use.
+Match our recurring work to the catalog. For each candidate, show what
+we could automate, what we still need to keep and one test we can run
+with fictional data. Suggest the smallest useful pilot. Stop before setup.
+```
 
 Give your coding agent this repository and say what
 you want. It asks about your company, shows you a plan, and builds your own
@@ -39,6 +42,18 @@ Paste that into Claude Code, Codex or Cursor. Other things to ask for:
 
 ## Blueprints
 
+[All workflows](docs/catalog.md) · [Agents](docs/catalog.md#agents) · [Service](docs/catalog.md#service) · [Design](docs/catalog.md#design) · [Sales](docs/catalog.md#sales) · [Commerce](docs/catalog.md#commerce) · [Finance](docs/catalog.md#finance) · [Marketing](docs/catalog.md#marketing) · [People](docs/catalog.md#people) · [Operations](docs/catalog.md#operations) · [Industry](docs/catalog.md#industry)
+
+Try one of these combinations.
+
+- [Personal mail and calendar](blueprints/personal-mail-calendar/) for private availability checks and unsent drafts.
+- [Tasks from chat](blueprints/chat-tasks/) with [cloud routines](blueprints/cloud-routines/) for an approved task and a verifiable result.
+- [Support desk](blueprints/support-desk/) with [incident response](blueprints/incident-response/) for separate customer tickets linked to one incident.
+- [Architecture and interiors](blueprints/architecture-interiors/), [materials](blueprints/materials-library/) and [visual review](blueprints/design-review/) for a revision-bound client delivery.
+- [Booking](blueprints/booking-scheduling/), [shared inbox](blueprints/shared-inbox/) and [proposals](blueprints/sales-proposals/) for an enquiry that becomes a meeting and a reviewed offer.
+
+### Core blueprints
+
 | Blueprint | Build your own… | Instead of | Status |
 | --- | --- | --- | --- |
 | [Marketing analytics](blueprints/marketing-analytics/) | Web, product and marketing analytics on your own tracker: sessions, an identity graph, ad spend stitched to visits, conversions, attribution, and which AI agents read your site | Google Analytics, ad-platform reports | stable |
@@ -50,9 +65,7 @@ Paste that into Claude Code, Codex or Cursor. Other things to ask for:
 | [Drive](blueprints/drive/) | Folders, online documents, versions, sharing and comments, linked to your records | Google Drive, Google Docs | stable |
 | [E-signature](blueprints/e-signature/) | Envelopes, signers, a signing page and sealed, timestamped PDFs | DocuSign | stable |
 
-Replacing a specific tool? The [alternatives list](docs/alternatives.md) maps
-more than 70 products, from DocuSign and HubSpot to QuickBooks and Google
-Analytics, to the blueprint built to replace them.
+Compare the features you actually use. Keep the current system until a pilot has verified permissions, migration, operating costs and recovery.
 
 Most blueprints build on the shared [foundation](foundation/FOUNDATION.md):
 companies, contacts, members and the conventions they all follow.
@@ -156,9 +169,7 @@ it and opening the screens needs a SegmentStream workspace.
 **What does it cost?** The blueprints are free. Running your software on
 SegmentStream is billed by usage: see [pricing](https://segmentstream.com/pricing).
 
-**Does anything here touch my data?** No: this repository contains only designs and
-invented demo data. Your data reaches only your own workspace, through
-connections you authorize.
+**Does anything here touch my data?** Local examples use invented records and test doubles. A deployed project can send data to selected providers. Review the deployed code, recipients, scopes and retention before granting access.
 
 **Who is responsible for the software I build?** Your company, as with any
 software it writes. A blueprint is a design and the lessons behind it, not
@@ -188,8 +199,7 @@ service tool, the books of a particular kind of company), you know what generic
 SaaS gets wrong about it. Write it down as a blueprint and every company's
 coding agent can build it from what you know. Your agent does the formatting: it interviews
 you and writes the files. See [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[wanted blueprints](docs/wanted.md), from booking and hotel operations to
-property management, legal practice and ERP-lite.
+[areas for further contributions](docs/wanted.md).
 
 ## Get started
 

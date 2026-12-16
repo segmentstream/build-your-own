@@ -1,0 +1,44 @@
+{
+  "id": "cohort-analytics",
+  "category": "Marketing",
+  "version": "0.1.0",
+  "title": "Cohort and lifetime value analysis",
+  "tagline": "Measure returning customers and lifetime net sales by acquisition cohort using a consistent order history.",
+  "replaces": [
+    "Triple Whale",
+    "Polar Analytics",
+    "Northbeam"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "marketing-analytics"
+  ],
+  "worksWith": [
+    "product-orders"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "net-per-buyer",
+      "summary": "Keep the original buyer denominator when refunds reduce net revenue.",
+      "limits": "Use validated server inputs. The example measures net sales per acquired buyer. Attribution, identity matching and margin require separate validation."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "digital-delivery",
+  "category": "Commerce",
+  "version": "0.1.0",
+  "title": "Digital product delivery",
+  "tagline": "Issue a buyer-specific download for a paid digital product and revoke future access after a refund.",
+  "replaces": [
+    "Gumroad",
+    "SendOwl",
+    "Payhip"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "drive"
+  ],
+  "worksWith": [
+    "membership-classes",
+    "product-orders"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "download",
+      "summary": "Recheck buyer identity, settlement and expiration at download time.",
+      "limits": "Use validated server inputs. Payment verification, tax and content licensing require specialist review. Delivered copies cannot be recalled."
+    }
+  ]
+}

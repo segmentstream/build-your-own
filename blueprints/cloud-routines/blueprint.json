@@ -1,0 +1,54 @@
+{
+  "id": "cloud-routines",
+  "category": "Agents",
+  "version": "0.1.0",
+  "title": "Cloud routines",
+  "tagline": "Turn a request in chat into a reviewed cloud task, launch the member’s Claude Code routine and track its result.",
+  "replaces": [
+    "Manual cloud task dispatch",
+    "Custom coding task bots"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "company-agent"
+  ],
+  "worksWith": [
+    "chat-tasks",
+    "incident-response"
+  ],
+  "connections": {
+    "required": [
+      "claude_code_routine"
+    ],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent",
+    "connections"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app",
+    "@segmentstream/agent",
+    "segmentstream-connections"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "next-step",
+      "summary": "Choose between review, reservation, status and reconciliation for a cloud task.",
+      "limits": "Use validated server inputs. A trigger supplies a launch receipt. Verify completion separately. Check provider access, cost controls and repository permissions before enabling a runner."
+    },
+    {
+      "id": "launch",
+      "summary": "Race two requests and recover from a lost launch receipt.",
+      "limits": "The local runner lives in one process. Use a durable unique claim and verify the provider receipt in production."
+    }
+  ]
+}

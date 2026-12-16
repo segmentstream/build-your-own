@@ -1,0 +1,47 @@
+{
+  "id": "sales-proposals",
+  "category": "Sales",
+  "version": "0.1.0",
+  "title": "Sales proposals",
+  "tagline": "Compare available options for a deal and prepare a time-limited quote whose PDF matches the reviewed price.",
+  "replaces": [
+    "PandaDoc",
+    "Qwilr",
+    "Proposify",
+    "HubSpot Quotes"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "crm",
+    "drive"
+  ],
+  "worksWith": [
+    "e-signature",
+    "shared-inbox"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "quote-total",
+      "summary": "Calculate a quote for distinct SKUs while enforcing stock and expiry.",
+      "limits": "Use validated server inputs. Availability checks confer no reservation. Keep booking and payment separate and have commercial terms reviewed."
+    }
+  ]
+}

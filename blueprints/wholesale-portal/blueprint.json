@@ -1,0 +1,45 @@
+{
+  "id": "wholesale-portal",
+  "category": "Commerce",
+  "version": "0.1.0",
+  "title": "Wholesale buyer portal",
+  "tagline": "Show company-specific prices and validate wholesale orders against buyer authority and pack sizes.",
+  "replaces": [
+    "Shopify B2B",
+    "Pepperi",
+    "OrderEase"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "product-orders"
+  ],
+  "worksWith": [
+    "crm",
+    "inventory"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "valid-packs",
+      "summary": "Validate complete packs per consolidated SKU.",
+      "limits": "Use validated server inputs. Verify credit terms with finance. Keep payment capture and inventory allocation separately controlled."
+    }
+  ]
+}

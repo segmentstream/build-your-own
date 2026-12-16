@@ -1,0 +1,46 @@
+{
+  "id": "product-orders",
+  "category": "Commerce",
+  "version": "0.1.0",
+  "title": "Catalog and orders",
+  "tagline": "Publish product variants, capture an order at a known price and let buyers track only their own orders.",
+  "replaces": [
+    "Shopify",
+    "Ecwid",
+    "WooCommerce"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "inventory",
+    "wholesale-portal",
+    "digital-delivery"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "remaining",
+      "summary": "Calculate outstanding units after partial shipment and cancellation.",
+      "limits": "Use validated server inputs. Payments, tax calculation and carrier integration require separate configuration and professional review."
+    }
+  ]
+}

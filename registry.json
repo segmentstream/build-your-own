@@ -424,7 +424,7 @@
     },
     {
       "id": "company-agent",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "title": "Company agent",
       "tagline": "One workspace agent for your bots, inboxes and web chats, with roles for each person and human review for sales replies.",
       "replaces": [
@@ -448,7 +448,13 @@
         "e-signature",
         "email-marketing",
         "marketing-analytics",
-        "ad-fraud-detection"
+        "ad-fraud-detection",
+        "personal-mail-calendar",
+        "cloud-routines",
+        "chat-tasks",
+        "shared-inbox",
+        "support-desk",
+        "architecture-interiors"
       ],
       "connections": {
         "required": [],
@@ -662,6 +668,3389 @@
         "invariants": "blueprints/e-signature/INVARIANTS.md",
         "variations": "blueprints/e-signature/VARIATIONS.md",
         "pitfalls": "blueprints/e-signature/PITFALLS.md"
+      }
+    },
+    {
+      "id": "architecture-interiors",
+      "category": "Design",
+      "version": "0.1.0",
+      "title": "Architecture and interiors",
+      "tagline": "Coordinate room selections, drawings and client delivery against an exact revision of a design model.",
+      "replaces": [
+        "Programa",
+        "Houzz Pro",
+        "Studio Designer",
+        "Autodesk Docs"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "drive"
+      ],
+      "worksWith": [
+        "materials-library",
+        "design-review"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "can-issue",
+          "summary": "Compare model, room selection and drawing digests before releasing a licensed set.",
+          "limits": "Use validated server inputs. Keep CAD, geometry checks and rendering in specialist tools. Have a qualified designer verify dimensions and rights before construction use.",
+          "source": "blueprints/architecture-interiors/code/can-issue.ts",
+          "test": "blueprints/architecture-interiors/code/can-issue.test.ts",
+          "run": "npm test -- blueprints/architecture-interiors/code/can-issue.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/architecture-interiors/code/can-issue.ts",
+        "blueprints/architecture-interiors/code/can-issue.test.ts"
+      ],
+      "path": "blueprints/architecture-interiors",
+      "files": {
+        "readme": "blueprints/architecture-interiors/README.md",
+        "blueprint": "blueprints/architecture-interiors/BLUEPRINT.md",
+        "interview": "blueprints/architecture-interiors/INTERVIEW.md",
+        "invariants": "blueprints/architecture-interiors/INVARIANTS.md",
+        "variations": "blueprints/architecture-interiors/VARIATIONS.md",
+        "pitfalls": "blueprints/architecture-interiors/PITFALLS.md"
+      }
+    },
+    {
+      "id": "bank-reconciliation",
+      "category": "Finance",
+      "version": "0.1.0",
+      "title": "Bank reconciliation",
+      "tagline": "Extend the journal with bank statement controls, transfer pairing and reviewed matching exceptions.",
+      "replaces": [
+        "Xero reconciliation",
+        "QuickBooks reconciliation"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "bookkeeping"
+      ],
+      "worksWith": [
+        "bill-intake",
+        "receivables"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "reconciles",
+          "summary": "Verify the statement line count and reconcile signed movements.",
+          "limits": "Use validated server inputs. Use the existing bookkeeping journal and matching actions. An accountant should verify transfer fees and statement controls.",
+          "source": "blueprints/bank-reconciliation/code/reconciles.ts",
+          "test": "blueprints/bank-reconciliation/code/reconciles.test.ts",
+          "run": "npm test -- blueprints/bank-reconciliation/code/reconciles.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/bank-reconciliation/code/reconciles.ts",
+        "blueprints/bank-reconciliation/code/reconciles.test.ts"
+      ],
+      "path": "blueprints/bank-reconciliation",
+      "files": {
+        "readme": "blueprints/bank-reconciliation/README.md",
+        "blueprint": "blueprints/bank-reconciliation/BLUEPRINT.md",
+        "interview": "blueprints/bank-reconciliation/INTERVIEW.md",
+        "invariants": "blueprints/bank-reconciliation/INVARIANTS.md",
+        "variations": "blueprints/bank-reconciliation/VARIATIONS.md",
+        "pitfalls": "blueprints/bank-reconciliation/PITFALLS.md"
+      }
+    },
+    {
+      "id": "bill-intake",
+      "category": "Finance",
+      "version": "0.1.0",
+      "title": "Supplier bill intake",
+      "tagline": "File incoming supplier invoices, check duplicates across channels and prepare a reviewed bill.",
+      "replaces": [
+        "Dext",
+        "Hubdoc",
+        "GetMyInvoices"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "bookkeeping",
+        "drive"
+      ],
+      "worksWith": [
+        "spend-approvals"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "classify",
+          "summary": "Distinguish repeated files, new scans and changed supplier totals.",
+          "limits": "Use validated server inputs. Keep payment execution separate. Have an accountant review tax, credits and posting treatment.",
+          "source": "blueprints/bill-intake/code/classify.ts",
+          "test": "blueprints/bill-intake/code/classify.test.ts",
+          "run": "npm test -- blueprints/bill-intake/code/classify.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/bill-intake/code/classify.ts",
+        "blueprints/bill-intake/code/classify.test.ts"
+      ],
+      "path": "blueprints/bill-intake",
+      "files": {
+        "readme": "blueprints/bill-intake/README.md",
+        "blueprint": "blueprints/bill-intake/BLUEPRINT.md",
+        "interview": "blueprints/bill-intake/INTERVIEW.md",
+        "invariants": "blueprints/bill-intake/INVARIANTS.md",
+        "variations": "blueprints/bill-intake/VARIATIONS.md",
+        "pitfalls": "blueprints/bill-intake/PITFALLS.md"
+      }
+    },
+    {
+      "id": "booking-scheduling",
+      "category": "Service",
+      "version": "0.1.0",
+      "title": "Booking and scheduling",
+      "tagline": "Offer available appointments across people and rooms, hold a slot and move a confirmed booking without losing the old slot on failure.",
+      "replaces": [
+        "Calendly",
+        "Acuity Scheduling",
+        "Chili Piper",
+        "Fresha"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "crm",
+        "membership-classes"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "available",
+          "summary": "Check half-open busy intervals and reject conflicting or empty slots.",
+          "limits": "Use validated server inputs. Connect calendar and conferencing providers separately. Test daylight saving gaps and external write retries before going live.",
+          "source": "blueprints/booking-scheduling/code/available.ts",
+          "test": "blueprints/booking-scheduling/code/available.test.ts",
+          "run": "npm test -- blueprints/booking-scheduling/code/available.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/booking-scheduling/code/available.ts",
+        "blueprints/booking-scheduling/code/available.test.ts"
+      ],
+      "path": "blueprints/booking-scheduling",
+      "files": {
+        "readme": "blueprints/booking-scheduling/README.md",
+        "blueprint": "blueprints/booking-scheduling/BLUEPRINT.md",
+        "interview": "blueprints/booking-scheduling/INTERVIEW.md",
+        "invariants": "blueprints/booking-scheduling/INVARIANTS.md",
+        "variations": "blueprints/booking-scheduling/VARIATIONS.md",
+        "pitfalls": "blueprints/booking-scheduling/PITFALLS.md"
+      }
+    },
+    {
+      "id": "chat-tasks",
+      "category": "Agents",
+      "version": "0.1.0",
+      "title": "Tasks from chat",
+      "tagline": "Capture a task in a conversation, assign work and return a verified progress report to an authorized destination.",
+      "replaces": [
+        "Linear",
+        "Jira",
+        "Asana",
+        "Trello"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "company-agent"
+      ],
+      "worksWith": [
+        "cloud-routines",
+        "projects-time"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "current-report",
+          "summary": "Reject results from earlier attempts or former assignees.",
+          "limits": "Use validated server inputs. Task capture creates no execution privileges. Connect external workers and delivery channels separately.",
+          "source": "blueprints/chat-tasks/code/current-report.ts",
+          "test": "blueprints/chat-tasks/code/current-report.test.ts",
+          "run": "npm test -- blueprints/chat-tasks/code/current-report.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/chat-tasks/code/current-report.ts",
+        "blueprints/chat-tasks/code/current-report.test.ts"
+      ],
+      "path": "blueprints/chat-tasks",
+      "files": {
+        "readme": "blueprints/chat-tasks/README.md",
+        "blueprint": "blueprints/chat-tasks/BLUEPRINT.md",
+        "interview": "blueprints/chat-tasks/INTERVIEW.md",
+        "invariants": "blueprints/chat-tasks/INVARIANTS.md",
+        "variations": "blueprints/chat-tasks/VARIATIONS.md",
+        "pitfalls": "blueprints/chat-tasks/PITFALLS.md"
+      }
+    },
+    {
+      "id": "cloud-costs",
+      "category": "Finance",
+      "version": "0.1.0",
+      "title": "Cloud cost allocation",
+      "tagline": "Allocate a cloud invoice across products by measured usage and flag unexplained margin changes.",
+      "replaces": [
+        "CloudZero",
+        "Vantage",
+        "Finout"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "bookkeeping"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "split-cost",
+          "summary": "Preserve rounding residuals and unallocated costs in a metered pool.",
+          "limits": "Use validated server inputs. Validate metering and accounting policy separately. Billing exports and anomaly alerts require integrations.",
+          "source": "blueprints/cloud-costs/code/split-cost.ts",
+          "test": "blueprints/cloud-costs/code/split-cost.test.ts",
+          "run": "npm test -- blueprints/cloud-costs/code/split-cost.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/cloud-costs/code/split-cost.ts",
+        "blueprints/cloud-costs/code/split-cost.test.ts"
+      ],
+      "path": "blueprints/cloud-costs",
+      "files": {
+        "readme": "blueprints/cloud-costs/README.md",
+        "blueprint": "blueprints/cloud-costs/BLUEPRINT.md",
+        "interview": "blueprints/cloud-costs/INTERVIEW.md",
+        "invariants": "blueprints/cloud-costs/INVARIANTS.md",
+        "variations": "blueprints/cloud-costs/VARIATIONS.md",
+        "pitfalls": "blueprints/cloud-costs/PITFALLS.md"
+      }
+    },
+    {
+      "id": "cloud-routines",
+      "category": "Agents",
+      "version": "0.1.0",
+      "title": "Cloud routines",
+      "tagline": "Turn a request in chat into a reviewed cloud task, launch the member’s Claude Code routine and track its result.",
+      "replaces": [
+        "Manual cloud task dispatch",
+        "Custom coding task bots"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "company-agent"
+      ],
+      "worksWith": [
+        "chat-tasks",
+        "incident-response"
+      ],
+      "connections": {
+        "required": [
+          "claude_code_routine"
+        ],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent",
+        "connections"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app",
+        "@segmentstream/agent",
+        "segmentstream-connections"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "next-step",
+          "summary": "Choose between review, reservation, status and reconciliation for a cloud task.",
+          "limits": "Use validated server inputs. A trigger supplies a launch receipt. Verify completion separately. Check provider access, cost controls and repository permissions before enabling a runner.",
+          "source": "blueprints/cloud-routines/code/next-step.ts",
+          "test": "blueprints/cloud-routines/code/next-step.test.ts",
+          "run": "npm test -- blueprints/cloud-routines/code/next-step.test.ts"
+        },
+        {
+          "id": "launch",
+          "summary": "Race two requests and recover from a lost launch receipt.",
+          "limits": "The local runner lives in one process. Use a durable unique claim and verify the provider receipt in production.",
+          "source": "blueprints/cloud-routines/code/launch.ts",
+          "test": "blueprints/cloud-routines/code/launch.test.ts",
+          "run": "npm test -- blueprints/cloud-routines/code/launch.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/cloud-routines/code/next-step.ts",
+        "blueprints/cloud-routines/code/next-step.test.ts",
+        "blueprints/cloud-routines/code/launch.ts",
+        "blueprints/cloud-routines/code/launch.test.ts"
+      ],
+      "path": "blueprints/cloud-routines",
+      "files": {
+        "readme": "blueprints/cloud-routines/README.md",
+        "blueprint": "blueprints/cloud-routines/BLUEPRINT.md",
+        "interview": "blueprints/cloud-routines/INTERVIEW.md",
+        "invariants": "blueprints/cloud-routines/INVARIANTS.md",
+        "variations": "blueprints/cloud-routines/VARIATIONS.md",
+        "pitfalls": "blueprints/cloud-routines/PITFALLS.md"
+      }
+    },
+    {
+      "id": "cohort-analytics",
+      "category": "Marketing",
+      "version": "0.1.0",
+      "title": "Cohort and lifetime value analysis",
+      "tagline": "Measure returning customers and lifetime net sales by acquisition cohort using a consistent order history.",
+      "replaces": [
+        "Triple Whale",
+        "Polar Analytics",
+        "Northbeam"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "marketing-analytics"
+      ],
+      "worksWith": [
+        "product-orders"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "net-per-buyer",
+          "summary": "Keep the original buyer denominator when refunds reduce net revenue.",
+          "limits": "Use validated server inputs. The example measures net sales per acquired buyer. Attribution, identity matching and margin require separate validation.",
+          "source": "blueprints/cohort-analytics/code/net-per-buyer.ts",
+          "test": "blueprints/cohort-analytics/code/net-per-buyer.test.ts",
+          "run": "npm test -- blueprints/cohort-analytics/code/net-per-buyer.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/cohort-analytics/code/net-per-buyer.ts",
+        "blueprints/cohort-analytics/code/net-per-buyer.test.ts"
+      ],
+      "path": "blueprints/cohort-analytics",
+      "files": {
+        "readme": "blueprints/cohort-analytics/README.md",
+        "blueprint": "blueprints/cohort-analytics/BLUEPRINT.md",
+        "interview": "blueprints/cohort-analytics/INTERVIEW.md",
+        "invariants": "blueprints/cohort-analytics/INVARIANTS.md",
+        "variations": "blueprints/cohort-analytics/VARIATIONS.md",
+        "pitfalls": "blueprints/cohort-analytics/PITFALLS.md"
+      }
+    },
+    {
+      "id": "construction-projects",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Construction projects",
+      "tagline": "Track requests for information, submittals, signed changes and retained balances by construction package.",
+      "replaces": [
+        "Procore",
+        "Buildertrend"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "drive"
+      ],
+      "worksWith": [
+        "design-review",
+        "projects-time"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "committed",
+          "summary": "Apply approved budget adjustments while excluding pending proposals.",
+          "limits": "Use validated server inputs. Have construction and legal professionals review scope, certification and retention before payment.",
+          "source": "blueprints/construction-projects/code/committed.ts",
+          "test": "blueprints/construction-projects/code/committed.test.ts",
+          "run": "npm test -- blueprints/construction-projects/code/committed.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/construction-projects/code/committed.ts",
+        "blueprints/construction-projects/code/committed.test.ts"
+      ],
+      "path": "blueprints/construction-projects",
+      "files": {
+        "readme": "blueprints/construction-projects/README.md",
+        "blueprint": "blueprints/construction-projects/BLUEPRINT.md",
+        "interview": "blueprints/construction-projects/INTERVIEW.md",
+        "invariants": "blueprints/construction-projects/INVARIANTS.md",
+        "variations": "blueprints/construction-projects/VARIATIONS.md",
+        "pitfalls": "blueprints/construction-projects/PITFALLS.md"
+      }
+    },
+    {
+      "id": "courses-cohorts",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Courses and cohorts",
+      "tagline": "Enroll learners into a dated cohort, track required lessons and prepare completion certificates.",
+      "replaces": [
+        "Teachable",
+        "Kajabi"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "membership-classes",
+        "digital-delivery"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "complete",
+          "summary": "Check each required lesson against distinct completed lessons.",
+          "limits": "Use validated server inputs. Keep payment and refund processing external. Verify accreditation and certificate wording independently.",
+          "source": "blueprints/courses-cohorts/code/complete.ts",
+          "test": "blueprints/courses-cohorts/code/complete.test.ts",
+          "run": "npm test -- blueprints/courses-cohorts/code/complete.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/courses-cohorts/code/complete.ts",
+        "blueprints/courses-cohorts/code/complete.test.ts"
+      ],
+      "path": "blueprints/courses-cohorts",
+      "files": {
+        "readme": "blueprints/courses-cohorts/README.md",
+        "blueprint": "blueprints/courses-cohorts/BLUEPRINT.md",
+        "interview": "blueprints/courses-cohorts/INTERVIEW.md",
+        "invariants": "blueprints/courses-cohorts/INVARIANTS.md",
+        "variations": "blueprints/courses-cohorts/VARIATIONS.md",
+        "pitfalls": "blueprints/courses-cohorts/PITFALLS.md"
+      }
+    },
+    {
+      "id": "data-import",
+      "category": "Operations",
+      "version": "0.1.0",
+      "title": "Data import kit",
+      "tagline": "Dry-run historical imports, restore relationships and prove parity at a controlled cutover.",
+      "replaces": [
+        "Manual CSV migration",
+        "One-time CRM imports"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "crm",
+        "email-marketing",
+        "marketing-analytics"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "plan",
+          "summary": "Distinguish a new source row, an exact replay and an import conflict.",
+          "limits": "Use validated server inputs. Design adapters per source and rehearse rollback. Keep private exports outside version control and test on generated fixtures.",
+          "source": "blueprints/data-import/code/plan.ts",
+          "test": "blueprints/data-import/code/plan.test.ts",
+          "run": "npm test -- blueprints/data-import/code/plan.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/data-import/code/plan.ts",
+        "blueprints/data-import/code/plan.test.ts"
+      ],
+      "path": "blueprints/data-import",
+      "files": {
+        "readme": "blueprints/data-import/README.md",
+        "blueprint": "blueprints/data-import/BLUEPRINT.md",
+        "interview": "blueprints/data-import/INTERVIEW.md",
+        "invariants": "blueprints/data-import/INVARIANTS.md",
+        "variations": "blueprints/data-import/VARIATIONS.md",
+        "pitfalls": "blueprints/data-import/PITFALLS.md"
+      }
+    },
+    {
+      "id": "design-review",
+      "category": "Design",
+      "version": "0.1.0",
+      "title": "Visual review and delivery",
+      "tagline": "Collect comments on a specific render, compare revisions and release only the approved image or drawing.",
+      "replaces": [
+        "Frame.io",
+        "Ziflow",
+        "Autodesk Docs"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "drive"
+      ],
+      "worksWith": [
+        "architecture-interiors",
+        "materials-library"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "signed-off",
+          "summary": "Require current approvals and zero unresolved blockers for an image edition.",
+          "limits": "Use validated server inputs. Render engines, file storage and permission checks remain separate. Test direct and revoked file access.",
+          "source": "blueprints/design-review/code/signed-off.ts",
+          "test": "blueprints/design-review/code/signed-off.test.ts",
+          "run": "npm test -- blueprints/design-review/code/signed-off.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/design-review/code/signed-off.ts",
+        "blueprints/design-review/code/signed-off.test.ts"
+      ],
+      "path": "blueprints/design-review",
+      "files": {
+        "readme": "blueprints/design-review/README.md",
+        "blueprint": "blueprints/design-review/BLUEPRINT.md",
+        "interview": "blueprints/design-review/INTERVIEW.md",
+        "invariants": "blueprints/design-review/INVARIANTS.md",
+        "variations": "blueprints/design-review/VARIATIONS.md",
+        "pitfalls": "blueprints/design-review/PITFALLS.md"
+      }
+    },
+    {
+      "id": "digital-delivery",
+      "category": "Commerce",
+      "version": "0.1.0",
+      "title": "Digital product delivery",
+      "tagline": "Issue a buyer-specific download for a paid digital product and revoke future access after a refund.",
+      "replaces": [
+        "Gumroad",
+        "SendOwl",
+        "Payhip"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "drive"
+      ],
+      "worksWith": [
+        "membership-classes",
+        "product-orders"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "download",
+          "summary": "Recheck buyer identity, settlement and expiration at download time.",
+          "limits": "Use validated server inputs. Payment verification, tax and content licensing require specialist review. Delivered copies cannot be recalled.",
+          "source": "blueprints/digital-delivery/code/download.ts",
+          "test": "blueprints/digital-delivery/code/download.test.ts",
+          "run": "npm test -- blueprints/digital-delivery/code/download.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/digital-delivery/code/download.ts",
+        "blueprints/digital-delivery/code/download.test.ts"
+      ],
+      "path": "blueprints/digital-delivery",
+      "files": {
+        "readme": "blueprints/digital-delivery/README.md",
+        "blueprint": "blueprints/digital-delivery/BLUEPRINT.md",
+        "interview": "blueprints/digital-delivery/INTERVIEW.md",
+        "invariants": "blueprints/digital-delivery/INVARIANTS.md",
+        "variations": "blueprints/digital-delivery/VARIATIONS.md",
+        "pitfalls": "blueprints/digital-delivery/PITFALLS.md"
+      }
+    },
+    {
+      "id": "editorial-cms",
+      "category": "Marketing",
+      "version": "0.1.0",
+      "title": "Editorial CMS and changelog",
+      "tagline": "Review page revisions, schedule an edition and derive a public changelog from published material.",
+      "replaces": [
+        "Webflow CMS",
+        "Contentful",
+        "Headway"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "social-publishing",
+        "knowledge-base"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "visible",
+          "summary": "Select a released edition while hiding drafts and future releases.",
+          "limits": "Use validated server inputs. Hosting, cache invalidation and sanitization require integration tests. Keep draft previews access-controlled.",
+          "source": "blueprints/editorial-cms/code/visible.ts",
+          "test": "blueprints/editorial-cms/code/visible.test.ts",
+          "run": "npm test -- blueprints/editorial-cms/code/visible.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/editorial-cms/code/visible.ts",
+        "blueprints/editorial-cms/code/visible.test.ts"
+      ],
+      "path": "blueprints/editorial-cms",
+      "files": {
+        "readme": "blueprints/editorial-cms/README.md",
+        "blueprint": "blueprints/editorial-cms/BLUEPRINT.md",
+        "interview": "blueprints/editorial-cms/INTERVIEW.md",
+        "invariants": "blueprints/editorial-cms/INVARIANTS.md",
+        "variations": "blueprints/editorial-cms/VARIATIONS.md",
+        "pitfalls": "blueprints/editorial-cms/PITFALLS.md"
+      }
+    },
+    {
+      "id": "equity",
+      "category": "Finance",
+      "version": "0.1.0",
+      "title": "Equity and options",
+      "tagline": "Reconstruct ownership and vested options at a chosen date from approved corporate events.",
+      "replaces": [
+        "Carta",
+        "Pulley",
+        "Ledgy"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "drive"
+      ],
+      "worksWith": [
+        "bookkeeping"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "vested",
+          "summary": "Compute completed monthly vesting with catch-up at a cliff.",
+          "limits": "Use validated server inputs. Have counsel verify rights, dates and approvals. Keep statutory filings, valuation and taxes separate.",
+          "source": "blueprints/equity/code/vested.ts",
+          "test": "blueprints/equity/code/vested.test.ts",
+          "run": "npm test -- blueprints/equity/code/vested.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/equity/code/vested.ts",
+        "blueprints/equity/code/vested.test.ts"
+      ],
+      "path": "blueprints/equity",
+      "files": {
+        "readme": "blueprints/equity/README.md",
+        "blueprint": "blueprints/equity/BLUEPRINT.md",
+        "interview": "blueprints/equity/INTERVIEW.md",
+        "invariants": "blueprints/equity/INVARIANTS.md",
+        "variations": "blueprints/equity/VARIATIONS.md",
+        "pitfalls": "blueprints/equity/PITFALLS.md"
+      }
+    },
+    {
+      "id": "field-service",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Field service",
+      "tagline": "Schedule technician visits with travel time, capture work and parts on mobile and prepare a billable handover.",
+      "replaces": [
+        "Jobber",
+        "ServiceTitan",
+        "Housecall Pro"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "booking-scheduling",
+        "inventory",
+        "sales-proposals"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "fits-route",
+          "summary": "Check travel time on both sides of a proposed visit.",
+          "limits": "Use validated server inputs. Validate route estimates and on-site procedures separately. Review invoicing and location privacy requirements.",
+          "source": "blueprints/field-service/code/fits-route.ts",
+          "test": "blueprints/field-service/code/fits-route.test.ts",
+          "run": "npm test -- blueprints/field-service/code/fits-route.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/field-service/code/fits-route.ts",
+        "blueprints/field-service/code/fits-route.test.ts"
+      ],
+      "path": "blueprints/field-service",
+      "files": {
+        "readme": "blueprints/field-service/README.md",
+        "blueprint": "blueprints/field-service/BLUEPRINT.md",
+        "interview": "blueprints/field-service/INTERVIEW.md",
+        "invariants": "blueprints/field-service/INVARIANTS.md",
+        "variations": "blueprints/field-service/VARIATIONS.md",
+        "pitfalls": "blueprints/field-service/PITFALLS.md"
+      }
+    },
+    {
+      "id": "fundraising",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Nonprofit fundraising",
+      "tagline": "Track pledges, settled gifts and restricted fund allocations without counting commitments as cash.",
+      "replaces": [
+        "Bloomerang",
+        "DonorPerfect"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "bookkeeping",
+        "email-marketing"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "outstanding",
+          "summary": "Calculate the balance of a pledge after settled installments.",
+          "limits": "Use validated server inputs. Specialists should review restricted funds, gift aid and tax receipts. Keep payment collection separate.",
+          "source": "blueprints/fundraising/code/outstanding.ts",
+          "test": "blueprints/fundraising/code/outstanding.test.ts",
+          "run": "npm test -- blueprints/fundraising/code/outstanding.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/fundraising/code/outstanding.ts",
+        "blueprints/fundraising/code/outstanding.test.ts"
+      ],
+      "path": "blueprints/fundraising",
+      "files": {
+        "readme": "blueprints/fundraising/README.md",
+        "blueprint": "blueprints/fundraising/BLUEPRINT.md",
+        "interview": "blueprints/fundraising/INTERVIEW.md",
+        "invariants": "blueprints/fundraising/INVARIANTS.md",
+        "variations": "blueprints/fundraising/VARIATIONS.md",
+        "pitfalls": "blueprints/fundraising/PITFALLS.md"
+      }
+    },
+    {
+      "id": "hotel-operations",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Hotel and short-stay operations",
+      "tagline": "Manage room nights, rate plans, check-in and housekeeping readiness across direct and channel bookings.",
+      "replaces": [
+        "Cloudbeds",
+        "Mews"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "booking-scheduling",
+        "recurring-checklists"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "free-stay",
+          "summary": "Check every occupied local date within a stay while allowing same-day turnover.",
+          "limits": "Use validated server inputs. Keep channel distribution and door access separate. Review local registration and lodging taxes.",
+          "source": "blueprints/hotel-operations/code/free-stay.ts",
+          "test": "blueprints/hotel-operations/code/free-stay.test.ts",
+          "run": "npm test -- blueprints/hotel-operations/code/free-stay.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/hotel-operations/code/free-stay.ts",
+        "blueprints/hotel-operations/code/free-stay.test.ts"
+      ],
+      "path": "blueprints/hotel-operations",
+      "files": {
+        "readme": "blueprints/hotel-operations/README.md",
+        "blueprint": "blueprints/hotel-operations/BLUEPRINT.md",
+        "interview": "blueprints/hotel-operations/INTERVIEW.md",
+        "invariants": "blueprints/hotel-operations/INVARIANTS.md",
+        "variations": "blueprints/hotel-operations/VARIATIONS.md",
+        "pitfalls": "blueprints/hotel-operations/PITFALLS.md"
+      }
+    },
+    {
+      "id": "hr-leave",
+      "category": "People",
+      "version": "0.1.0",
+      "title": "HR and time off",
+      "tagline": "Keep employment terms private and reconcile leave requests against effective policies and working calendars.",
+      "replaces": [
+        "HiBob",
+        "Personio",
+        "BambooHR"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "payroll-preparation",
+        "time-attendance"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "leave-minutes",
+          "summary": "Exclude local holidays from a part-time schedule.",
+          "limits": "Use validated server inputs. Have local employment specialists review accrual, carryover and protected leave. Keep sensitive records separately restricted.",
+          "source": "blueprints/hr-leave/code/leave-minutes.ts",
+          "test": "blueprints/hr-leave/code/leave-minutes.test.ts",
+          "run": "npm test -- blueprints/hr-leave/code/leave-minutes.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/hr-leave/code/leave-minutes.ts",
+        "blueprints/hr-leave/code/leave-minutes.test.ts"
+      ],
+      "path": "blueprints/hr-leave",
+      "files": {
+        "readme": "blueprints/hr-leave/README.md",
+        "blueprint": "blueprints/hr-leave/BLUEPRINT.md",
+        "interview": "blueprints/hr-leave/INTERVIEW.md",
+        "invariants": "blueprints/hr-leave/INVARIANTS.md",
+        "variations": "blueprints/hr-leave/VARIATIONS.md",
+        "pitfalls": "blueprints/hr-leave/PITFALLS.md"
+      }
+    },
+    {
+      "id": "incident-response",
+      "category": "Service",
+      "version": "0.1.0",
+      "title": "Incident response",
+      "tagline": "Group repeated alerts into an incident with an owner, an acknowledgement deadline and a verified recovery.",
+      "replaces": [
+        "incident.io",
+        "PagerDuty",
+        "Rootly"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "support-desk",
+        "chat-tasks"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "escalate",
+          "summary": "Suppress a repeated escalation after acknowledgement or a prior page.",
+          "limits": "Use validated server inputs. Keep monitoring and reliable paging infrastructure. Drill delayed events and provider outages before relying on automation.",
+          "source": "blueprints/incident-response/code/escalate.ts",
+          "test": "blueprints/incident-response/code/escalate.test.ts",
+          "run": "npm test -- blueprints/incident-response/code/escalate.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/incident-response/code/escalate.ts",
+        "blueprints/incident-response/code/escalate.test.ts"
+      ],
+      "path": "blueprints/incident-response",
+      "files": {
+        "readme": "blueprints/incident-response/README.md",
+        "blueprint": "blueprints/incident-response/BLUEPRINT.md",
+        "interview": "blueprints/incident-response/INTERVIEW.md",
+        "invariants": "blueprints/incident-response/INVARIANTS.md",
+        "variations": "blueprints/incident-response/VARIATIONS.md",
+        "pitfalls": "blueprints/incident-response/PITFALLS.md"
+      }
+    },
+    {
+      "id": "insurance-agency",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Insurance agency operations",
+      "tagline": "Track policy terms, carrier responses, claim follow-ups and renewal work without inferring coverage.",
+      "replaces": [
+        "Applied Epic renewals",
+        "AgencyBloc renewals"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "crm",
+        "sales-commissions"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "renewal",
+          "summary": "Flag unconfirmed renewals at the notice threshold and after expiry.",
+          "limits": "Use validated server inputs. Licensed professionals must decide coverage and claims. Keep underwriting and carrier submissions external.",
+          "source": "blueprints/insurance-agency/code/renewal.ts",
+          "test": "blueprints/insurance-agency/code/renewal.test.ts",
+          "run": "npm test -- blueprints/insurance-agency/code/renewal.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/insurance-agency/code/renewal.ts",
+        "blueprints/insurance-agency/code/renewal.test.ts"
+      ],
+      "path": "blueprints/insurance-agency",
+      "files": {
+        "readme": "blueprints/insurance-agency/README.md",
+        "blueprint": "blueprints/insurance-agency/BLUEPRINT.md",
+        "interview": "blueprints/insurance-agency/INTERVIEW.md",
+        "invariants": "blueprints/insurance-agency/INVARIANTS.md",
+        "variations": "blueprints/insurance-agency/VARIATIONS.md",
+        "pitfalls": "blueprints/insurance-agency/PITFALLS.md"
+      }
+    },
+    {
+      "id": "inventory",
+      "category": "Commerce",
+      "version": "0.1.0",
+      "title": "Inventory and purchasing",
+      "tagline": "Track lot balances by location, reserve units and replenish stock from purchase orders.",
+      "replaces": [
+        "Zoho Inventory",
+        "inFlow",
+        "Cin7",
+        "Sortly",
+        "NetSuite inventory",
+        "Odoo Inventory"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "product-orders",
+        "manufacturing",
+        "bookkeeping"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "reorder",
+          "summary": "Calculate a replenishment gap after reservations and open purchases.",
+          "limits": "Use validated server inputs. Validate warehouse counts and cost methods with inventory and accounting specialists. Integrate scanners separately.",
+          "source": "blueprints/inventory/code/reorder.ts",
+          "test": "blueprints/inventory/code/reorder.test.ts",
+          "run": "npm test -- blueprints/inventory/code/reorder.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/inventory/code/reorder.ts",
+        "blueprints/inventory/code/reorder.test.ts"
+      ],
+      "path": "blueprints/inventory",
+      "files": {
+        "readme": "blueprints/inventory/README.md",
+        "blueprint": "blueprints/inventory/BLUEPRINT.md",
+        "interview": "blueprints/inventory/INTERVIEW.md",
+        "invariants": "blueprints/inventory/INVARIANTS.md",
+        "variations": "blueprints/inventory/VARIATIONS.md",
+        "pitfalls": "blueprints/inventory/PITFALLS.md"
+      }
+    },
+    {
+      "id": "knowledge-base",
+      "category": "Service",
+      "version": "0.1.0",
+      "title": "Knowledge base",
+      "tagline": "Answer questions from approved articles while preserving citations and source permissions.",
+      "replaces": [
+        "Guru",
+        "Helpjuice",
+        "Confluence",
+        "Notion"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "drive"
+      ],
+      "worksWith": [
+        "company-agent",
+        "support-desk"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "can-cite",
+          "summary": "Require current read permission for every cited source.",
+          "limits": "Use validated server inputs. Choose a search engine separately. Evaluate relevance, citation accuracy and permission changes on representative fixtures.",
+          "source": "blueprints/knowledge-base/code/can-cite.ts",
+          "test": "blueprints/knowledge-base/code/can-cite.test.ts",
+          "run": "npm test -- blueprints/knowledge-base/code/can-cite.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/knowledge-base/code/can-cite.ts",
+        "blueprints/knowledge-base/code/can-cite.test.ts"
+      ],
+      "path": "blueprints/knowledge-base",
+      "files": {
+        "readme": "blueprints/knowledge-base/README.md",
+        "blueprint": "blueprints/knowledge-base/BLUEPRINT.md",
+        "interview": "blueprints/knowledge-base/INTERVIEW.md",
+        "invariants": "blueprints/knowledge-base/INVARIANTS.md",
+        "variations": "blueprints/knowledge-base/VARIATIONS.md",
+        "pitfalls": "blueprints/knowledge-base/PITFALLS.md"
+      }
+    },
+    {
+      "id": "lead-routing",
+      "category": "Sales",
+      "version": "0.1.0",
+      "title": "Lead qualification and routing",
+      "tagline": "Qualify incoming leads against explicit territory rules and preserve an existing account owner.",
+      "replaces": [
+        "MadKudu",
+        "HubSpot Lead Scoring",
+        "Chili Piper"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "crm"
+      ],
+      "worksWith": [
+        "shared-inbox",
+        "booking-scheduling"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "route",
+          "summary": "Keep the account owner or choose a unique top-priority assignment.",
+          "limits": "Use validated server inputs. Keep enrichment providers separate. Audit fairness and consent before using additional signals.",
+          "source": "blueprints/lead-routing/code/route.ts",
+          "test": "blueprints/lead-routing/code/route.test.ts",
+          "run": "npm test -- blueprints/lead-routing/code/route.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/lead-routing/code/route.ts",
+        "blueprints/lead-routing/code/route.test.ts"
+      ],
+      "path": "blueprints/lead-routing",
+      "files": {
+        "readme": "blueprints/lead-routing/README.md",
+        "blueprint": "blueprints/lead-routing/BLUEPRINT.md",
+        "interview": "blueprints/lead-routing/INTERVIEW.md",
+        "invariants": "blueprints/lead-routing/INVARIANTS.md",
+        "variations": "blueprints/lead-routing/VARIATIONS.md",
+        "pitfalls": "blueprints/lead-routing/PITFALLS.md"
+      }
+    },
+    {
+      "id": "legal-practice",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Legal practice intake",
+      "tagline": "Screen new matters for conflicts before opening a restricted case file, deadline calendar and time register.",
+      "replaces": [
+        "Clio practice intake"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "projects-time"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "clearance",
+          "summary": "Require current conflict clearance for the exact party roster.",
+          "limits": "Use validated server inputs. Counsel must review conflicts and deadline rules. Keep trust accounting, client funds and privileged files in approved systems.",
+          "source": "blueprints/legal-practice/code/clearance.ts",
+          "test": "blueprints/legal-practice/code/clearance.test.ts",
+          "run": "npm test -- blueprints/legal-practice/code/clearance.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/legal-practice/code/clearance.ts",
+        "blueprints/legal-practice/code/clearance.test.ts"
+      ],
+      "path": "blueprints/legal-practice",
+      "files": {
+        "readme": "blueprints/legal-practice/README.md",
+        "blueprint": "blueprints/legal-practice/BLUEPRINT.md",
+        "interview": "blueprints/legal-practice/INTERVIEW.md",
+        "invariants": "blueprints/legal-practice/INVARIANTS.md",
+        "variations": "blueprints/legal-practice/VARIATIONS.md",
+        "pitfalls": "blueprints/legal-practice/PITFALLS.md"
+      }
+    },
+    {
+      "id": "manufacturing",
+      "category": "Commerce",
+      "version": "0.1.0",
+      "title": "Light manufacturing",
+      "tagline": "Turn a versioned bill of materials into a production batch with component traceability and recorded yield.",
+      "replaces": [
+        "Katana",
+        "MRPeasy",
+        "Odoo Manufacturing"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "inventory"
+      ],
+      "worksWith": [
+        "product-orders"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "required-units",
+          "summary": "Round up whole production batches before multiplying component demand.",
+          "limits": "Use validated server inputs. Verify real yields and operational quality controls separately. Have finance review cost allocation.",
+          "source": "blueprints/manufacturing/code/required-units.ts",
+          "test": "blueprints/manufacturing/code/required-units.test.ts",
+          "run": "npm test -- blueprints/manufacturing/code/required-units.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/manufacturing/code/required-units.ts",
+        "blueprints/manufacturing/code/required-units.test.ts"
+      ],
+      "path": "blueprints/manufacturing",
+      "files": {
+        "readme": "blueprints/manufacturing/README.md",
+        "blueprint": "blueprints/manufacturing/BLUEPRINT.md",
+        "interview": "blueprints/manufacturing/INTERVIEW.md",
+        "invariants": "blueprints/manufacturing/INVARIANTS.md",
+        "variations": "blueprints/manufacturing/VARIATIONS.md",
+        "pitfalls": "blueprints/manufacturing/PITFALLS.md"
+      }
+    },
+    {
+      "id": "materials-library",
+      "category": "Design",
+      "version": "0.1.0",
+      "title": "Materials library",
+      "tagline": "Compare finish samples and furniture variants against room dimensions, placement constraints and usage rights.",
+      "replaces": [
+        "Material Bank",
+        "Programa",
+        "Fohlio"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "architecture-interiors",
+        "design-review"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "fits",
+          "summary": "Check a rotated rectangular footprint in millimetres.",
+          "limits": "Use validated server inputs. This rectangular check omits geometry collisions and installation tolerances. Verify samples and license terms professionally.",
+          "source": "blueprints/materials-library/code/fits.ts",
+          "test": "blueprints/materials-library/code/fits.test.ts",
+          "run": "npm test -- blueprints/materials-library/code/fits.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/materials-library/code/fits.ts",
+        "blueprints/materials-library/code/fits.test.ts"
+      ],
+      "path": "blueprints/materials-library",
+      "files": {
+        "readme": "blueprints/materials-library/README.md",
+        "blueprint": "blueprints/materials-library/BLUEPRINT.md",
+        "interview": "blueprints/materials-library/INTERVIEW.md",
+        "invariants": "blueprints/materials-library/INVARIANTS.md",
+        "variations": "blueprints/materials-library/VARIATIONS.md",
+        "pitfalls": "blueprints/materials-library/PITFALLS.md"
+      }
+    },
+    {
+      "id": "membership-classes",
+      "category": "Service",
+      "version": "0.1.0",
+      "title": "Membership and classes",
+      "tagline": "Review club applications, invite members and allocate class seats against active passes.",
+      "replaces": [
+        "Circle",
+        "Mighty Networks",
+        "Memberstack",
+        "Mindbody",
+        "Glofox"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "booking-scheduling",
+        "digital-delivery"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "promote",
+          "summary": "Skip frozen passes when filling an open class seat.",
+          "limits": "Use validated server inputs. Keep recurring payments separate. Review cancellation and renewal terms before charging members.",
+          "source": "blueprints/membership-classes/code/promote.ts",
+          "test": "blueprints/membership-classes/code/promote.test.ts",
+          "run": "npm test -- blueprints/membership-classes/code/promote.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/membership-classes/code/promote.ts",
+        "blueprints/membership-classes/code/promote.test.ts"
+      ],
+      "path": "blueprints/membership-classes",
+      "files": {
+        "readme": "blueprints/membership-classes/README.md",
+        "blueprint": "blueprints/membership-classes/BLUEPRINT.md",
+        "interview": "blueprints/membership-classes/INTERVIEW.md",
+        "invariants": "blueprints/membership-classes/INVARIANTS.md",
+        "variations": "blueprints/membership-classes/VARIATIONS.md",
+        "pitfalls": "blueprints/membership-classes/PITFALLS.md"
+      }
+    },
+    {
+      "id": "mention-monitoring",
+      "category": "Marketing",
+      "version": "0.1.0",
+      "title": "Mention monitoring",
+      "tagline": "Track public mentions from permitted sources, group duplicates and review possible responses.",
+      "replaces": [
+        "Brand24",
+        "Mention",
+        "Sprout Social"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "social-publishing",
+        "support-desk"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "unseen",
+          "summary": "Deduplicate mentions by provider and post across multiple keyword watches.",
+          "limits": "Use validated server inputs. Keep data licensing and social search providers separate. Review retention and removal requirements.",
+          "source": "blueprints/mention-monitoring/code/unseen.ts",
+          "test": "blueprints/mention-monitoring/code/unseen.test.ts",
+          "run": "npm test -- blueprints/mention-monitoring/code/unseen.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/mention-monitoring/code/unseen.ts",
+        "blueprints/mention-monitoring/code/unseen.test.ts"
+      ],
+      "path": "blueprints/mention-monitoring",
+      "files": {
+        "readme": "blueprints/mention-monitoring/README.md",
+        "blueprint": "blueprints/mention-monitoring/BLUEPRINT.md",
+        "interview": "blueprints/mention-monitoring/INTERVIEW.md",
+        "invariants": "blueprints/mention-monitoring/INVARIANTS.md",
+        "variations": "blueprints/mention-monitoring/VARIATIONS.md",
+        "pitfalls": "blueprints/mention-monitoring/PITFALLS.md"
+      }
+    },
+    {
+      "id": "model-evaluation",
+      "category": "Agents",
+      "version": "0.1.0",
+      "title": "Model evaluation",
+      "tagline": "Compare model revisions on frozen synthetic cases and block a rollout when required behavior regresses.",
+      "replaces": [
+        "Braintrust",
+        "LangSmith",
+        "promptfoo"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "sales-coaching",
+        "incident-response"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "regressions",
+          "summary": "Identify omitted cases and new failures in a candidate run.",
+          "limits": "Use validated server inputs. Live evaluation costs and human judgment need separate controls. Use synthetic prompts and stubbed providers locally.",
+          "source": "blueprints/model-evaluation/code/regressions.ts",
+          "test": "blueprints/model-evaluation/code/regressions.test.ts",
+          "run": "npm test -- blueprints/model-evaluation/code/regressions.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/model-evaluation/code/regressions.ts",
+        "blueprints/model-evaluation/code/regressions.test.ts"
+      ],
+      "path": "blueprints/model-evaluation",
+      "files": {
+        "readme": "blueprints/model-evaluation/README.md",
+        "blueprint": "blueprints/model-evaluation/BLUEPRINT.md",
+        "interview": "blueprints/model-evaluation/INTERVIEW.md",
+        "invariants": "blueprints/model-evaluation/INVARIANTS.md",
+        "variations": "blueprints/model-evaluation/VARIATIONS.md",
+        "pitfalls": "blueprints/model-evaluation/PITFALLS.md"
+      }
+    },
+    {
+      "id": "partner-program",
+      "category": "Sales",
+      "version": "0.1.0",
+      "title": "Partner program",
+      "tagline": "Review partner applications, attribute a converted customer and calculate an eligible reward basis.",
+      "replaces": [
+        "PartnerStack",
+        "Rewardful",
+        "FirstPromoter"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "crm"
+      ],
+      "worksWith": [
+        "sales-commissions"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "eligible",
+          "summary": "Exclude self-referrals and sales outside an agreement window.",
+          "limits": "Use validated server inputs. A finance professional should review payouts, refunds and tax treatment. Transfers stay external.",
+          "source": "blueprints/partner-program/code/eligible.ts",
+          "test": "blueprints/partner-program/code/eligible.test.ts",
+          "run": "npm test -- blueprints/partner-program/code/eligible.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/partner-program/code/eligible.ts",
+        "blueprints/partner-program/code/eligible.test.ts"
+      ],
+      "path": "blueprints/partner-program",
+      "files": {
+        "readme": "blueprints/partner-program/README.md",
+        "blueprint": "blueprints/partner-program/BLUEPRINT.md",
+        "interview": "blueprints/partner-program/INTERVIEW.md",
+        "invariants": "blueprints/partner-program/INVARIANTS.md",
+        "variations": "blueprints/partner-program/VARIATIONS.md",
+        "pitfalls": "blueprints/partner-program/PITFALLS.md"
+      }
+    },
+    {
+      "id": "payroll-preparation",
+      "category": "People",
+      "version": "0.1.0",
+      "title": "Payroll preparation",
+      "tagline": "Assemble approved time, contract terms and deductions into a private draft pay statement.",
+      "replaces": [
+        "Gusto payroll inputs",
+        "Deel payroll inputs",
+        "Personio",
+        "BambooHR"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "time-attendance",
+        "hr-leave"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "net-draft",
+          "summary": "Reconcile supplied deductions against gross pay and flag a negative draft.",
+          "limits": "Use validated server inputs. A payroll specialist must validate statutory calculations, filings and payments. The example checks arithmetic only.",
+          "source": "blueprints/payroll-preparation/code/net-draft.ts",
+          "test": "blueprints/payroll-preparation/code/net-draft.test.ts",
+          "run": "npm test -- blueprints/payroll-preparation/code/net-draft.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/payroll-preparation/code/net-draft.ts",
+        "blueprints/payroll-preparation/code/net-draft.test.ts"
+      ],
+      "path": "blueprints/payroll-preparation",
+      "files": {
+        "readme": "blueprints/payroll-preparation/README.md",
+        "blueprint": "blueprints/payroll-preparation/BLUEPRINT.md",
+        "interview": "blueprints/payroll-preparation/INTERVIEW.md",
+        "invariants": "blueprints/payroll-preparation/INVARIANTS.md",
+        "variations": "blueprints/payroll-preparation/VARIATIONS.md",
+        "pitfalls": "blueprints/payroll-preparation/PITFALLS.md"
+      }
+    },
+    {
+      "id": "personal-mail-calendar",
+      "category": "Agents",
+      "version": "0.1.0",
+      "title": "Personal mail and calendar",
+      "tagline": "Let a signed-in member ask about their own Gmail and Google Calendar, find free time and review a reply in private.",
+      "replaces": [
+        "Personal inbox assistants",
+        "Calendar assistants"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "company-agent"
+      ],
+      "worksWith": [
+        "booking-scheduling",
+        "shared-inbox"
+      ],
+      "connections": {
+        "required": [
+          "personal_mail",
+          "personal_calendar"
+        ],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent",
+        "connections"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app",
+        "@segmentstream/agent",
+        "segmentstream-connections"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "can-brief",
+          "summary": "Check the private recipient, both accounts and both background grants.",
+          "limits": "Use validated server inputs. Review deployed code and permissions with the workspace builders. They control how user credentials are used. Use separate consent for writes and background work.",
+          "source": "blueprints/personal-mail-calendar/code/can-brief.ts",
+          "test": "blueprints/personal-mail-calendar/code/can-brief.test.ts",
+          "run": "npm test -- blueprints/personal-mail-calendar/code/can-brief.test.ts"
+        },
+        {
+          "id": "owned",
+          "summary": "Exercise two user-owned handles with the SDK test transport.",
+          "limits": "The test pins the transport owner. Verify authentication, provider scopes and consent in the linked app.",
+          "source": "blueprints/personal-mail-calendar/code/owned.ts",
+          "test": "blueprints/personal-mail-calendar/code/owned.test.ts",
+          "run": "npm test -- blueprints/personal-mail-calendar/code/owned.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/personal-mail-calendar/code/can-brief.ts",
+        "blueprints/personal-mail-calendar/code/can-brief.test.ts",
+        "blueprints/personal-mail-calendar/code/owned.ts",
+        "blueprints/personal-mail-calendar/code/owned.test.ts"
+      ],
+      "path": "blueprints/personal-mail-calendar",
+      "files": {
+        "readme": "blueprints/personal-mail-calendar/README.md",
+        "blueprint": "blueprints/personal-mail-calendar/BLUEPRINT.md",
+        "interview": "blueprints/personal-mail-calendar/INTERVIEW.md",
+        "invariants": "blueprints/personal-mail-calendar/INVARIANTS.md",
+        "variations": "blueprints/personal-mail-calendar/VARIATIONS.md",
+        "pitfalls": "blueprints/personal-mail-calendar/PITFALLS.md"
+      }
+    },
+    {
+      "id": "pos-settlement",
+      "category": "Commerce",
+      "version": "0.1.0",
+      "title": "Point-of-sale settlement",
+      "tagline": "Reconcile register shifts and calculate brand balances from sales, returns and consignment agreements.",
+      "replaces": [
+        "Shopify POS reports",
+        "Lightspeed Reports",
+        "ConsignCloud"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "bookkeeping"
+      ],
+      "worksWith": [
+        "inventory"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "cash-gap",
+          "summary": "Compute a cash drawer difference using signed movements.",
+          "limits": "Use validated server inputs. Keep the payment terminal and acquirer reports. An accountant must verify fees, taxes and settlement terms.",
+          "source": "blueprints/pos-settlement/code/cash-gap.ts",
+          "test": "blueprints/pos-settlement/code/cash-gap.test.ts",
+          "run": "npm test -- blueprints/pos-settlement/code/cash-gap.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/pos-settlement/code/cash-gap.ts",
+        "blueprints/pos-settlement/code/cash-gap.test.ts"
+      ],
+      "path": "blueprints/pos-settlement",
+      "files": {
+        "readme": "blueprints/pos-settlement/README.md",
+        "blueprint": "blueprints/pos-settlement/BLUEPRINT.md",
+        "interview": "blueprints/pos-settlement/INTERVIEW.md",
+        "invariants": "blueprints/pos-settlement/INVARIANTS.md",
+        "variations": "blueprints/pos-settlement/VARIATIONS.md",
+        "pitfalls": "blueprints/pos-settlement/PITFALLS.md"
+      }
+    },
+    {
+      "id": "practice-management",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Practice scheduling and packages",
+      "tagline": "Coordinate appointment packages and administrative eligibility while keeping clinical notes outside the scheduling workflow.",
+      "replaces": [
+        "SimplePractice scheduling",
+        "Jane scheduling"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "booking-scheduling"
+      ],
+      "worksWith": [
+        "membership-classes"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "credits",
+          "summary": "Calculate available package credits including pending visits.",
+          "limits": "Use validated server inputs. Keep clinical notes, insurance claims and regulated records in approved systems. Obtain a privacy review before real use.",
+          "source": "blueprints/practice-management/code/credits.ts",
+          "test": "blueprints/practice-management/code/credits.test.ts",
+          "run": "npm test -- blueprints/practice-management/code/credits.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/practice-management/code/credits.ts",
+        "blueprints/practice-management/code/credits.test.ts"
+      ],
+      "path": "blueprints/practice-management",
+      "files": {
+        "readme": "blueprints/practice-management/README.md",
+        "blueprint": "blueprints/practice-management/BLUEPRINT.md",
+        "interview": "blueprints/practice-management/INTERVIEW.md",
+        "invariants": "blueprints/practice-management/INVARIANTS.md",
+        "variations": "blueprints/practice-management/VARIATIONS.md",
+        "pitfalls": "blueprints/practice-management/PITFALLS.md"
+      }
+    },
+    {
+      "id": "product-feedback",
+      "category": "Service",
+      "version": "0.1.0",
+      "title": "Product feedback",
+      "tagline": "Collect in-app suggestions, combine duplicate requests and follow up with each reporter privately.",
+      "replaces": [
+        "Canny",
+        "UserVoice",
+        "Productboard"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "support-desk"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "supporters",
+          "summary": "Count distinct supporters when two suggestions merge.",
+          "limits": "Use validated server inputs. Public voting, roadmap commitments and outbound notifications need separate policies.",
+          "source": "blueprints/product-feedback/code/supporters.ts",
+          "test": "blueprints/product-feedback/code/supporters.test.ts",
+          "run": "npm test -- blueprints/product-feedback/code/supporters.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/product-feedback/code/supporters.ts",
+        "blueprints/product-feedback/code/supporters.test.ts"
+      ],
+      "path": "blueprints/product-feedback",
+      "files": {
+        "readme": "blueprints/product-feedback/README.md",
+        "blueprint": "blueprints/product-feedback/BLUEPRINT.md",
+        "interview": "blueprints/product-feedback/INTERVIEW.md",
+        "invariants": "blueprints/product-feedback/INVARIANTS.md",
+        "variations": "blueprints/product-feedback/VARIATIONS.md",
+        "pitfalls": "blueprints/product-feedback/PITFALLS.md"
+      }
+    },
+    {
+      "id": "product-orders",
+      "category": "Commerce",
+      "version": "0.1.0",
+      "title": "Catalog and orders",
+      "tagline": "Publish product variants, capture an order at a known price and let buyers track only their own orders.",
+      "replaces": [
+        "Shopify",
+        "Ecwid",
+        "WooCommerce"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "inventory",
+        "wholesale-portal",
+        "digital-delivery"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "remaining",
+          "summary": "Calculate outstanding units after partial shipment and cancellation.",
+          "limits": "Use validated server inputs. Payments, tax calculation and carrier integration require separate configuration and professional review.",
+          "source": "blueprints/product-orders/code/remaining.ts",
+          "test": "blueprints/product-orders/code/remaining.test.ts",
+          "run": "npm test -- blueprints/product-orders/code/remaining.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/product-orders/code/remaining.ts",
+        "blueprints/product-orders/code/remaining.test.ts"
+      ],
+      "path": "blueprints/product-orders",
+      "files": {
+        "readme": "blueprints/product-orders/README.md",
+        "blueprint": "blueprints/product-orders/BLUEPRINT.md",
+        "interview": "blueprints/product-orders/INTERVIEW.md",
+        "invariants": "blueprints/product-orders/INVARIANTS.md",
+        "variations": "blueprints/product-orders/VARIATIONS.md",
+        "pitfalls": "blueprints/product-orders/PITFALLS.md"
+      }
+    },
+    {
+      "id": "projects-time",
+      "category": "Operations",
+      "version": "0.1.0",
+      "title": "Projects and billable time",
+      "tagline": "Track project budgets, time entries and retainer consumption before preparing invoice lines.",
+      "replaces": [
+        "Asana",
+        "Harvest",
+        "Toggl Track"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "time-attendance",
+        "bookkeeping",
+        "chat-tasks"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "overage",
+          "summary": "Consume a retainer once across multiple invoicing batches.",
+          "limits": "Use validated server inputs. An accountant should verify tax and invoicing policy. Keep payment and ledger release separately approved.",
+          "source": "blueprints/projects-time/code/overage.ts",
+          "test": "blueprints/projects-time/code/overage.test.ts",
+          "run": "npm test -- blueprints/projects-time/code/overage.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/projects-time/code/overage.ts",
+        "blueprints/projects-time/code/overage.test.ts"
+      ],
+      "path": "blueprints/projects-time",
+      "files": {
+        "readme": "blueprints/projects-time/README.md",
+        "blueprint": "blueprints/projects-time/BLUEPRINT.md",
+        "interview": "blueprints/projects-time/INTERVIEW.md",
+        "invariants": "blueprints/projects-time/INVARIANTS.md",
+        "variations": "blueprints/projects-time/VARIATIONS.md",
+        "pitfalls": "blueprints/projects-time/PITFALLS.md"
+      }
+    },
+    {
+      "id": "property-management",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Property management",
+      "tagline": "Manage unit leases, rent schedules, maintenance and owner statements with separate tenant access.",
+      "replaces": [
+        "AppFolio",
+        "Buildium"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "receivables",
+        "field-service"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "overlap",
+          "summary": "Detect intersecting lease terms with exclusive end dates.",
+          "limits": "Use validated server inputs. Review deposits, notices and rental rules with local professionals. Keep trust funds separate.",
+          "source": "blueprints/property-management/code/overlap.ts",
+          "test": "blueprints/property-management/code/overlap.test.ts",
+          "run": "npm test -- blueprints/property-management/code/overlap.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/property-management/code/overlap.ts",
+        "blueprints/property-management/code/overlap.test.ts"
+      ],
+      "path": "blueprints/property-management",
+      "files": {
+        "readme": "blueprints/property-management/README.md",
+        "blueprint": "blueprints/property-management/BLUEPRINT.md",
+        "interview": "blueprints/property-management/INTERVIEW.md",
+        "invariants": "blueprints/property-management/INVARIANTS.md",
+        "variations": "blueprints/property-management/VARIATIONS.md",
+        "pitfalls": "blueprints/property-management/PITFALLS.md"
+      }
+    },
+    {
+      "id": "real-estate",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Real estate brokerage",
+      "tagline": "Coordinate listings, private showings and competing offers with clear representation boundaries.",
+      "replaces": [
+        "Follow Up Boss",
+        "Real Geeks"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "crm"
+      ],
+      "worksWith": [
+        "booking-scheduling",
+        "sales-commissions"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "present",
+          "summary": "Reject a withdrawn listing, revised offer or expired presentation.",
+          "limits": "Use validated server inputs. Licensed advisers should review disclosures, representation and commissions. Keep closing and escrow external.",
+          "source": "blueprints/real-estate/code/present.ts",
+          "test": "blueprints/real-estate/code/present.test.ts",
+          "run": "npm test -- blueprints/real-estate/code/present.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/real-estate/code/present.ts",
+        "blueprints/real-estate/code/present.test.ts"
+      ],
+      "path": "blueprints/real-estate",
+      "files": {
+        "readme": "blueprints/real-estate/README.md",
+        "blueprint": "blueprints/real-estate/BLUEPRINT.md",
+        "interview": "blueprints/real-estate/INTERVIEW.md",
+        "invariants": "blueprints/real-estate/INVARIANTS.md",
+        "variations": "blueprints/real-estate/VARIATIONS.md",
+        "pitfalls": "blueprints/real-estate/PITFALLS.md"
+      }
+    },
+    {
+      "id": "receivables",
+      "category": "Finance",
+      "version": "0.1.0",
+      "title": "Receivables follow-up",
+      "tagline": "Prioritize overdue invoices and suspend collection drafts when receipts, disputes or payment promises change.",
+      "replaces": [
+        "Chaser",
+        "Upflow",
+        "Kolleno"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "bookkeeping"
+      ],
+      "worksWith": [
+        "shared-inbox"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "due",
+          "summary": "Hold reminders for disputes, promises or paid balances.",
+          "limits": "Use validated server inputs. Review collection terms with a qualified adviser. Keep mail transport and bank feeds connected separately.",
+          "source": "blueprints/receivables/code/due.ts",
+          "test": "blueprints/receivables/code/due.test.ts",
+          "run": "npm test -- blueprints/receivables/code/due.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/receivables/code/due.ts",
+        "blueprints/receivables/code/due.test.ts"
+      ],
+      "path": "blueprints/receivables",
+      "files": {
+        "readme": "blueprints/receivables/README.md",
+        "blueprint": "blueprints/receivables/BLUEPRINT.md",
+        "interview": "blueprints/receivables/INTERVIEW.md",
+        "invariants": "blueprints/receivables/INVARIANTS.md",
+        "variations": "blueprints/receivables/VARIATIONS.md",
+        "pitfalls": "blueprints/receivables/PITFALLS.md"
+      }
+    },
+    {
+      "id": "recruiting",
+      "category": "People",
+      "version": "0.1.0",
+      "title": "Recruiting",
+      "tagline": "Coordinate applications and structured interviews while keeping scorecards independent and retention time-limited.",
+      "replaces": [
+        "Greenhouse",
+        "Lever",
+        "Workable"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "booking-scheduling",
+        "hr-leave"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "ready-for-debrief",
+          "summary": "Wait for every assigned interviewer before exposing peer feedback.",
+          "limits": "Use validated server inputs. Review hiring, accessibility and retention policy with qualified advisers. Exclude automated hiring decisions.",
+          "source": "blueprints/recruiting/code/ready-for-debrief.ts",
+          "test": "blueprints/recruiting/code/ready-for-debrief.test.ts",
+          "run": "npm test -- blueprints/recruiting/code/ready-for-debrief.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/recruiting/code/ready-for-debrief.ts",
+        "blueprints/recruiting/code/ready-for-debrief.test.ts"
+      ],
+      "path": "blueprints/recruiting",
+      "files": {
+        "readme": "blueprints/recruiting/README.md",
+        "blueprint": "blueprints/recruiting/BLUEPRINT.md",
+        "interview": "blueprints/recruiting/INTERVIEW.md",
+        "invariants": "blueprints/recruiting/INVARIANTS.md",
+        "variations": "blueprints/recruiting/VARIATIONS.md",
+        "pitfalls": "blueprints/recruiting/PITFALLS.md"
+      }
+    },
+    {
+      "id": "recurring-checklists",
+      "category": "Operations",
+      "version": "0.1.0",
+      "title": "Recurring checklists",
+      "tagline": "Create recurring duties from versioned checklists and keep evidence of each completed occurrence.",
+      "replaces": [
+        "MaintainX",
+        "SafetyCulture",
+        "Asana",
+        "Process Street"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "chat-tasks",
+        "field-service"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "missing",
+          "summary": "Find required checklist steps missing from a deduplicated completion set.",
+          "limits": "Use validated server inputs. Device evidence collection and offline synchronization need separate testing.",
+          "source": "blueprints/recurring-checklists/code/missing.ts",
+          "test": "blueprints/recurring-checklists/code/missing.test.ts",
+          "run": "npm test -- blueprints/recurring-checklists/code/missing.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/recurring-checklists/code/missing.ts",
+        "blueprints/recurring-checklists/code/missing.test.ts"
+      ],
+      "path": "blueprints/recurring-checklists",
+      "files": {
+        "readme": "blueprints/recurring-checklists/README.md",
+        "blueprint": "blueprints/recurring-checklists/BLUEPRINT.md",
+        "interview": "blueprints/recurring-checklists/INTERVIEW.md",
+        "invariants": "blueprints/recurring-checklists/INVARIANTS.md",
+        "variations": "blueprints/recurring-checklists/VARIATIONS.md",
+        "pitfalls": "blueprints/recurring-checklists/PITFALLS.md"
+      }
+    },
+    {
+      "id": "restaurant-operations",
+      "category": "Industry",
+      "version": "0.1.0",
+      "title": "Restaurant operations",
+      "tagline": "Route kitchen tickets by station and reconcile menu modifiers, ingredient consumption and shift totals.",
+      "replaces": [
+        "Toast",
+        "Square for Restaurants"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "inventory"
+      ],
+      "worksWith": [
+        "manufacturing",
+        "pos-settlement",
+        "time-attendance"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "voided",
+          "summary": "Separate releasable reservations from prepared portions on a void.",
+          "limits": "Use validated server inputs. Keep terminal integration and food safety procedures separate. Verify gratuity and tax rules with specialists.",
+          "source": "blueprints/restaurant-operations/code/voided.ts",
+          "test": "blueprints/restaurant-operations/code/voided.test.ts",
+          "run": "npm test -- blueprints/restaurant-operations/code/voided.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/restaurant-operations/code/voided.ts",
+        "blueprints/restaurant-operations/code/voided.test.ts"
+      ],
+      "path": "blueprints/restaurant-operations",
+      "files": {
+        "readme": "blueprints/restaurant-operations/README.md",
+        "blueprint": "blueprints/restaurant-operations/BLUEPRINT.md",
+        "interview": "blueprints/restaurant-operations/INTERVIEW.md",
+        "invariants": "blueprints/restaurant-operations/INVARIANTS.md",
+        "variations": "blueprints/restaurant-operations/VARIATIONS.md",
+        "pitfalls": "blueprints/restaurant-operations/PITFALLS.md"
+      }
+    },
+    {
+      "id": "revenue-schedules",
+      "category": "Finance",
+      "version": "0.1.0",
+      "title": "Contract revenue schedules",
+      "tagline": "Map contract obligations to invoice dates and proposed revenue periods while keeping billing separate from recognition.",
+      "replaces": [
+        "Maxio",
+        "Chargebee RevRec",
+        "Stripe Revenue Recognition"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "bookkeeping"
+      ],
+      "worksWith": [
+        "subscription-billing"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "allocate",
+          "summary": "Split a fixed fee across service periods while preserving the final remainder.",
+          "limits": "Use validated server inputs. An accountant must approve recognition rules and journal entries. Complex amendments require separate review.",
+          "source": "blueprints/revenue-schedules/code/allocate.ts",
+          "test": "blueprints/revenue-schedules/code/allocate.test.ts",
+          "run": "npm test -- blueprints/revenue-schedules/code/allocate.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/revenue-schedules/code/allocate.ts",
+        "blueprints/revenue-schedules/code/allocate.test.ts"
+      ],
+      "path": "blueprints/revenue-schedules",
+      "files": {
+        "readme": "blueprints/revenue-schedules/README.md",
+        "blueprint": "blueprints/revenue-schedules/BLUEPRINT.md",
+        "interview": "blueprints/revenue-schedules/INTERVIEW.md",
+        "invariants": "blueprints/revenue-schedules/INVARIANTS.md",
+        "variations": "blueprints/revenue-schedules/VARIATIONS.md",
+        "pitfalls": "blueprints/revenue-schedules/PITFALLS.md"
+      }
+    },
+    {
+      "id": "sales-coaching",
+      "category": "Sales",
+      "version": "0.1.0",
+      "title": "Sales coaching",
+      "tagline": "Compare responses to fictional sales conversations using a common rubric and turn reviewed lessons into guidance.",
+      "replaces": [
+        "Mindtickle",
+        "Seismic Learning",
+        "Second Nature"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "crm",
+        "model-evaluation"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "qualifies",
+          "summary": "Enforce minimum scores on mandatory criteria even when the average passes.",
+          "limits": "Use validated server inputs. Keep real calls and employee performance decisions out of the exercise. Validate the rubric independently.",
+          "source": "blueprints/sales-coaching/code/qualifies.ts",
+          "test": "blueprints/sales-coaching/code/qualifies.test.ts",
+          "run": "npm test -- blueprints/sales-coaching/code/qualifies.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/sales-coaching/code/qualifies.ts",
+        "blueprints/sales-coaching/code/qualifies.test.ts"
+      ],
+      "path": "blueprints/sales-coaching",
+      "files": {
+        "readme": "blueprints/sales-coaching/README.md",
+        "blueprint": "blueprints/sales-coaching/BLUEPRINT.md",
+        "interview": "blueprints/sales-coaching/INTERVIEW.md",
+        "invariants": "blueprints/sales-coaching/INVARIANTS.md",
+        "variations": "blueprints/sales-coaching/VARIATIONS.md",
+        "pitfalls": "blueprints/sales-coaching/PITFALLS.md"
+      }
+    },
+    {
+      "id": "sales-commissions",
+      "category": "Sales",
+      "version": "0.1.0",
+      "title": "Sales commissions",
+      "tagline": "Calculate seller shares for paid deals and retain the original split when a refund arrives.",
+      "replaces": [
+        "CaptivateIQ",
+        "Spiff",
+        "QuotaPath"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "crm"
+      ],
+      "worksWith": [
+        "bookkeeping",
+        "partner-program"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "adjustment",
+          "summary": "Calculate an adjustment from cumulative receipts, plan rate and prior credit.",
+          "limits": "Use validated server inputs. Have payroll and finance specialists review eligibility, rounding and recoveries. No transfer is initiated.",
+          "source": "blueprints/sales-commissions/code/adjustment.ts",
+          "test": "blueprints/sales-commissions/code/adjustment.test.ts",
+          "run": "npm test -- blueprints/sales-commissions/code/adjustment.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/sales-commissions/code/adjustment.ts",
+        "blueprints/sales-commissions/code/adjustment.test.ts"
+      ],
+      "path": "blueprints/sales-commissions",
+      "files": {
+        "readme": "blueprints/sales-commissions/README.md",
+        "blueprint": "blueprints/sales-commissions/BLUEPRINT.md",
+        "interview": "blueprints/sales-commissions/INTERVIEW.md",
+        "invariants": "blueprints/sales-commissions/INVARIANTS.md",
+        "variations": "blueprints/sales-commissions/VARIATIONS.md",
+        "pitfalls": "blueprints/sales-commissions/PITFALLS.md"
+      }
+    },
+    {
+      "id": "sales-proposals",
+      "category": "Sales",
+      "version": "0.1.0",
+      "title": "Sales proposals",
+      "tagline": "Compare available options for a deal and prepare a time-limited quote whose PDF matches the reviewed price.",
+      "replaces": [
+        "PandaDoc",
+        "Qwilr",
+        "Proposify",
+        "HubSpot Quotes"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "crm",
+        "drive"
+      ],
+      "worksWith": [
+        "e-signature",
+        "shared-inbox"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "quote-total",
+          "summary": "Calculate a quote for distinct SKUs while enforcing stock and expiry.",
+          "limits": "Use validated server inputs. Availability checks confer no reservation. Keep booking and payment separate and have commercial terms reviewed.",
+          "source": "blueprints/sales-proposals/code/quote-total.ts",
+          "test": "blueprints/sales-proposals/code/quote-total.test.ts",
+          "run": "npm test -- blueprints/sales-proposals/code/quote-total.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/sales-proposals/code/quote-total.ts",
+        "blueprints/sales-proposals/code/quote-total.test.ts"
+      ],
+      "path": "blueprints/sales-proposals",
+      "files": {
+        "readme": "blueprints/sales-proposals/README.md",
+        "blueprint": "blueprints/sales-proposals/BLUEPRINT.md",
+        "interview": "blueprints/sales-proposals/INTERVIEW.md",
+        "invariants": "blueprints/sales-proposals/INVARIANTS.md",
+        "variations": "blueprints/sales-proposals/VARIATIONS.md",
+        "pitfalls": "blueprints/sales-proposals/PITFALLS.md"
+      }
+    },
+    {
+      "id": "shared-inbox",
+      "category": "Sales",
+      "version": "0.1.0",
+      "title": "Shared inbox",
+      "tagline": "Bring email and chat conversations into a deal queue where one teammate can take over an approved draft.",
+      "replaces": [
+        "Front",
+        "Missive",
+        "respond.io",
+        "Kommo"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "crm"
+      ],
+      "worksWith": [
+        "company-agent",
+        "support-desk"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "may-claim",
+          "summary": "Check the current owner, reply destination and reviewed conversation generation.",
+          "limits": "Use validated server inputs. Use provider adapters for delivery and consent checks. Test actual channel identities and message ordering.",
+          "source": "blueprints/shared-inbox/code/may-claim.ts",
+          "test": "blueprints/shared-inbox/code/may-claim.test.ts",
+          "run": "npm test -- blueprints/shared-inbox/code/may-claim.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/shared-inbox/code/may-claim.ts",
+        "blueprints/shared-inbox/code/may-claim.test.ts"
+      ],
+      "path": "blueprints/shared-inbox",
+      "files": {
+        "readme": "blueprints/shared-inbox/README.md",
+        "blueprint": "blueprints/shared-inbox/BLUEPRINT.md",
+        "interview": "blueprints/shared-inbox/INTERVIEW.md",
+        "invariants": "blueprints/shared-inbox/INVARIANTS.md",
+        "variations": "blueprints/shared-inbox/VARIATIONS.md",
+        "pitfalls": "blueprints/shared-inbox/PITFALLS.md"
+      }
+    },
+    {
+      "id": "social-publishing",
+      "category": "Marketing",
+      "version": "0.1.0",
+      "title": "Social publishing",
+      "tagline": "Plan a campaign across channels and publish only the approved version for each account.",
+      "replaces": [
+        "Buffer",
+        "Hootsuite",
+        "Later"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "editorial-cms",
+        "mention-monitoring"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "pending",
+          "summary": "Exclude previously delivered and uncertain placements from a campaign retry.",
+          "limits": "Use validated server inputs. Provider publishing APIs, moderation policies and live rate limits require separate integration.",
+          "source": "blueprints/social-publishing/code/pending.ts",
+          "test": "blueprints/social-publishing/code/pending.test.ts",
+          "run": "npm test -- blueprints/social-publishing/code/pending.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/social-publishing/code/pending.ts",
+        "blueprints/social-publishing/code/pending.test.ts"
+      ],
+      "path": "blueprints/social-publishing",
+      "files": {
+        "readme": "blueprints/social-publishing/README.md",
+        "blueprint": "blueprints/social-publishing/BLUEPRINT.md",
+        "interview": "blueprints/social-publishing/INTERVIEW.md",
+        "invariants": "blueprints/social-publishing/INVARIANTS.md",
+        "variations": "blueprints/social-publishing/VARIATIONS.md",
+        "pitfalls": "blueprints/social-publishing/PITFALLS.md"
+      }
+    },
+    {
+      "id": "spend-approvals",
+      "category": "Finance",
+      "version": "0.1.0",
+      "title": "Spend and approvals",
+      "tagline": "Reserve budget for expenses and advances, then reconcile card receipts and cash returns.",
+      "replaces": [
+        "Expensify",
+        "Spendesk",
+        "Pleo",
+        "Ramp"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "bookkeeping"
+      ],
+      "worksWith": [
+        "bill-intake"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "reserve",
+          "summary": "Reserve budget after prior spending and pending holds, rejecting self-approval.",
+          "limits": "Use validated server inputs. An accountant should review expense policy and tax treatment. Card issuance and cash movement remain external.",
+          "source": "blueprints/spend-approvals/code/reserve.ts",
+          "test": "blueprints/spend-approvals/code/reserve.test.ts",
+          "run": "npm test -- blueprints/spend-approvals/code/reserve.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/spend-approvals/code/reserve.ts",
+        "blueprints/spend-approvals/code/reserve.test.ts"
+      ],
+      "path": "blueprints/spend-approvals",
+      "files": {
+        "readme": "blueprints/spend-approvals/README.md",
+        "blueprint": "blueprints/spend-approvals/BLUEPRINT.md",
+        "interview": "blueprints/spend-approvals/INTERVIEW.md",
+        "invariants": "blueprints/spend-approvals/INVARIANTS.md",
+        "variations": "blueprints/spend-approvals/VARIATIONS.md",
+        "pitfalls": "blueprints/spend-approvals/PITFALLS.md"
+      }
+    },
+    {
+      "id": "subscription-billing",
+      "category": "Finance",
+      "version": "0.1.0",
+      "title": "Subscription billing",
+      "tagline": "Convert plan changes into reviewed invoice adjustments and track failed renewals separately from service delivery.",
+      "replaces": [
+        "Chargebee",
+        "Recurly"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "bookkeeping"
+      ],
+      "worksWith": [
+        "revenue-schedules",
+        "receivables"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "prorate",
+          "summary": "Calculate a signed partial-period credit or charge in minor units.",
+          "limits": "Use validated server inputs. Review taxes, proration, revenue recognition and collection terms with an accountant. Use an external payment provider.",
+          "source": "blueprints/subscription-billing/code/prorate.ts",
+          "test": "blueprints/subscription-billing/code/prorate.test.ts",
+          "run": "npm test -- blueprints/subscription-billing/code/prorate.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/subscription-billing/code/prorate.ts",
+        "blueprints/subscription-billing/code/prorate.test.ts"
+      ],
+      "path": "blueprints/subscription-billing",
+      "files": {
+        "readme": "blueprints/subscription-billing/README.md",
+        "blueprint": "blueprints/subscription-billing/BLUEPRINT.md",
+        "interview": "blueprints/subscription-billing/INTERVIEW.md",
+        "invariants": "blueprints/subscription-billing/INVARIANTS.md",
+        "variations": "blueprints/subscription-billing/VARIATIONS.md",
+        "pitfalls": "blueprints/subscription-billing/PITFALLS.md"
+      }
+    },
+    {
+      "id": "support-desk",
+      "category": "Service",
+      "version": "0.1.0",
+      "title": "Support desk",
+      "tagline": "Follow a customer ticket from first response through engineering escalation, release verification and reopening.",
+      "replaces": [
+        "Zendesk",
+        "Intercom",
+        "Freshdesk",
+        "Help Scout"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "shared-inbox",
+        "knowledge-base",
+        "product-feedback",
+        "incident-response"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "ticket-state",
+          "summary": "Move each ticket through a release check, reporter confirmation and reopening.",
+          "limits": "Use validated server inputs. Keep message delivery and issue tracking connected separately. Validate routing, SLA calendars and escalation coverage before switching support queues.",
+          "source": "blueprints/support-desk/code/ticket-state.ts",
+          "test": "blueprints/support-desk/code/ticket-state.test.ts",
+          "run": "npm test -- blueprints/support-desk/code/ticket-state.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/support-desk/code/ticket-state.ts",
+        "blueprints/support-desk/code/ticket-state.test.ts"
+      ],
+      "path": "blueprints/support-desk",
+      "files": {
+        "readme": "blueprints/support-desk/README.md",
+        "blueprint": "blueprints/support-desk/BLUEPRINT.md",
+        "interview": "blueprints/support-desk/INTERVIEW.md",
+        "invariants": "blueprints/support-desk/INVARIANTS.md",
+        "variations": "blueprints/support-desk/VARIATIONS.md",
+        "pitfalls": "blueprints/support-desk/PITFALLS.md"
+      }
+    },
+    {
+      "id": "time-attendance",
+      "category": "People",
+      "version": "0.1.0",
+      "title": "Time and attendance",
+      "tagline": "Compare planned shifts with actual attendance, unpaid breaks and reviewed corrections.",
+      "replaces": [
+        "Deputy",
+        "When I Work",
+        "Homebase",
+        "Clockify"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "foundation"
+      ],
+      "worksWith": [
+        "payroll-preparation",
+        "projects-time"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "minutes",
+          "summary": "Subtract breaks from elapsed time across day boundaries.",
+          "limits": "Use validated server inputs. Have a local specialist review overtime, breaks and record retention. This produces reviewed time inputs only.",
+          "source": "blueprints/time-attendance/code/minutes.ts",
+          "test": "blueprints/time-attendance/code/minutes.test.ts",
+          "run": "npm test -- blueprints/time-attendance/code/minutes.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/time-attendance/code/minutes.ts",
+        "blueprints/time-attendance/code/minutes.test.ts"
+      ],
+      "path": "blueprints/time-attendance",
+      "files": {
+        "readme": "blueprints/time-attendance/README.md",
+        "blueprint": "blueprints/time-attendance/BLUEPRINT.md",
+        "interview": "blueprints/time-attendance/INTERVIEW.md",
+        "invariants": "blueprints/time-attendance/INVARIANTS.md",
+        "variations": "blueprints/time-attendance/VARIATIONS.md",
+        "pitfalls": "blueprints/time-attendance/PITFALLS.md"
+      }
+    },
+    {
+      "id": "wholesale-portal",
+      "category": "Commerce",
+      "version": "0.1.0",
+      "title": "Wholesale buyer portal",
+      "tagline": "Show company-specific prices and validate wholesale orders against buyer authority and pack sizes.",
+      "replaces": [
+        "Shopify B2B",
+        "Pepperi",
+        "OrderEase"
+      ],
+      "status": "preview",
+      "dependsOn": [
+        "product-orders"
+      ],
+      "worksWith": [
+        "crm",
+        "inventory"
+      ],
+      "connections": {
+        "required": [],
+        "optional": []
+      },
+      "components": [
+        "ontology",
+        "app",
+        "agent"
+      ],
+      "sdks": [
+        "@segmentstream/ontology",
+        "@segmentstream/app"
+      ],
+      "reference": false,
+      "screens": [],
+      "authors": [
+        "segmentstream"
+      ],
+      "code": [
+        {
+          "id": "valid-packs",
+          "summary": "Validate complete packs per consolidated SKU.",
+          "limits": "Use validated server inputs. Verify credit terms with finance. Keep payment capture and inventory allocation separately controlled.",
+          "source": "blueprints/wholesale-portal/code/valid-packs.ts",
+          "test": "blueprints/wholesale-portal/code/valid-packs.test.ts",
+          "run": "npm test -- blueprints/wholesale-portal/code/valid-packs.test.ts"
+        }
+      ],
+      "examples": [
+        "blueprints/wholesale-portal/code/valid-packs.ts",
+        "blueprints/wholesale-portal/code/valid-packs.test.ts"
+      ],
+      "path": "blueprints/wholesale-portal",
+      "files": {
+        "readme": "blueprints/wholesale-portal/README.md",
+        "blueprint": "blueprints/wholesale-portal/BLUEPRINT.md",
+        "interview": "blueprints/wholesale-portal/INTERVIEW.md",
+        "invariants": "blueprints/wholesale-portal/INVARIANTS.md",
+        "variations": "blueprints/wholesale-portal/VARIATIONS.md",
+        "pitfalls": "blueprints/wholesale-portal/PITFALLS.md"
       }
     }
   ]

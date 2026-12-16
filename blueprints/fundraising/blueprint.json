@@ -1,0 +1,44 @@
+{
+  "id": "fundraising",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Nonprofit fundraising",
+  "tagline": "Track pledges, settled gifts and restricted fund allocations without counting commitments as cash.",
+  "replaces": [
+    "Bloomerang",
+    "DonorPerfect"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "bookkeeping",
+    "email-marketing"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "outstanding",
+      "summary": "Calculate the balance of a pledge after settled installments.",
+      "limits": "Use validated server inputs. Specialists should review restricted funds, gift aid and tax receipts. Keep payment collection separate."
+    }
+  ]
+}

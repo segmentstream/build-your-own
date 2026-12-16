@@ -1,0 +1,45 @@
+{
+  "id": "model-evaluation",
+  "category": "Agents",
+  "version": "0.1.0",
+  "title": "Model evaluation",
+  "tagline": "Compare model revisions on frozen synthetic cases and block a rollout when required behavior regresses.",
+  "replaces": [
+    "Braintrust",
+    "LangSmith",
+    "promptfoo"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "sales-coaching",
+    "incident-response"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "regressions",
+      "summary": "Identify omitted cases and new failures in a candidate run.",
+      "limits": "Use validated server inputs. Live evaluation costs and human judgment need separate controls. Use synthetic prompts and stubbed providers locally."
+    }
+  ]
+}

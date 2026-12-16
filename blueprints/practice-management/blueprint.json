@@ -1,0 +1,43 @@
+{
+  "id": "practice-management",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Practice scheduling and packages",
+  "tagline": "Coordinate appointment packages and administrative eligibility while keeping clinical notes outside the scheduling workflow.",
+  "replaces": [
+    "SimplePractice scheduling",
+    "Jane scheduling"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "booking-scheduling"
+  ],
+  "worksWith": [
+    "membership-classes"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "credits",
+      "summary": "Calculate available package credits including pending visits.",
+      "limits": "Use validated server inputs. Keep clinical notes, insurance claims and regulated records in approved systems. Obtain a privacy review before real use."
+    }
+  ]
+}

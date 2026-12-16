@@ -13,8 +13,7 @@ There are four ways to help, from smallest to largest.
 Open an issue with the **Request a blueprint** form. Describe the job the
 software does for your company, the tool it would replace, and who uses it.
 Add a thumbs-up to existing requests you need too. We build the most-wanted
-ones first. [Wanted blueprints](docs/wanted.md) lists the ones we already know
-people want.
+ones first. See [existing designs](docs/catalog.md) and [areas for further work](docs/wanted.md).
 
 Requests for one company's bespoke system are better served by a SegmentStream
 pilot, where our engineers build the first version with you:

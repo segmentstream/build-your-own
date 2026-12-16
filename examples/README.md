@@ -55,6 +55,12 @@ example assumes a newly generated, unsigned fixture without forms. It omits
 arbitrary PDF handling and production certificate policy. OpenSSL runs only
 on the test machine. Neither module is a deployable signing service.
 
+## Try an agent workflow
+
+- [Personal account tests](../blueprints/personal-mail-calendar/code/owned.test.ts) use two synthetic transport owners and an in-memory ontology. The [private brief tests](../blueprints/personal-mail-calendar/code/can-brief.test.ts) exercise destination and background restrictions.
+- [Cloud launch tests](../blueprints/cloud-routines/code/launch.test.ts) simulate concurrent requests and a lost response. No cloud session starts.
+- [All examples by job](../docs/catalog.md) links each blueprint and test. Use [the action pattern](../docs/action-pattern.md) when adapting a local decision to a project.
+
 ## More examples
 
 | Blueprint | Runnable example | Main check |

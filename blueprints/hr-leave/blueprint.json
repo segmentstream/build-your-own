@@ -1,0 +1,45 @@
+{
+  "id": "hr-leave",
+  "category": "People",
+  "version": "0.1.0",
+  "title": "HR and time off",
+  "tagline": "Keep employment terms private and reconcile leave requests against effective policies and working calendars.",
+  "replaces": [
+    "HiBob",
+    "Personio",
+    "BambooHR"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "payroll-preparation",
+    "time-attendance"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "leave-minutes",
+      "summary": "Exclude local holidays from a part-time schedule.",
+      "limits": "Use validated server inputs. Have local employment specialists review accrual, carryover and protected leave. Keep sensitive records separately restricted."
+    }
+  ]
+}

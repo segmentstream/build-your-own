@@ -1,0 +1,45 @@
+{
+  "id": "recruiting",
+  "category": "People",
+  "version": "0.1.0",
+  "title": "Recruiting",
+  "tagline": "Coordinate applications and structured interviews while keeping scorecards independent and retention time-limited.",
+  "replaces": [
+    "Greenhouse",
+    "Lever",
+    "Workable"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "booking-scheduling",
+    "hr-leave"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "ready-for-debrief",
+      "summary": "Wait for every assigned interviewer before exposing peer feedback.",
+      "limits": "Use validated server inputs. Review hiring, accessibility and retention policy with qualified advisers. Exclude automated hiring decisions."
+    }
+  ]
+}

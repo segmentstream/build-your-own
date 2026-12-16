@@ -1,0 +1,44 @@
+{
+  "id": "courses-cohorts",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Courses and cohorts",
+  "tagline": "Enroll learners into a dated cohort, track required lessons and prepare completion certificates.",
+  "replaces": [
+    "Teachable",
+    "Kajabi"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "membership-classes",
+    "digital-delivery"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "complete",
+      "summary": "Check each required lesson against distinct completed lessons.",
+      "limits": "Use validated server inputs. Keep payment and refund processing external. Verify accreditation and certificate wording independently."
+    }
+  ]
+}

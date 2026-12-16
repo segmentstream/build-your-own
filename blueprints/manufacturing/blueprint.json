@@ -1,0 +1,44 @@
+{
+  "id": "manufacturing",
+  "category": "Commerce",
+  "version": "0.1.0",
+  "title": "Light manufacturing",
+  "tagline": "Turn a versioned bill of materials into a production batch with component traceability and recorded yield.",
+  "replaces": [
+    "Katana",
+    "MRPeasy",
+    "Odoo Manufacturing"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "inventory"
+  ],
+  "worksWith": [
+    "product-orders"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "required-units",
+      "summary": "Round up whole production batches before multiplying component demand.",
+      "limits": "Use validated server inputs. Verify real yields and operational quality controls separately. Have finance review cost allocation."
+    }
+  ]
+}

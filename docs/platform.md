@@ -12,6 +12,12 @@ domain in the sandbox's network settings.
 One bot can also serve several roles. Your staff can separately connect a personal assistant
 over MCP. [See how a sale moves from a conversation to a reviewed quote](agent-examples.md).
 
+**Can each member connect their own account?** Yes, for supported user-owned connections.
+See [personal mail and calendar](../blueprints/personal-mail-calendar/) and
+[cloud routines](../blueprints/cloud-routines/). Check the project's current preset support.
+A member authorizes through the app. Review which deployed code can call a connection
+and what information can leave the workspace.
+
 **Can people open pages without signing in?** Yes. The paths listed in `publicPaths` in
 `app/src/proxy.ts` are open to anyone, such as a landing page or a public form, and each covers
 the paths under it, so `/` opens the whole app. Every other page asks for sign-in.

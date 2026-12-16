@@ -1,0 +1,44 @@
+{
+  "id": "cloud-costs",
+  "category": "Finance",
+  "version": "0.1.0",
+  "title": "Cloud cost allocation",
+  "tagline": "Allocate a cloud invoice across products by measured usage and flag unexplained margin changes.",
+  "replaces": [
+    "CloudZero",
+    "Vantage",
+    "Finout"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "bookkeeping"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "split-cost",
+      "summary": "Preserve rounding residuals and unallocated costs in a metered pool.",
+      "limits": "Use validated server inputs. Validate metering and accounting policy separately. Billing exports and anomaly alerts require integrations."
+    }
+  ]
+}

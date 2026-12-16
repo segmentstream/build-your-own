@@ -1,0 +1,42 @@
+{
+  "id": "legal-practice",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Legal practice intake",
+  "tagline": "Screen new matters for conflicts before opening a restricted case file, deadline calendar and time register.",
+  "replaces": [
+    "Clio practice intake"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "projects-time"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "clearance",
+      "summary": "Require current conflict clearance for the exact party roster.",
+      "limits": "Use validated server inputs. Counsel must review conflicts and deadline rules. Keep trust accounting, client funds and privileged files in approved systems."
+    }
+  ]
+}

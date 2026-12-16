@@ -1,0 +1,49 @@
+{
+  "id": "inventory",
+  "category": "Commerce",
+  "version": "0.1.0",
+  "title": "Inventory and purchasing",
+  "tagline": "Track lot balances by location, reserve units and replenish stock from purchase orders.",
+  "replaces": [
+    "Zoho Inventory",
+    "inFlow",
+    "Cin7",
+    "Sortly",
+    "NetSuite inventory",
+    "Odoo Inventory"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "product-orders",
+    "manufacturing",
+    "bookkeeping"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "reorder",
+      "summary": "Calculate a replenishment gap after reservations and open purchases.",
+      "limits": "Use validated server inputs. Validate warehouse counts and cost methods with inventory and accounting specialists. Integrate scanners separately."
+    }
+  ]
+}

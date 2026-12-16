@@ -1,0 +1,44 @@
+{
+  "id": "equity",
+  "category": "Finance",
+  "version": "0.1.0",
+  "title": "Equity and options",
+  "tagline": "Reconstruct ownership and vested options at a chosen date from approved corporate events.",
+  "replaces": [
+    "Carta",
+    "Pulley",
+    "Ledgy"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "drive"
+  ],
+  "worksWith": [
+    "bookkeeping"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "vested",
+      "summary": "Compute completed monthly vesting with catch-up at a cliff.",
+      "limits": "Use validated server inputs. Have counsel verify rights, dates and approvals. Keep statutory filings, valuation and taxes separate."
+    }
+  ]
+}

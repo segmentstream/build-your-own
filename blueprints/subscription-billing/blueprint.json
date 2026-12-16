@@ -1,0 +1,44 @@
+{
+  "id": "subscription-billing",
+  "category": "Finance",
+  "version": "0.1.0",
+  "title": "Subscription billing",
+  "tagline": "Convert plan changes into reviewed invoice adjustments and track failed renewals separately from service delivery.",
+  "replaces": [
+    "Chargebee",
+    "Recurly"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "bookkeeping"
+  ],
+  "worksWith": [
+    "revenue-schedules",
+    "receivables"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "prorate",
+      "summary": "Calculate a signed partial-period credit or charge in minor units.",
+      "limits": "Use validated server inputs. Review taxes, proration, revenue recognition and collection terms with an accountant. Use an external payment provider."
+    }
+  ]
+}

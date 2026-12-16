@@ -1,0 +1,45 @@
+{
+  "id": "materials-library",
+  "category": "Design",
+  "version": "0.1.0",
+  "title": "Materials library",
+  "tagline": "Compare finish samples and furniture variants against room dimensions, placement constraints and usage rights.",
+  "replaces": [
+    "Material Bank",
+    "Programa",
+    "Fohlio"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "architecture-interiors",
+    "design-review"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "fits",
+      "summary": "Check a rotated rectangular footprint in millimetres.",
+      "limits": "Use validated server inputs. This rectangular check omits geometry collisions and installation tolerances. Verify samples and license terms professionally."
+    }
+  ]
+}

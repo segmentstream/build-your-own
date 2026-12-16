@@ -1,0 +1,46 @@
+{
+  "id": "time-attendance",
+  "category": "People",
+  "version": "0.1.0",
+  "title": "Time and attendance",
+  "tagline": "Compare planned shifts with actual attendance, unpaid breaks and reviewed corrections.",
+  "replaces": [
+    "Deputy",
+    "When I Work",
+    "Homebase",
+    "Clockify"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "payroll-preparation",
+    "projects-time"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "minutes",
+      "summary": "Subtract breaks from elapsed time across day boundaries.",
+      "limits": "Use validated server inputs. Have a local specialist review overtime, breaks and record retention. This produces reviewed time inputs only."
+    }
+  ]
+}

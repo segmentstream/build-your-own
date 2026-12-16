@@ -74,6 +74,10 @@ signature), `email-marketing` (campaign drafts), `marketing-analytics` and
 `ad-fraud-detection` (answers from metrics). Build those first or later; the
 agent picks up their actions when they deploy.
 
+For individual accounts, add [personal mail and calendar](../personal-mail-calendar/).
+For delegated work, start with [tasks from chat](../chat-tasks/) and
+[cloud routines](../cloud-routines/). See the [two walkthroughs](../../docs/agent-examples.md#two-personal-connections-to-try).
+
 ## What it is not
 
 - Not a general chatbot. It can search the web when your role allows it. To

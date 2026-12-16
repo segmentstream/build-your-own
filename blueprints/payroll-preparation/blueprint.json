@@ -1,0 +1,46 @@
+{
+  "id": "payroll-preparation",
+  "category": "People",
+  "version": "0.1.0",
+  "title": "Payroll preparation",
+  "tagline": "Assemble approved time, contract terms and deductions into a private draft pay statement.",
+  "replaces": [
+    "Gusto payroll inputs",
+    "Deel payroll inputs",
+    "Personio",
+    "BambooHR"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "time-attendance",
+    "hr-leave"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "net-draft",
+      "summary": "Reconcile supplied deductions against gross pay and flag a negative draft.",
+      "limits": "Use validated server inputs. A payroll specialist must validate statutory calculations, filings and payments. The example checks arithmetic only."
+    }
+  ]
+}

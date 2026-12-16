@@ -59,6 +59,9 @@ for (const id of ids) {
   }
   const where = `blueprints/${id}/blueprint.json`;
   if (meta.id !== id) fail(`${where}: id must be "${id}"`);
+  if (meta.category !== undefined && (typeof meta.category !== "string" || !/^[A-Z][A-Za-z ]{1,40}$/.test(meta.category))) {
+    fail(`${where}: category must be a short English heading`);
+  }
   for (const key of ["title", "tagline"]) {
     if (typeof meta[key] !== "string" || !meta[key].trim()) fail(`${where}: ${key} is required`);
   }
@@ -110,6 +113,17 @@ for (const meta of blueprints) {
 const rank = (id) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
 blueprints.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
 
+// Agents expand prerequisites recursively. Optional integrations can point both ways.
+const dependencies = new Map(blueprints.map(meta => [meta.id, meta.dependsOn]));
+const visited = new Set();
+function visit(id, path = []) {
+  if (visited.has(id) || !dependencies.has(id)) return;
+  if (path.includes(id)) return fail(`Circular prerequisite: ${[...path, id].join(" -> ")}`);
+  for (const child of dependencies.get(id) ?? []) visit(child, [...path, id]);
+  visited.add(id);
+}
+for (const id of known) visit(id);
+
 // ---------- registry.json and llms.txt ----------
 
 const registry = {
@@ -131,13 +145,15 @@ const registryText = `${JSON.stringify(registry, null, 2)}\n`;
 const llms = [
   "# SegmentStream Build Your Own",
   "",
-  "> Blueprints for building your company's own software with a coding agent: marketing analytics, CRM, email marketing, bookkeeping, ad fraud detection, a company agent, a document drive and e-signature. Each blueprint is a design, an interview, invariants with tests, variations and pitfalls. Each includes source and tests. Build the company project in its own workspace.",
+  "> Choose a workflow, review the limits and run the synthetic examples. Each blueprint includes a design, interview, invariants, variations and pitfalls. Build the company project in its own workspace.",
   "",
   "## Start here",
   "",
   `- [AGENTS.md](${RAW}/AGENTS.md): the build procedure a coding agent follows`,
   `- [What the platform supports](${RAW}/docs/platform.md): public pages, sign-up, website guests, your own domain, the framework, where data lives, work that takes minutes, AI models without API keys and pricing, in short answers`,
   `- [registry.json](${RAW}/registry.json): every blueprint with its metadata`,
+  `- [Browse by job](${RAW}/docs/catalog.md) and [compare software by workflow](${RAW}/docs/alternatives.md)`,
+  `- [Review and execution](${RAW}/docs/action-pattern.md) for permissions, retries and uncertain outcomes`,
   `- [Runnable examples](${RAW}/examples/README.md): SDK role tests, PDF timestamps and decision rules. Each registry entry lists source, tests, run commands and limits under code.`,
   `- [Company agent examples](${RAW}/docs/agent-examples.md): bots, permissions, email, WhatsApp and external assistants over MCP`,
   `- [Foundation](${RAW}/foundation/FOUNDATION.md): shared companies, contacts, members and conventions`,
@@ -150,7 +166,7 @@ const llms = [
   ...blueprints.map(
     (meta) =>
       `- [${meta.title}](${RAW}/blueprints/${meta.id}/BLUEPRINT.md): ${meta.tagline}${
-        meta.replaces.length ? ` Alternative to ${meta.replaces.join(", ")}.` : ""
+        meta.replaces.length ? ` Compare with ${meta.replaces.join(", ")}. Status ${meta.status}.` : ""
       }`,
   ),
   "",
@@ -171,17 +187,17 @@ const llms = [
 const alternatives = [
   "# Alternatives to popular business software",
   "",
-  "For each product below, your coding agent can build your own alternative from a",
-  "blueprint in this repository, shaped to your company and running on",
-  "[SegmentStream](https://segmentstream.com). Give your agent",
-  "[AGENTS.md](../AGENTS.md) and name the tool you want an alternative to.",
+  "Match the part of each product you use to a [workflow](catalog.md).",
+  "Give your agent [AGENTS.md](../AGENTS.md) and a list of tasks with invented inputs.",
+  "Ask which features to keep, which integrations to verify and how to compare",
+  "the two systems in a pilot. A listing makes no claim of complete feature parity.",
   "",
-  "| Instead of | Build your own | Blueprint |",
-  "| --- | --- | --- |",
+  "| Product or feature | Workflow | Status | Example and integration limits |",
+  "| --- | --- | --- | --- |",
   ...blueprints
     .flatMap((meta) => meta.replaces.map((product) => ({ product, meta })))
     .sort((a, b) => a.product.localeCompare(b.product, "en", { sensitivity: "base" }))
-    .map(({ product, meta }) => `| ${product} | ${meta.title} | [${meta.id}](../blueprints/${meta.id}/) |`),
+    .map(({ product, meta }) => `| ${product} | [${meta.title}](../blueprints/${meta.id}/) | ${meta.status} | [Run the example](../blueprints/${meta.id}/README.md#run-the-code) |`),
   "",
   "Product names are trademarks of their owners. They are named only to describe",
   "what a blueprint can be compared with; no affiliation or endorsement is implied.",
@@ -189,7 +205,28 @@ const alternatives = [
   "",
 ].join("\n");
 
+const categories = Map.groupBy(blueprints, meta => meta.category ?? "Core");
+const catalog = [
+  "# Browse by job",
+  "",
+  "Pick the smallest workflow that meets your needs. Also see the [product index](alternatives.md).",
+  "Each preview covers a design and local examples. Test the full project and its integrations separately.",
+  "Read [the build procedure](../AGENTS.md), [review rules](action-pattern.md) and [example setup](../examples/README.md).",
+  "",
+  ...[...categories].sort(([a], [b]) => a.localeCompare(b)).flatMap(([name, items]) => [
+    `## ${name}`, "",
+    "| Blueprint | Scope | Status | Local tests |",
+    "| --- | --- | --- | --- |",
+    ...items.map(meta => {
+      const base = `../blueprints/${meta.id}`;
+      const tests = meta.code.map(item => `[${item.id}](../${item.test})`).join(", ");
+      return `| [${meta.title}](${base}/) | ${meta.tagline} | ${meta.status} | ${tests} |`;
+    }),
+    "",
+  ]),
+].join("\n");
 const generated = [
+  ["docs/catalog.md", catalog],
   ["registry.json", registryText],
   ["llms.txt", llms],
   ["docs/alternatives.md", alternatives],

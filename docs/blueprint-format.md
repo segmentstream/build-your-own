@@ -62,6 +62,7 @@ says which exist.
 }
 ```
 
+- `category` groups related designs in the generated [catalog](catalog.md). Use an existing heading where possible. The default is Core.
 - `version`: the blueprint's version. `0.x` while `preview`, `1.0.0` from
   `stable`. Raise the minor version for an addition a built project can skip,
   and the major version when an invariant changes meaning or a record changes in

@@ -1,0 +1,46 @@
+{
+  "id": "projects-time",
+  "category": "Operations",
+  "version": "0.1.0",
+  "title": "Projects and billable time",
+  "tagline": "Track project budgets, time entries and retainer consumption before preparing invoice lines.",
+  "replaces": [
+    "Asana",
+    "Harvest",
+    "Toggl Track"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "time-attendance",
+    "bookkeeping",
+    "chat-tasks"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "overage",
+      "summary": "Consume a retainer once across multiple invoicing batches.",
+      "limits": "Use validated server inputs. An accountant should verify tax and invoicing policy. Keep payment and ledger release separately approved."
+    }
+  ]
+}

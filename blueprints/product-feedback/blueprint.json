@@ -1,0 +1,44 @@
+{
+  "id": "product-feedback",
+  "category": "Service",
+  "version": "0.1.0",
+  "title": "Product feedback",
+  "tagline": "Collect in-app suggestions, combine duplicate requests and follow up with each reporter privately.",
+  "replaces": [
+    "Canny",
+    "UserVoice",
+    "Productboard"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "support-desk"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "supporters",
+      "summary": "Count distinct supporters when two suggestions merge.",
+      "limits": "Use validated server inputs. Public voting, roadmap commitments and outbound notifications need separate policies."
+    }
+  ]
+}

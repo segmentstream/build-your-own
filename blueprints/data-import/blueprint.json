@@ -1,0 +1,45 @@
+{
+  "id": "data-import",
+  "category": "Operations",
+  "version": "0.1.0",
+  "title": "Data import kit",
+  "tagline": "Dry-run historical imports, restore relationships and prove parity at a controlled cutover.",
+  "replaces": [
+    "Manual CSV migration",
+    "One-time CRM imports"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "crm",
+    "email-marketing",
+    "marketing-analytics"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "plan",
+      "summary": "Distinguish a new source row, an exact replay and an import conflict.",
+      "limits": "Use validated server inputs. Design adapters per source and rehearse rollback. Keep private exports outside version control and test on generated fixtures."
+    }
+  ]
+}

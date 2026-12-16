@@ -1,0 +1,46 @@
+{
+  "id": "shared-inbox",
+  "category": "Sales",
+  "version": "0.1.0",
+  "title": "Shared inbox",
+  "tagline": "Bring email and chat conversations into a deal queue where one teammate can take over an approved draft.",
+  "replaces": [
+    "Front",
+    "Missive",
+    "respond.io",
+    "Kommo"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "crm"
+  ],
+  "worksWith": [
+    "company-agent",
+    "support-desk"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "may-claim",
+      "summary": "Check the current owner, reply destination and reviewed conversation generation.",
+      "limits": "Use validated server inputs. Use provider adapters for delivery and consent checks. Test actual channel identities and message ordering."
+    }
+  ]
+}

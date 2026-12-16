@@ -1,0 +1,46 @@
+{
+  "id": "field-service",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Field service",
+  "tagline": "Schedule technician visits with travel time, capture work and parts on mobile and prepare a billable handover.",
+  "replaces": [
+    "Jobber",
+    "ServiceTitan",
+    "Housecall Pro"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "booking-scheduling",
+    "inventory",
+    "sales-proposals"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "fits-route",
+      "summary": "Check travel time on both sides of a proposed visit.",
+      "limits": "Use validated server inputs. Validate route estimates and on-site procedures separately. Review invoicing and location privacy requirements."
+    }
+  ]
+}

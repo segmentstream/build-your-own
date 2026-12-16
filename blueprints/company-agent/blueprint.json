@@ -1,6 +1,6 @@
 {
   "id": "company-agent",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "title": "Company agent",
   "tagline": "One workspace agent for your bots, inboxes and web chats, with roles for each person and human review for sales replies.",
   "replaces": [
@@ -24,7 +24,13 @@
     "e-signature",
     "email-marketing",
     "marketing-analytics",
-    "ad-fraud-detection"
+    "ad-fraud-detection",
+    "personal-mail-calendar",
+    "cloud-routines",
+    "chat-tasks",
+    "shared-inbox",
+    "support-desk",
+    "architecture-interiors"
   ],
   "connections": {
     "required": [],

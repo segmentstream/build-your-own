@@ -70,7 +70,7 @@ certification or a warranty of any software built from it.
 
 ## What stays with SegmentStream
 
-Blueprints describe software that runs in production. A few things remain products or
+Some capabilities remain products or
 services of SegmentStream rather than blueprints: advanced attribution models,
 budget optimization and incrementality experiments for marketing analytics, and
 engineers who build the first version with you. See https://segmentstream.com.

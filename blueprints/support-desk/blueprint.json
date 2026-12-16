@@ -1,0 +1,48 @@
+{
+  "id": "support-desk",
+  "category": "Service",
+  "version": "0.1.0",
+  "title": "Support desk",
+  "tagline": "Follow a customer ticket from first response through engineering escalation, release verification and reopening.",
+  "replaces": [
+    "Zendesk",
+    "Intercom",
+    "Freshdesk",
+    "Help Scout"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "shared-inbox",
+    "knowledge-base",
+    "product-feedback",
+    "incident-response"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "ticket-state",
+      "summary": "Move each ticket through a release check, reporter confirmation and reopening.",
+      "limits": "Use validated server inputs. Keep message delivery and issue tracking connected separately. Validate routing, SLA calendars and escalation coverage before switching support queues."
+    }
+  ]
+}

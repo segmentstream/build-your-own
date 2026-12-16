@@ -1,0 +1,44 @@
+{
+  "id": "insurance-agency",
+  "category": "Industry",
+  "version": "0.1.0",
+  "title": "Insurance agency operations",
+  "tagline": "Track policy terms, carrier responses, claim follow-ups and renewal work without inferring coverage.",
+  "replaces": [
+    "Applied Epic renewals",
+    "AgencyBloc renewals"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "crm",
+    "sales-commissions"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "renewal",
+      "summary": "Flag unconfirmed renewals at the notice threshold and after expiry.",
+      "limits": "Use validated server inputs. Licensed professionals must decide coverage and claims. Keep underwriting and carrier submissions external."
+    }
+  ]
+}

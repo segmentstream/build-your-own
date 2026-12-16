@@ -1,0 +1,45 @@
+{
+  "id": "editorial-cms",
+  "category": "Marketing",
+  "version": "0.1.0",
+  "title": "Editorial CMS and changelog",
+  "tagline": "Review page revisions, schedule an edition and derive a public changelog from published material.",
+  "replaces": [
+    "Webflow CMS",
+    "Contentful",
+    "Headway"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "social-publishing",
+    "knowledge-base"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "visible",
+      "summary": "Select a released edition while hiding drafts and future releases.",
+      "limits": "Use validated server inputs. Hosting, cache invalidation and sanitization require integration tests. Keep draft previews access-controlled."
+    }
+  ]
+}

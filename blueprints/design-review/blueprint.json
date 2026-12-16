@@ -1,0 +1,45 @@
+{
+  "id": "design-review",
+  "category": "Design",
+  "version": "0.1.0",
+  "title": "Visual review and delivery",
+  "tagline": "Collect comments on a specific render, compare revisions and release only the approved image or drawing.",
+  "replaces": [
+    "Frame.io",
+    "Ziflow",
+    "Autodesk Docs"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "drive"
+  ],
+  "worksWith": [
+    "architecture-interiors",
+    "materials-library"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "signed-off",
+      "summary": "Require current approvals and zero unresolved blockers for an image edition.",
+      "limits": "Use validated server inputs. Render engines, file storage and permission checks remain separate. Test direct and revoked file access."
+    }
+  ]
+}

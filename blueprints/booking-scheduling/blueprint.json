@@ -1,0 +1,46 @@
+{
+  "id": "booking-scheduling",
+  "category": "Service",
+  "version": "0.1.0",
+  "title": "Booking and scheduling",
+  "tagline": "Offer available appointments across people and rooms, hold a slot and move a confirmed booking without losing the old slot on failure.",
+  "replaces": [
+    "Calendly",
+    "Acuity Scheduling",
+    "Chili Piper",
+    "Fresha"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "crm",
+    "membership-classes"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "available",
+      "summary": "Check half-open busy intervals and reject conflicting or empty slots.",
+      "limits": "Use validated server inputs. Connect calendar and conferencing providers separately. Test daylight saving gaps and external write retries before going live."
+    }
+  ]
+}

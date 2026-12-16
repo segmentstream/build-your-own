@@ -1,0 +1,46 @@
+{
+  "id": "architecture-interiors",
+  "category": "Design",
+  "version": "0.1.0",
+  "title": "Architecture and interiors",
+  "tagline": "Coordinate room selections, drawings and client delivery against an exact revision of a design model.",
+  "replaces": [
+    "Programa",
+    "Houzz Pro",
+    "Studio Designer",
+    "Autodesk Docs"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "drive"
+  ],
+  "worksWith": [
+    "materials-library",
+    "design-review"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "can-issue",
+      "summary": "Compare model, room selection and drawing digests before releasing a licensed set.",
+      "limits": "Use validated server inputs. Keep CAD, geometry checks and rendering in specialist tools. Have a qualified designer verify dimensions and rights before construction use."
+    }
+  ]
+}

@@ -111,6 +111,25 @@ Enforce required approvals in the workspace action itself for every client.
 Keep a shared bot off a person's private connector. A service with a narrow
 role and a bot that verifies each speaker need different setups.
 
+## Two personal connections to try
+
+**“Read the thread I selected. When could I meet tomorrow? Draft a reply for me.”**
+Use [personal mail and calendar](../blueprints/personal-mail-calendar/BLUEPRINT.md).
+Each member connects their own accounts in the app. Return suggested times
+and an unsent reply privately. A shared inbox uses its own credentials.
+Ask separately before sharing times, sending mail or inviting anyone.
+The member can disable background use without losing interactive access.
+
+**“Find out why the example test fails and bring me a report.”**
+Use [tasks from chat](../blueprints/chat-tasks/) and [cloud routines](../blueprints/cloud-routines/BLUEPRINT.md).
+Review the exact text, target and cost before launching the member's Claude Code
+routine. If the provider accepts the job, save the launch receipt. Check the
+result separately. A timeout calls for reconciliation. Require separate
+approval for a merge or deployment.
+
+Both examples depend on the workspace builders' handling of credentials.
+Keep the routine isolated from personal messages and calendar data.
+
 ## Other jobs for the same design
 
 | Request | What to connect | Where to stop |

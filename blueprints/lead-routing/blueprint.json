@@ -1,0 +1,45 @@
+{
+  "id": "lead-routing",
+  "category": "Sales",
+  "version": "0.1.0",
+  "title": "Lead qualification and routing",
+  "tagline": "Qualify incoming leads against explicit territory rules and preserve an existing account owner.",
+  "replaces": [
+    "MadKudu",
+    "HubSpot Lead Scoring",
+    "Chili Piper"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "crm"
+  ],
+  "worksWith": [
+    "shared-inbox",
+    "booking-scheduling"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "route",
+      "summary": "Keep the account owner or choose a unique top-priority assignment.",
+      "limits": "Use validated server inputs. Keep enrichment providers separate. Audit fairness and consent before using additional signals."
+    }
+  ]
+}

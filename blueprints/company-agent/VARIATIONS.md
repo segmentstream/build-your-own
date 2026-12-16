@@ -159,7 +159,13 @@ zone, working days and public holidays; cron expressions are UTC, so a step
 computes the local business day, and a holiday calendar (a small entity or a
 list in code) skips days off.
 
+## Personal or shared connections
+
+Keep the team inbox on a shared connection. Add [member-owned accounts](../personal-mail-calendar/BLUEPRINT.md) only when each user should act through their own credentials. A personal mailbox cannot serve as a bot channel. Offer [cloud routines](../cloud-routines/BLUEPRINT.md) for a narrowly scoped task using a member's trigger. Keep task approval and verification separate from deployment.
+
 ## A design studio with long-running work
+
+For a complete design workflow see [Architecture and interiors](../architecture-interiors/), [Materials library](../materials-library/) and [Visual review](../design-review/).
 
 A designer asks for a preview of a room. Save the job ID, project, input
 revision, licensed materials, destination and acceptance criteria before

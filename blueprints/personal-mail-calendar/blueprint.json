@@ -1,0 +1,55 @@
+{
+  "id": "personal-mail-calendar",
+  "category": "Agents",
+  "version": "0.1.0",
+  "title": "Personal mail and calendar",
+  "tagline": "Let a signed-in member ask about their own Gmail and Google Calendar, find free time and review a reply in private.",
+  "replaces": [
+    "Personal inbox assistants",
+    "Calendar assistants"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "company-agent"
+  ],
+  "worksWith": [
+    "booking-scheduling",
+    "shared-inbox"
+  ],
+  "connections": {
+    "required": [
+      "personal_mail",
+      "personal_calendar"
+    ],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent",
+    "connections"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app",
+    "@segmentstream/agent",
+    "segmentstream-connections"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "can-brief",
+      "summary": "Check the private recipient, both accounts and both background grants.",
+      "limits": "Use validated server inputs. Review deployed code and permissions with the workspace builders. They control how user credentials are used. Use separate consent for writes and background work."
+    },
+    {
+      "id": "owned",
+      "summary": "Exercise two user-owned handles with the SDK test transport.",
+      "limits": "The test pins the transport owner. Verify authentication, provider scopes and consent in the linked app."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "mention-monitoring",
+  "category": "Marketing",
+  "version": "0.1.0",
+  "title": "Mention monitoring",
+  "tagline": "Track public mentions from permitted sources, group duplicates and review possible responses.",
+  "replaces": [
+    "Brand24",
+    "Mention",
+    "Sprout Social"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "foundation"
+  ],
+  "worksWith": [
+    "social-publishing",
+    "support-desk"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "unseen",
+      "summary": "Deduplicate mentions by provider and post across multiple keyword watches.",
+      "limits": "Use validated server inputs. Keep data licensing and social search providers separate. Review retention and removal requirements."
+    }
+  ]
+}

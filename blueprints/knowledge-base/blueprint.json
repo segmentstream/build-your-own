@@ -1,0 +1,46 @@
+{
+  "id": "knowledge-base",
+  "category": "Service",
+  "version": "0.1.0",
+  "title": "Knowledge base",
+  "tagline": "Answer questions from approved articles while preserving citations and source permissions.",
+  "replaces": [
+    "Guru",
+    "Helpjuice",
+    "Confluence",
+    "Notion"
+  ],
+  "status": "preview",
+  "dependsOn": [
+    "drive"
+  ],
+  "worksWith": [
+    "company-agent",
+    "support-desk"
+  ],
+  "connections": {
+    "required": [],
+    "optional": []
+  },
+  "components": [
+    "ontology",
+    "app",
+    "agent"
+  ],
+  "sdks": [
+    "@segmentstream/ontology",
+    "@segmentstream/app"
+  ],
+  "reference": false,
+  "screens": [],
+  "authors": [
+    "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "can-cite",
+      "summary": "Require current read permission for every cited source.",
+      "limits": "Use validated server inputs. Choose a search engine separately. Evaluate relevance, citation accuracy and permission changes on representative fixtures."
+    }
+  ]
+}
