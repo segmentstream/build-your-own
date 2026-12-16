@@ -260,3 +260,11 @@ idempotency key ends with the first 12 hex characters of `T2`'s hash.
 With `T2` and scope `all`: her `marketingOptOutAt` is set. No field or history
 row of the message or its keys contains `T1` or `T2`, and `unsubscribe` with a
 stored hash as the token changes nothing.
+
+### 26. A waiting sequence must still be eligible at delivery.
+
+A scheduled step can outlive its consent or approval. In the optional
+sequence, withdraw, suppress, edit the tested message or disqualify the lead
+during a wait. Each case prevents delivery. Replay a staff approval and a
+wake-up together and expect one reservation. Try the marketing template
+on the transactional path and expect refusal.

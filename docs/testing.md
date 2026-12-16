@@ -24,6 +24,19 @@ A build moves through three milestones. Each one ends with every check green.
 M1 needs no account. A person without access gets a project at M1 with every
 invariant tested, and stops there (AGENTS.md step 8).
 
+## Check a reference before adapting it
+
+[Run the examples](../examples/README.md) in their own checkout. In the
+registry, choose a `code` entry by summary and use its `run` command. For
+example, `npm test -- blueprints/e-signature/code/ontology.test.ts` exercises
+one recipient. Read the entry's limits before adapting the test. The SDK
+version in the root lockfile covers the reference tests only. Match the
+generated workspace's SDK for your own build. The harness uses
+`resolvePrincipalByIdentity` to exercise real sign-in rules. This may write
+identity and sign-in history, so take any history baseline after sign-in.
+Test a named role, a roleless invite, an external reader and a workflow
+independently. Remove any unconditional `member` injection from older harnesses.
+
 ## Set up the ontology tests
 
 1. Copy the kernel files without changing them:
@@ -44,7 +57,11 @@ invariant tested, and stops there (AGENTS.md step 8).
    ```
 
 3. Write tests in `ontology/test/*.test.ts` and run them with
-   `npm --prefix ontology test`.
+   `npm --prefix ontology test`. Also typecheck the harness and tests. If
+   `test/` is absent from the project's TypeScript include list, create
+   `ontology/tsconfig.tests.json` extending `./tsconfig.json` with
+   `"include": ["test/**/*.ts"]` and run `npx tsc --noEmit -p tsconfig.tests.json`
+   inside `ontology/`. Keep the normal project typecheck too.
 
 ## The harness
 

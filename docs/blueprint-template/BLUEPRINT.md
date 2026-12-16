@@ -32,4 +32,9 @@ one contract table, models with grain and keys, checks, jobs and schedules. -->
 
 ## 10. Sketch
 
+[Example](code/release.ts) · [Test](code/release.test.ts)
+
+<!-- Replace this pair, update the code metadata and describe what is still
+needed to apply the example in the workspace. -->
+
 <!-- Short code in the real SDK syntax for the parts that are easy to get wrong. -->

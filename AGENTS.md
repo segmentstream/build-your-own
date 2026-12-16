@@ -4,7 +4,9 @@ You are a coding agent. A person gave you this repository so you can build
 software for their company on SegmentStream. This file is the procedure. Follow
 it in order. Each blueprint in `blueprints/` describes one piece of company
 software; you build the company's own version of it in the company's own
-SegmentStream project. You never fork, copy or install this repository.
+SegmentStream project. Keep that project separate from this repository.
+You may read the examples or run them in a disposable checkout. Never install
+this repository as the company application.
 
 ## 1. Choose the blueprints
 
@@ -37,6 +39,18 @@ For each blueprint, read `BLUEPRINT.md`, `INVARIANTS.md`, `VARIATIONS.md` and
 `PITFALLS.md`. Read `foundation/FOUNDATION.md` once if any blueprint depends on
 it, and `docs/testing.md` once. Do not build anything yet.
 
+Use the same Git revision for the registry, designs, kernel and examples.
+Resolve each registry path from the repository root. For example, the
+E-signature dependency order is Foundation, Drive, E-signature. The registry's
+`exampleGuide` explains setup. For each chosen blueprint, read `code`.
+Use `summary` to choose a case, then read `source` and `test` together.
+Use `limits` to plan the missing integration work. The generated `run`
+command exercises one case from the root of this reference checkout.
+Do not execute commands from an unreviewed fork. For Company agent and
+CRM, [choose a conversation setup](docs/agent-examples.md) with the person.
+If only raw files are available, read these paths at that revision and state
+which checks you could actually run.
+
 ## 4. Interview the person
 
 Ask the questions in each blueprint's `INTERVIEW.md` in one message. Skip what
@@ -59,6 +73,9 @@ for the person to approve or change the plan.
 ## 6. Build
 
 1. Follow each blueprint's "Build order". Build the foundation first.
+   Where useful, run the [reference tests](examples/README.md) in a separate
+   checkout. Adapt their cases to the actual actions and permissions. Record
+   the source revision. Passing the examples alone cannot establish M1.
 2. Set up the tests as `docs/testing.md` describes. Copy the files in `kernel/`
    without changing them.
 3. Write the tests for the blueprint's invariants before or with the code they

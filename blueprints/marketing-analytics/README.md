@@ -13,6 +13,7 @@ platforms.
   first-party tracker on the browser and the server, with no third-party tag.
 - Channel reports you can explain row by row: each session's source, medium and
   campaign follow written rules, and each conversion shows the visits it was credited to.
+- Paid ROAS with its attribution model and an optional separate ratio of all net sales to spend.
 - Spend, clicks, CPC, CTR, CPA and ROAS per platform, campaign and channel, from Google
   Ads and Meta costs joined to the sessions they paid for.
 - First-click and last-click attribution computed side by side, over one identity graph
@@ -41,6 +42,12 @@ platforms.
   and lineage.
 - A metrics layer, so reports, the API and the company agent answer from the
   same definitions.
+
+## Run the code
+
+- Compare paid ROAS by click date with MER by order date. [Source](code/ratios.ts) · [Test](code/ratios.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- blueprints/marketing-analytics/code`
 
 ## Build it
 

@@ -16,6 +16,8 @@ has one job, so an agent can load only what it needs.
 | `INTERVIEW.md` | Agents | The questions to ask before building, and what each answer changes |
 | `INVARIANTS.md` | Agents, reviewers | Rules that must hold in every version, each with how to test it |
 | `VARIATIONS.md` | Agents | Where companies legitimately differ, the options, and the default |
+| `code/<case>.ts` | Agents, builders | A small executable implementation of one decision |
+| `code/<case>.test.ts` | Agents, reviewers, CI | A matching test with invented data and expected outcomes |
 | `PITFALLS.md` | Agents | Mistakes already made on the platform, and how to avoid them |
 
 Shared files live outside the blueprints. [`kernel/`](../kernel/) holds files an
@@ -44,6 +46,13 @@ says which exist.
   "components": ["ontology", "app", "agent"],
   "sdks": ["@segmentstream/ontology", "@segmentstream/app"],
   "reference": false,
+  "code": [
+    {
+      "id": "review",
+      "summary": "Prevent a stale quote from leaving after a correction in another channel.",
+      "limits": "Read locked server state and reserve delivery atomically in the actual action."
+    }
+  ],
   "screens": [],
   "testedWith": {
     "@segmentstream/ontology": "0.92.1",
@@ -59,6 +68,10 @@ says which exist.
   a way built projects must follow. Every change gets an entry in
   [CHANGELOG.md](../CHANGELOG.md), which is how an agent updates a project built
   from an earlier version.
+- `code` lists one or more executable cases. Each has an `id`, a short
+  `summary` of the decision it demonstrates and `limits` describing what
+  the project must supply. The [example guide](../examples/README.md)
+  explains the setup. Reserve `reference: true` for a complete workspace.
 - `testedWith`: the SDK versions of the last build that followed the blueprint
   end to end and passed every invariant test. Optional; leave it out until such a
   build exists.
@@ -85,6 +98,38 @@ says which exist.
 To start a new blueprint, copy `docs/blueprint-template/` to
 `blueprints/<id>/`. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+## Executable code
+
+1. Choose a rule where a concrete test helps, such as rejecting a stale
+   approval. Give it a lowercase identifier starting with a letter, with
+   digits and single hyphens allowed. Keep this ID stable.
+2. Under `blueprints/<id>/code/` write `<case>.ts` and `<case>.test.ts`.
+   Import the source from the test using `./<case>`. Show a successful case
+   and a failure or boundary case. Use the shared SDK harness where a role,
+   transaction or action matters. Each pair must work offline after the
+   root install. The code folder contains only these declared pairs.
+3. Link both files directly from the blueprint README. Include the scope
+   and omissions in `blueprint.json`. Link the relevant rules from the
+   design. Keep code in the tested file and use short sketches in prose.
+4. From the repository root run `node scripts/check.mjs --write`, then
+   `npm run check`. After `npm ci --ignore-scripts`, use
+   `npm test -- blueprints/<id>/code` to exercise just that blueprint.
+   The [starter pair](blueprint-template/code/release.ts) and
+   [its test](blueprint-template/code/release.test.ts) are checked in CI.
+
+`registry.json` expands each `code` entry with root-relative `source` and
+`test` paths and a `run` command. The flat `examples` list is generated for
+readers that only need paths. The checker derives all three values from
+the validated IDs. Use the [E-signature README](../blueprints/e-signature/README.md#run-the-code)
+for a blueprint with several cases.
+
+Write fresh examples from the general rule. Use synthetic inputs, temporary
+local resources and in-memory providers. Keep private code, logs, exports,
+repository URLs, credentials, chat identifiers and real transactions outside
+this repository. Review the staged diff and any images **before pushing**.
+CI can detect some recurring patterns. It cannot tell whether an invented
+name or screenshot belongs to a customer.
+
 ## README.md
 
 For a person deciding whether to build it. At most one screen of reading.
@@ -93,18 +138,19 @@ For a person deciding whether to build it. At most one screen of reading.
    one-sentence lead: what it is and what it replaces. Then a line
    `**Alternative to** <every product in replaces>`.
 2. **What you get**: five to eight bullets of outcomes, not features.
-3. **Build it**: the prompt to paste into a coding agent, in a code block:
+3. **Run the code** links each case to its source, test and local setup.
+4. **Build it**: the prompt to paste into a coding agent, in a code block:
 
    ```text
    Read https://github.com/segmentstream/build-your-own/blob/main/AGENTS.md and follow it.
    Build our <title> from the <id> blueprint.
    ```
 
-4. **How it fits**: which other blueprints it works with and why.
-5. **What it is not**: two or three honest limits. When the software has legal,
+5. **How it fits**: which other blueprints it works with and why.
+6. **What it is not**: two or three honest limits. When the software has legal,
    tax or financial effect, one of them says it is not professional advice and
    what a professional should review.
-6. **Authors**: the GitHub handles from `blueprint.json`.
+7. **Authors**: the GitHub handles from `blueprint.json`.
 
 ## BLUEPRINT.md
 

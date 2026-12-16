@@ -1,23 +1,26 @@
 # How it works
 
-## Blueprints, not packages
+## Blueprints and executable examples
 
-Open source software is finished code you install and then bend to fit your
-company. A template is a copy that starts drifting from its source the day you
-fork it. A blueprint is neither. It is what we learned running a piece of
-company software in production, written so a coding agent can build your own
-version of it:
+Each blueprint describes a piece of company software and gives the coding
+agent the following information.
 
 - **the design**: records, actions, roles, workflows, data flow and screens;
 - **the interview**: what to ask you, and what each answer changes;
 - **the invariants**: rules that must hold in every version, each with a test;
 - **the variations**: where companies legitimately differ, and the default;
-- **the pitfalls**: mistakes agents already made, so yours is warned.
+- **the pitfalls** describe recurring mistakes.
+- **the code** shows a working decision and its test, with the remaining
+  integration work listed in the registry.
 
 Your agent reads the blueprint, asks you the questions, shows you a plan, and
 writes the software into your own repository. Two companies that build from the
 same blueprint end up with different software, because they sell, invoice and
 report differently.
+
+[Runnable examples](../examples/README.md) use open source code and synthetic
+data to demonstrate individual rules. Read the tests to see which cases pass.
+The application still needs its own integrations, permission checks and tests.
 
 ## What SegmentStream provides
 
@@ -38,8 +41,7 @@ deploy` publishes it.
 
 ![The ontology map of SegmentStream's own workspace](../assets/screens/console-ontology.webp)
 
-*SegmentStream's own workspace: 136 entities, 327 relationships, 395 actions
-and 27 roles, built and maintained by coding agents. Demo data shown.*
+*A workspace map showing records, relationships, actions and roles. Demo data shown.*
 
 ## Data and connections
 

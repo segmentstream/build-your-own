@@ -1,5 +1,7 @@
 # Email marketing: design
 
+[Try the code](README.md#run-the-code) · [Setup and limits](../../examples/README.md#more-examples)
+
 ## 1. Purpose
 
 Email marketing lets a company send campaigns to the people in its own records,
@@ -290,7 +292,7 @@ Permissions and role names may be written in camelCase or snake_case:
 `emailMessage:send` and `email_message:send` are the same permission, and the SDK
 converts both to the snake_case wire form. Keep one spelling within a code file.
 
-If `member` holds `*:read` (the starter's default), list its reads by name so
+If a legacy role holds `*:read`, replace it with explicit grants so
 that subscriptions, messages and suppressions are read only through these roles.
 Never grant by default: `campaign:approve` outside `campaignApprover`, and never to
 an API key or workflow role; `email_message:issueToken` and `email_message:send`

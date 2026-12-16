@@ -39,7 +39,7 @@ or `envelope_event`.
 ## 3. One act per recipient, and a retry is harmless
 
 **Rule:** a recipient has at most one `envelope_signature`; repeating `sign`
-with the same hashes returns the first signature, and anything else after
+with the same complete intent returns the first signature, and anything else after
 signing is refused.
 
 **Why:** a double click or a retried request must not create a second
@@ -74,22 +74,26 @@ someone, is forgery.
 
 **Test:** the sender, an `esignAdmin` and another recipient each call `sign`
 for Grace's envelope: all rejected, no rows written. Assert from the manifest
-that no role but `member` grants `envelope:sign`, `approve` or `decline`, and
-that `member` grants them only with the scope `id in
-me.envelopeRecipients.envelope`.
+that no role but `recipient` grants `envelope:sign`, `approve` or `decline`, and
+that `recipient` grants them only with the scope `id in
+me.visibleEnvelopes.envelope`.
 
 ## 6. Outside recipients see only what was sent to them
 
-**Rule:** a member who holds no role but `member` reads only the envelopes sent
-to them and their documents, and sees co-recipients' names and statuses but
+**Rule:** a member who holds no role but `recipient` reads only the envelopes sent
+to them and released for viewing, and sees co-recipients' names and statuses but
 never their emails, IP addresses or browsers.
 
-**Why:** outside signers are app members. Anything `member` grants, they get.
+**Why:** outside signers are app members. Anything `recipient` grants, they get.
 
-**Test:** as Grace with only `member`: `company` and `contact` finds and the
+**Test:** before notification and after withdrawal, test direct file URLs,
+MCP reads and the signing page. No document bytes should be returned.
+While notified, as Grace with only `recipient`: `company` and `contact` finds and the
 drive's `document` find answer 403 or no rows; `envelope` find returns only her
 envelope; `signingPage` of another envelope is rejected; her page's JSON
-contains no other recipient's email, no `ip` and no `userAgent`.
+contains no other recipient's email, no `ip` and no `userAgent`. Inspect
+the certificate text and metadata of the downloaded PDF for those values
+too. The generated summary must not expose private evidence.
 
 ## 7. Every signer has somewhere to sign
 
@@ -134,12 +138,13 @@ sign-in proved, the consent text word for word and its version, the hash of
 every document, the IP address and user agent, and the server's time; `sign`
 refuses without consent to the current version.
 
-**Why:** the certificate of completion is built from these fields alone.
+**Why:** investigators need the complete internal evidence even when
+the shared certificate contains only a summary.
 
 **Test:** sign with `consentVersion` one below the current: rejected "consent
 wording changed". Sign correctly: the row has a hash for each of the two
 documents, `consentText` equals the configured text, `ip` and `userAgent` equal
-the values the Server Function read from the request headers, and `signedAt`
+the values captured by the trusted request handler, and `signedAt`
 is within a second of the server clock, whatever time the client claims.
 
 ## 10. Every change leaves an event, in the same transaction
@@ -264,13 +269,15 @@ drive, then submit: rejected, naming the document.
 ## 19. Sending never revives a deactivated person
 
 **Rule:** `submit` refuses a recipient whose member account is deactivated, and
-never reactivates or grants roles to anyone.
+never reactivates or changes the roles of an existing account.
 
 **Why:** reactivating restores every role the person had before.
 
 **Test:** deactivate a member, add their email as a recipient, submit:
 rejected, the member stays inactive with the same roles. A new outside email is
-invited with no roles.
+invited with only `recipient`. An existing account without `recipient` needs
+an explicit grant before sending. A deactivation between submit and final
+approval also blocks sending.
 
 ## 20. Signatory records change only through admin actions, and keep their history
 
@@ -284,7 +291,7 @@ and its member holds a team role.
 **Test:** assert from the manifest that `company_signatory` has no generated
 `create`, `update` or `delete` and that only `esignAdmin` holds `grant` and
 `revoke`. A `sender` calls `grant`: rejected. `grant` without a reason, for a
-company that is not own, or for a member holding only `member`: rejected. Grant
+company that is not own, or for a member holding only `recipient`: rejected. Grant
 Ada for Northwind twice: one record, the second refused. Revoke, then grant
 again: still one record, `active`, and its history shows both reasons and who
 gave them. `company.setOwn` clearing Northwind's `isOwn` while Ada's record is
@@ -310,3 +317,16 @@ name; Ada signs; seal and complete: the envelope, recipient, signature
 company that has no `legalName`: rejected, naming the company. Return a
 submitted envelope for changes: the snapshots are cleared, and the next submit
 copies the current name.
+
+
+## 22. An agent cannot consent on a person's behalf
+
+**Rule.** Signing and approving require the server-verified ceremony for this
+recipient and exact intent. A fresh action must use a fresh proof.
+
+**Why.** A shared member identity alone cannot prove an interactive decision.
+
+**Test.** Replay from an API key and from a member's MCP session without the
+proof. Change a field, add a duplicate digest, substitute a recipient, revoke
+company signing rights or expire the proof before submit. Expect no signature
+and no hand-over. Repeat a successful identical request and check one receipt.

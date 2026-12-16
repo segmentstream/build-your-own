@@ -39,6 +39,12 @@ built to replace Google Drive and Google Docs for company documents.
 - The REST API and MCP tools, so the company agent can find and file documents
   with each person's permissions.
 
+## Run the code
+
+- Select an approved template and enforce export and expiry rules. [Source](code/edition.ts) · [Test](code/edition.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- blueprints/drive/code`
+
 ## Build it
 
 ```text

@@ -2,6 +2,11 @@
 
 ## 1. Purpose
 
+[Run the local examples](../../examples/README.md#e-signature) first. The
+ontology test covers one recipient. The PDF test checks a real timestamp with
+a temporary local trust anchor. Use the remaining steps in section 9 to turn
+these pieces into a workspace feature.
+
 E-signature lets a company send documents for signature and keep proof of what
 was signed, by whom and when. An envelope freezes exact PDF versions from the
 drive, sends them to recipients in signing order, records every view and act as
@@ -140,8 +145,9 @@ stored record (section 6).
 | `notifiedAt`, `viewedAt`, `actedAt` | timestamp, optional | First notice, first open, the act. | Actions |
 | `declineReason` | text, max 2000, optional | Their reason. | `decline` |
 
-Relationships: `envelope` (cascade), `user` (User, set at submit, inverse
-`envelopeRecipients`; scopes depend on this name), `contact` (foundation
+Relationships: `envelope` (cascade), `user` (verified recipient identity),
+`visibleTo` (optional User, inverse `visibleEnvelopes`, populated only when
+notified, cleared for withdrawn recipients in the same transaction), `contact` (foundation
 Contact, optional: linked when a contact with that email exists; never created
 here), `signsFor` (foundation Company with `isOwn`, optional, `restrict`: set
 exactly when `capacity` is `ownCompany`). Indexes `[envelope, order]`, `[email]`.
@@ -269,8 +275,10 @@ The emails are the workspace's own templates in `defineOntology({ emails })`:
 | `envelope.resend` | Sender | `sent`; at most once an hour per recipient. | New sign-in link to the recipients whose turn it is; events `notified`. |
 
 **The send** (one function, called by `submit` and by the last `grant`): for each
-recipient, find the member with that email; if none, `User.invite({ email,
-name })` with no roles, which emails nothing. Link `recipient.user`. Set the
+recipient, resolve the verified account again under lock. Refuse an inactive
+account. For a new address use `User.invite({ email, name, roles: ["recipient"] })`.
+For an existing account missing `recipient`, stop for an authorised role grant.
+Never replace its roles or silently broaden access. Link `recipient.user`. Set the
 lowest order's signers and approvers, and every viewer, to `notified`; send each
 a sign-in link (`User.sendSignInLink` with `signatureRequest` or
 `envelopeShared`, `returnTo: /sign/<envelope>`); the rest stay `waiting`. Status
@@ -282,12 +290,30 @@ email (`submit`, `grant`, `returnForChanges`, `void`, `resend`, `sign`,
 `writes`: the runtime counts `User.invite` and `User.sendSignInLink` as writes
 of the built-in user and refuses them when `writes` leaves `User` out.
 
+In both paths, set `visibleTo = user` only when notifying a recipient.
+Keep waiting recipients out of raw reads and downloads. On withdrawal clear
+visibility before returning. Deny record, file and action access independently.
+Check combined grants if a recipient is also a sender or approver.
+
 **The hand-over** (called by `sign` and `approve`, under the envelope's row
 lock): when no signer or approver at the lowest unfinished order is left, set the
 next order's recipients to `notified` and send their links; when nobody is left,
 set the envelope to `sealing`. The `sealEnvelope` workflow takes it from there.
 
 ### The recipient (signing page)
+
+Require a deliberate human step on the signing page. A member identity can
+also represent an agent or an MCP client. Keep the proof issuer unavailable
+to tools. The application must implement `verifyCeremony` or use an external
+signing provider. Bind the short-lived, single-use proof to that member,
+envelope revision, complete sorted item and hash list, action, consent version,
+typed name, drawing and field values. Verify origin and session, capture
+request evidence on the trusted server and recheck current signing authority
+and capacity. Consume the proof transactionally with the act. An exact retry
+may retrieve its existing receipt after authentication and intent matching.
+`sameIntent` compares the same canonical fields, excluding transport metadata.
+Reject duplicate item IDs. Do not accept caller-supplied IP or identity claims.
+If the build cannot enforce this boundary, leave signing disabled.
 
 These run as the signed-in recipient. Their permissions are scoped to envelopes
 sent to the caller, but a scope bounds only writes of the envelope itself, so
@@ -298,13 +324,13 @@ refuses otherwise.
 | --- | --- | --- |
 | `envelope.signingPage` (read-only, `prepare` only) | The caller is a recipient, the sender, an admin, or a pending approver. A recipient not yet notified sees only whose turn it is; a voided envelope shows outside recipients only that it was withdrawn. | Nothing. Answers the envelope, the caller's row, each item (id, title, sha256, page sizes, the caller's own fields to fill, others' fields as read-only values), co-recipients' names, kinds, orders and statuses (no emails, IPs or browsers), the consent text and version, and, once completed, the sealed items. |
 | `envelope.recordView` | Caller is a recipient; `ip` and `userAgent` from the app server. | First open: `viewedAt`, status `viewed` if `notified`. Every open: event `viewed`. |
-| `envelope.sign` | Caller is a signer of the envelope; envelope `sent`; before `dueAt`; their turn; for an `ownCompany` signer, an active `CompanySignatory` record for `signsFor`, which is still own; consent given for the current version; typed name of at least two characters; every document hash equals the frozen one; required fields of their party filled; drawing is path data only. A repeat with the same hashes returns the first signature; anything else after signing is refused. | `EnvelopeSignature` (kind `signature`), recipient `signed`, event `signed`, then the hand-over. Irreversible. |
+| `envelope.sign` | Caller is a signer of the envelope; envelope `sent`; before `dueAt`; their turn; for an `ownCompany` signer, an active `CompanySignatory` record for `signsFor`, which is still own; consent given for the current version; typed name of at least two characters; every document hash equals the frozen one; required fields of their party filled; drawing is path data only. An identical retry returns the first signature; anything else after signing is refused. | `EnvelopeSignature` (kind `signature`), recipient `signed`, event `signed`, then the hand-over. Irreversible. |
 | `envelope.approve` | As `sign`, for an approver, without fields. | `EnvelopeSignature` (kind `approval`), recipient `approved`, event, hand-over. |
+| `envelope.decline` | Caller is a notified signer or approver who has not acted; envelope `sent`; reason required. | Recipient `declined`, envelope `declined` with the reason, drive locks restored, `envelopeEnded` to the sender and other notified recipients, event. |
 
 `EnvelopeSignature.capacity` is written from the recipient's snapshot: "for
 <signsForLegalName>, <title>" for an `ownCompany` signer. A later change to the
 company or the signatory record changes no signature, envelope or certificate.
-| `envelope.decline` | Caller is a notified signer or approver who has not acted; envelope `sent`; reason required. | Recipient `declined`, envelope `declined` with the reason, drive locks restored, `envelopeEnded` to the sender and other notified recipients, event. |
 
 ### Run by workflows
 
@@ -341,20 +367,22 @@ signature field for it."
 
 | Role | Held by | Permissions |
 | --- | --- | --- |
-| `member` (built-in) | Every signed-in person, outside recipients included | Scoped to envelopes sent to the caller (`id in me.envelopeRecipients.envelope`): `envelope:read`, `recordView`, `sign`, `approve`, `decline`; `envelope_document:read` on those envelopes' items. Unscoped: `envelope:signingPage`, a read-only action that cannot carry a scope; its `prepare` checks the caller. Nothing else. |
+| `recipient` | Explicitly invited outside recipients and staff who receive envelopes | Scoped to envelopes sent to the caller (`id in me.visibleEnvelopes.envelope`): `envelope:read`, `recordView`, `sign`, `approve`, `decline`; `envelope_document:read` on those envelopes' items. Unscoped: `envelope:signingPage`, a read-only action that cannot carry a scope; its `prepare` checks the caller. Nothing else. |
 | `sender` | People who send documents | `envelope:read` and every preparing action, `submit`, `void`, `resend`, scoped `{ sender: me }`; reads of items, recipients, signatures, events and approvals of their own envelopes; `envelope_document:verify`; `envelope_approval_rule:read`; `company_signatory:read`. Drive read access to what they send comes from drive's roles. |
 | `contractApprover` (one per approver role) | Managers, finance, legal | `envelope_approval:read`, `grant`, `returnForChanges`; `envelope:read` and `envelope_document:read` where the envelope is `awaitingApproval`; `envelope_approval_rule:read`. |
 | `esignAdmin` | Whoever owns signing | Unscoped reads of every e-signature entity; `envelope:void`; `envelope_approval_rule:create`, `update`, `delete`; `company_signatory:grant`, `revoke`; `envelope_document:verify`. |
 | `esignWorker` | The two workflows | Unscoped reads; `envelope_document:seal`, `envelope:complete`, `remind`, `expire`, `pendingWork`. Keep workflow roles unscoped: a scoped grant there draws `check`'s `workflow_role_scoped` warning, and `me` is the workflow's own user. |
 
 Signing for one of our own companies is not a role: the people who may do it
-hold the team role and `member`'s recipient grants like everyone else, and
+hold both `team` and `recipient`, and
 `setRecipients`, `submit` and `sign` look up their `CompanySignatory` record.
 
-Because `member` reaches outside recipients, it must grant nothing else. Move
-whatever every employee reads (the starter's `*:read`) into a `team` role that
-every employee holds. Never grant by default: `envelope:sign`, `approve` or
-`decline` beyond `member`'s own-envelope scope; `envelope_approval:grant` to any
+Never put staff reads on `recipient`. Check earlier projects for implicit
+`member` grants and wildcard reads before inviting outsiders. Give `team`
+only to staff. Senders, admins and internal reviewers who need the read-only
+`signingPage` action must also be granted that action explicitly. Its handler
+must check the caller on every request. Never grant by default: `envelope:sign`, `approve` or
+`decline` beyond `recipient`'s own-envelope scope; `envelope_approval:grant` to any
 workflow, API key or agent task; `submit`, `void` or `resend` to an agent task
 (they email outside people); `envelope_approval_rule` writes or
 `company_signatory:grant` and `revoke` outside `esignAdmin`.
@@ -390,27 +418,31 @@ the 60-second deadline (hence the size and page limits at `addDocument`):
    (version 1, SHA-256 message imprint, a random 8-byte nonce, `certReq` true)
    to the timestamp authority connection with
    `content-type: application/timestamp-query`.
-6. Accept the response only if its status is granted, the token's message
-   imprint equals the digest and its nonce equals the one sent. Read `genTime`.
+6. Verify the granted response against the original request, including
+   algorithm, imprint and nonce. Verify the CMS signature, signer certificate,
+   timestamping purpose, chain, validity, revocation and policy with a vetted
+   verifier and configured trust anchors. Fail closed. Record `genTime`.
 7. Write the token, hex-encoded, into `/Contents`. Hash the final bytes.
 8. Stage the bytes twice: to this item's `sealedPdf`, and to the `pdf` of a new
    drive version (purpose `signed`) with the item's `sealIntent` as its create
    intent. The handler re-reads the item and envelope with `forUpdate`, creates
    the version, attaches both files, and records the event.
 
-Any PDF reader then shows a valid document timestamp, and any change to the
-file breaks it. The company holds no private key.
+Verify the stored PDF independently. Readers differ in which authorities
+they trust. A matching stored digest establishes byte equality only.
+The timestamp covers the PDF bytes, while the signing ceremony records
+the person's intent. Have a qualified reviewer assess the intended use.
 
 ### The certificate of completion
 
-Appended to each sealed PDF and shown on the completed signing page, in the
-envelope's language, all times in UTC: envelope id and title; sender and
-`ownCompanyLegalName`; sent and
-completed times; for each document, its title and the SHA-256 of the frozen
-PDF; for each signer and approver, their name, email, capacity, kind, order,
-notified, viewed and signed times, IP address, browser and system in words,
-verification method, consent version and the signature as drawn or typed; the
-consent text; the event history; and the timestamp authority.
+Append a recipient-safe summary to the PDF. Include the envelope ID,
+title, approved party names and capacities, signing order, server act times
+in UTC, consent version and text, document titles and frozen digests.
+Show the same summary on the completed signing page. Exclude personal
+contact details, network metadata, private notes and raw event payloads.
+Keep the complete evidence in restricted records. The final timestamp and
+completion time are known only after sealing. Show these from the verified
+token and committed completion event without rewriting the sealed bytes.
 
 ## 6. Data flow (pipeline)
 
@@ -448,9 +480,11 @@ their PDFs the same way and replace the timestamp authority with
 | `/settings/signing` | Admins | Approval rules; signatories per own company, granted and revoked with a reason, with their history; the consent wording and limits from configuration, read-only. |
 | `/verify` | Team | Drop a PDF: the browser hashes it and the page shows the envelope it belongs to, or that it matches none. |
 
-The signing page's Server Functions read the IP address and user agent from the
-request headers (`x-forwarded-for`, first entry, and `user-agent`) and pass them
-to `recordView`, `sign`, `approve` and `decline`. Downloads go through a Route
+Use the platform's trusted request metadata for network evidence. Accept a
+forwarded address only from a trusted proxy that replaces untrusted values.
+Treat a user agent as a client claim. Bind server-captured evidence to the
+verified operation. If required evidence is unavailable, stop for review.
+Downloads go through a Route
 Handler that asks `segmentstream.ontology.envelopeDocument.files.download(id,
 "sealedPdf")` as the signed-in person and redirects to the grant.
 
@@ -470,13 +504,12 @@ Once built, a member can ask the workspace agent:
   signed MSA" (events and certificate).
 - An approver: "What needs my approval?" then `grant` or `returnForChanges`.
 
-With confirmation: `submit`, `resend`, `void`, `discardDraft`,
-`envelope_approval.grant` and `returnForChanges`. Before `submit` the agent lists
-each recipient's name, full email, kind and order in a message, because the
-confirmation card does not show emails, and it never guesses a name or address
-the person did not give or a record does not hold. It never calls `sign`,
-`approve` or `decline`: an act is the recipient's own, on the signing page, and
-the agent's instructions say so.
+Require confirmation for `submit`, `resend`, `void`, `discardDraft`,
+`envelope_approval.grant` and `returnForChanges`. Before sending, show the
+exact recipients, addresses, roles, order and documents on an authenticated
+private screen. Send a link in a group only when permitted. Recheck the
+reviewed revision in the action. Never guess an address. Sign, approve as a
+recipient or decline only on the signing page with a verified human step.
 
 ## 9. Build order
 
@@ -484,7 +517,7 @@ the agent's instructions say so.
    file revision, online versions are printed on the server. Add the `signing`
    and `signed` lock values and the `signed` version purpose. Check: a document
    locked `signing` cannot be edited, given a new version or trashed.
-2. Narrow `member` to the recipient grants; move team reads into a `team` role.
+2. Declare `recipient` and `team` separately. Test both with the installed SDK.
    Check: a member with no role reads no company, contact or document.
 3. Declare the eight entities, `config.ts` and the email templates. Run
    `npm --prefix ontology run check`. Before the first deploy, tell the person
@@ -506,10 +539,14 @@ the agent's instructions say so.
 9. The screens, the signing page first; try it on a phone.
 10. The agent's instructions and the seed script.
 11. Deploy. The public timestamp authority connects without configuration.
-    Send one envelope to yourself and a colleague, sign both, open the sealed
+    With explicit approval, send a test envelope to consenting participants. Open the sealed
     PDF, and verify it on `/verify`.
 
 ## 10. Sketch
+
+The fragments below omit application-specific helpers, imports and fields.
+For executable, narrower examples use [the ontology](code/ontology.ts)
+and [PDF timestamp fixture](code/timestamp.ts).
 
 Invented names. Full APIs: your project's `docs/ontology.md` (actions, scoped
 permissions, workflows, file transfers) and `docs/connections.md`.
@@ -547,8 +584,8 @@ export const Envelope = entity("envelope", {
   indexes: [["status", "createdAt"]],
 });
 
-// EnvelopeRecipient's link to the member; scopes walk its inverse (me.envelopeRecipients.envelope):
-//   user: rel.one(User, { optional: true, onDelete: "setNull", inverse: "envelopeRecipients", … })
+// EnvelopeRecipient has a stable user relation for evidence and a separate visibility edge:
+//   visibleTo: rel.one(User, { optional: true, onDelete: "setNull", inverse: "visibleEnvelopes", … })
 ```
 
 ```ts
@@ -558,7 +595,7 @@ import { Effect, Schema } from "effect";
 
 import { CONSENT } from "./config";
 import { Envelope, EnvelopeDocument, EnvelopeEvent, EnvelopeRecipient, EnvelopeSignature } from "./schema";
-import { filledValues, handOver, sameHashes } from "./signing";
+import { filledValues, handOver, sameIntent, verifyCeremony } from "./signing";
 
 const reject = (message: string) => new ActionRejected({ message });
 
@@ -568,7 +605,7 @@ export const EnvelopeWithActions = Envelope.actions((self) => ({
       "Sign every document of the envelope as the signed-in recipient, from the signing page only; an agent " +
       "never calls it. Refused when you are not its signer, out of turn, after the due date, without consent to " +
       "the current wording, with a required field empty, or when a document's hash differs from the one sent. " +
-      "Signing again with the same hashes returns the first signature.",
+      "Signing again with the same intent returns the first signature.",
     input: Schema.Struct({
       envelope: self.ref,
       typedName: p.text({ maxLength: 200, description: "The signer's full name as typed." }),
@@ -576,8 +613,8 @@ export const EnvelopeWithActions = Envelope.actions((self) => ({
       values: Schema.Record(Schema.String, Schema.String),
       documents: Schema.Array(Schema.Struct({ item: Schema.String, sha256: Schema.String })),
       consentVersion: p.integer({ description: "The consent version the page showed and the signer accepted." }),
-      ip: p.text({ maxLength: 100, description: "Read by the app's server from the request." }),
-      userAgent: p.text({ maxLength: 500, description: "Read by the app's server from the request." }),
+      ceremony: Schema.String, // opaque proof issued by the signing page's server
+      consent: Schema.Boolean,
     }),
     hints: { destructive: false, irreversible: true, idempotent: true },
     writes: [self, EnvelopeRecipient, EnvelopeSignature, EnvelopeEvent, User], // User: handOver sends sign-in links
@@ -588,9 +625,12 @@ export const EnvelopeWithActions = Envelope.actions((self) => ({
         // The scope is checked on writes of the envelope only: find the caller's own row.
         const [me] = yield* EnvelopeRecipient.find({ where: { envelopeId: envelope.id, userId: principal.id }, limit: 1 });
         if (me === undefined || me.kind !== "signer") return yield* reject("You are not a signer of this envelope.");
+        if (principal.kind !== "member" || me.visibleToId !== principal.id || !input.consent ||
+            input.typedName.trim().length < 2) return yield* reject("Review the signing page.");
+        const evidence = yield* verifyCeremony(principal, envelope, input);
         const [earlier] = yield* EnvelopeSignature.find({ where: { key: me.id }, limit: 1 });
         if (earlier !== undefined) {
-          if (sameHashes(earlier.documents, input.documents)) return { signature: earlier.id };
+          if (sameIntent(earlier, input)) return { signature: earlier.id };
           return yield* reject("You have already signed this envelope.");
         }
         if (envelope.status !== "sent") return yield* reject(`The envelope is ${envelope.status}; it cannot be signed.`);
@@ -605,6 +645,10 @@ export const EnvelopeWithActions = Envelope.actions((self) => ({
         if (ahead.length > 0) return yield* reject(`Not your turn yet: waiting for ${ahead.map((o) => o.name).join(", ")}.`);
         if (input.consentVersion !== CONSENT.version) return yield* reject("The consent wording changed. Reload and sign again.");
         const items = yield* EnvelopeDocument.find({ where: { envelopeId: envelope.id }, limit: 11 });
+        if (!items.length || items.length > 10 || items.length !== input.documents.length ||
+            new Set(input.documents.map((d) => d.item)).size !== items.length) {
+          return yield* reject("Review the complete document list.");
+        }
         for (const item of items) {
           const seen = input.documents.find((entry) => entry.item === item.id);
           if (seen?.sha256 !== item.sha256) return yield* reject(`'${item.title}' differs from the version sent. Reload the page.`);
@@ -615,13 +659,13 @@ export const EnvelopeWithActions = Envelope.actions((self) => ({
         const signature = yield* EnvelopeSignature.create({
           key: me.id, kind: "signature", envelope: envelope.id, recipient: me.id, typedName: input.typedName.trim(),
           email: me.email, values, drawing: input.drawing ?? null, documents, signedAt: now,
-          consentVersion: CONSENT.version, consentText: CONSENT.text, ip: input.ip, userAgent: input.userAgent,
-          verification: `Signed in with a link or code sent to ${me.email}`,
+          consentVersion: CONSENT.version, consentText: CONSENT.text, ip: evidence.ip, userAgent: evidence.userAgent,
+          verification: evidence.verification, capacity: evidence.capacity,
         });
         yield* EnvelopeRecipient.update(me, { status: "signed", actedAt: now });
         yield* EnvelopeEvent.create({
           kind: "signed", at: now, envelope: envelope.id, recipient: me.id, actor: principal.id,
-          ip: input.ip, userAgent: input.userAgent, detail: { documents },
+          ip: evidence.ip, userAgent: evidence.userAgent, detail: { documents },
         });
         yield* handOver(envelope, people, me.id, now); // notifies the next order, or sets status "sealing"
         return { signature: signature.id };
@@ -659,23 +703,21 @@ export function mustSignFor(name: string, userId: string | null, signsForId: str
 ```
 
 ```ts
-// ontology/index.ts: member is everyone who signs in, outside recipients included.
-const sentToMe = { id: { in: me.envelopeRecipients.envelope } };
+// ontology/roles.ts, registered in defineOntology({ roles: [recipient, ...] }).
+import { me, role } from "@segmentstream/ontology";
+const sentToMe = { id: { in: me.visibleEnvelopes.envelope } };
 
-export default defineOntology({
-  // entities, roles, workflows, connections: [timestampAuthority], signIn …
-  member: {
-    permissions: [
-      { permission: "envelope:read", where: sentToMe },
-      { permission: "envelope:recordView", where: sentToMe },
-      { permission: "envelope:sign", where: sentToMe },
-      { permission: "envelope:approve", where: sentToMe },
-      { permission: "envelope:decline", where: sentToMe },
-      { permission: "envelope_document:read", where: { envelope: { in: me.envelopeRecipients.envelope } } },
-      "envelope:signingPage", // read-only: its prepare checks who is asking
-    ],
-  },
-  // emails: signatureRequest, envelopeShared, … each with replyTo set (see PITFALLS.md)
+export const recipient = role("recipient", {
+  description: "A recipient may act only on envelopes released to them.",
+  permissions: [
+    { permission: "envelope:read", where: sentToMe },
+    { permission: "envelope:recordView", where: sentToMe },
+    { permission: "envelope:sign", where: sentToMe },
+    { permission: "envelope:approve", where: sentToMe },
+    { permission: "envelope:decline", where: sentToMe },
+    { permission: "envelope_document:read", where: { envelope: { in: me.visibleEnvelopes.envelope } } },
+    "envelope:signingPage", // read-only: its prepare checks who is asking
+  ],
 });
 ```
 

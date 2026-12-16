@@ -1,5 +1,7 @@
 # CRM blueprint
 
+[Try the code](README.md#run-the-code) · [Setup and limits](../../examples/README.md#more-examples)
+
 ## 1. Purpose
 
 The CRM turns every enquiry into a lead exactly once, gets it to the right
@@ -264,12 +266,12 @@ records. Model their relationships with restrictive deletion.
 | `salesDigest` | The `salesDigest` workflow | Reads of lead, deal and `user`; `agent_chat:read`, `agent_chat:post_message` |
 
 `dealAnnouncer`, `salesDigest` and the `agent_chat` grants of `leadAnnouncer`
-exist only when the team chat is in Telegram (section 5). `activity:correct` is
+exist only for a configured team destination (section 5). `activity:correct` is
 scoped to `{ author: me }`: the scope alone answers 404 to anyone but the
 author, so the handler does not check the author itself (section 10).
 
-`member` gets no CRM writes; whether every member reads CRM records is a
-variation. Never grant by default, to a workflow role, an agent task or an API
+Only named roles may read or write CRM records. Check old implicit grants
+before admitting customers. Never grant by default, to a workflow role, an agent task or an API
 key: `deal:markWon`, `deal:markLost`, `deal:correctClosure`, `lead:disqualify`,
 `routingRule:*`, `company:mergeInto` or any `user:*`. A lead's message can
 carry text written to steer an agent, and an unattended role runs everything it
@@ -277,20 +279,18 @@ holds without a card.
 
 ## 5. Workflows
 
-Workflows post to a team chat only in Telegram today: `AgentChat.actions.postMessage`
-delivers through the ontology's `chat.telegram.connection`. The company agent
-also answers paired members in Slack and WhatsApp, but no workflow can post
-there yet. So:
-
-- Team chat in Telegram: build the three workflows below.
-- Team chat in Slack, WhatsApp or none: build `announceNewLead` with its email
-  step only (it calls `lead.emailOwner`), and leave out its post step,
-  `announceWonDeal`, `salesDigest`, their roles and every `agent_chat` grant.
-  A plan never promises Slack or WhatsApp posts.
+By default email the lead owner through `lead.emailOwner`. If approved,
+add the three chat steps below using a configured sales group such as
+Telegram or Slack. Bind the connection in the ontology's `chat`. Scope
+`agent_chat:read` and `agent_chat:post_message` to that sales group,
+including the eligible group kind and purpose. Use `AgentChat.actions.send`
+with `as: "me"` for attributed delivery. An agent task may prepare text but
+cannot post. Without a group omit the post, won announcement, sales digest
+and their delivery grants.
 
 | Workflow | Trigger | Steps | Idempotent because |
 | --- | --- | --- | --- |
-| `announceNewLead` | `after(Lead.actions.submit)` when `result.created` | Read the lead, contact, company and owner. Build a short message: name, company, source, product, owner, link. Find the one `agent_chat` with purpose `sales`; post with `AgentChat.actions.postMessage`. Then call `lead.emailOwner` if the lead has an owner. | Post key `crm:new-lead:<lead id>`; `emailOwner` checks `ownerEmailedAt` under lock. No chat, two chats or a refusal end the run with a reason; an `uncertain` post is never resent. |
+| `announceNewLead` | `after(Lead.actions.submit)` when `result.created` | Read the lead, contact, company and owner. Build a short message: name, company, source, product, owner, link. Find the one `agent_chat` with purpose `sales`; post with `AgentChat.actions.send` as `"me"`. Then call `lead.emailOwner` if the lead has an owner. | Post key `crm:new-lead:<lead id>`; `emailOwner` checks `ownerEmailedAt` under lock. Missing, ambiguous or refused group delivery is recorded separately from owner email. Never resend an uncertain post. |
 | `announceWonDeal` | `after(Deal.actions.markWon)` | Read the deal; post "Won: name, company, amount and currency, owner" to the `sales` chat. | Post key `crm:deal-won:<deal id>` |
 | `salesDigest` | `cron` on weekday mornings in UTC, at the company's local morning | One page each: new leads older than `RESPONSE_TARGET_HOURS`, oldest first; open deals whose `nextStepDue` has passed or that have no next step; open deals expected to close this week. At most 10 per section with "and more" when the 11th exists, each linked. Post one message to the `sales` chat. | Post key `crm:digest:<local date>` |
 
@@ -298,12 +298,65 @@ Messages contain only what everyone in the destination chat may read: names,
 company, source, stage, amounts. Never the lead's message, answers or contact
 details; those stay behind the app's permissions. Every value from a record is
 escaped as plain text before it goes into the Markdown message, and long values
-are cut. Chat posts cannot be edited or carry buttons: link to the app, where
+are cut. Use a link to the app, where
 the action happens after sign-in and a confirmation. Opening a link never runs
 an action.
 
-If the `company-agent` blueprint's daily summary is installed, the digest's
-items become the CRM's lines in that summary instead of a second message.
+Include CRM items in a shared summary only when every recipient is authorised. Otherwise keep the sales digest separate.
+
+### Reviewed sales inbox
+
+Optional with [Company agent](../company-agent/). See the [print shop example](../../docs/agent-examples.md).
+Use the SDK's chat store, `agent_chat` and `agent_draft`. Keep the CRM as
+the source of truth for the customer, deal, stage, owner and next step.
+The workspace supplies the following links and actions. The platform draft
+path needs a supported, admitted conversation and a verified member. For
+unregistered enquiries use a restricted staff queue with no direct reply
+until the recipient is verified.
+
+1. **Admit once.** Pick one intake path per mailbox or number. Use a unique
+   key for the channel, source account and provider message id. Keep the
+   conversation and thread reference separately. Ignore self-sent mail,
+   automated loops and untrusted forwarding metadata. Replaying an event
+   returns its previous outcome. A mailbox sync must not answer again.
+2. **Resolve the customer.** A conversation link references the registered
+   chat, verified contact and optional deal. Retain verification source and
+   reviewer. One deal can have several conversations. A shared thread can
+   contain several participants. Verify who may see each answer. Keep the
+   marketplace sender separate from the buyer. With ambiguous evidence,
+   queue a match for staff without revealing another customer's records.
+3. **Qualify.** Read the current deal before asking for missing facts.
+   Store only facts the customer supplied, linked to the source message.
+   Distinguish a correction, a follow-up and a separate request. A new
+   qualified request gets its own deal through the normal CRM actions.
+   Keep the assigned owner and next step visible throughout.
+4. **Prepare.** Select approved guidance by audience, stage and channel.
+   Read live availability, terms, price, currency and validity from their
+   authoritative sources. A missing fact becomes a question for a person.
+   Bind the proposal to the deal revision, source message and quote version.
+   For personal self-service expose only scoped actions for the caller.
+5. **Review.** Show a queue with owner, age, stage, outstanding questions,
+   draft text, original channel, recipients including Cc, attachments and
+   internal notes in a separate staff-only panel. Support edit, request
+   revision, reject, take over and hand back. Scope chat and draft permissions.
+   Keep `agent_draft:approve` and independent customer sends out of unattended roles.
+6. **Send once.** An authorised member reviews the final recipients, text and
+   files. Recheck permission, quote validity and the latest deal state. Use
+   `agent_draft.approve` with `unlessNewer` for the originating chat.
+   Also invalidate stale proposals after a change on another linked channel
+   or a manual reply. A guard that must hold across clients belongs in the
+   action. Where the SDK cannot enforce it, restrict direct approval and
+   route delivery through a guarded workspace action. Keep one delivery
+   owner. On uncertainty inspect the receipt before any retry.
+7. **Learn with permission.** A reviewer edit may suggest a general rule.
+   Remove customer facts and original wording. Compare the old and proposed
+   rules on invented cases before a person publishes a version. Keep the
+   previous version available. No automatic policy change from a single edit.
+
+Track requests awaiting an owner, time to first reviewed reply, stale drafts,
+unresolved handoffs and verified delivery separately. Count distinct requests
+and deliveries by their own keys. A sent quote neither wins the deal nor
+subscribes a customer to campaigns.
 
 ## 6. Data flow (pipeline)
 
@@ -471,12 +524,10 @@ hand. With company-agent's `Question` entity, the CRM may add an optional
    with `segmentstream ontology api-key create website --role intake`, give it
    to the website's server, invite members with roles. Check: one test
    submission with an `example.com` address appears once after two retries.
-9. **Notifications.** With Telegram: the three workflows and their roles,
-   once the agent and its Telegram connection exist (company-agent); an admin
-   sets the sales chat's purpose to `sales`. With Slack, WhatsApp or no chat:
-   `announceNewLead` with its email step only (section 5). Check: invariant 17
-   locally; after deploy, a test lead posts or emails once and a replay sends
-   nothing new.
+9. **Notifications.** Start with the owner email. If requested, bind a
+   supported sales group and its roles. Check invariant 17 for one send
+   under replay. For the optional inbox run tests 23–26 before enabling
+   any live customer route.
 10. **Customer view.** Model, check, job, schedule, the `Customer` entity, the
     Customers and Reports pages. Check: invariant 19's fixture test (section
     6); after deploy, once deal replication is published,
@@ -736,10 +787,9 @@ export const intake = role("intake", {
 });
 ```
 
-The announcement's trigger and Telegram post, in
-`ontology/workflows/announce-new-lead.ts` (the step that composes the text and
-the one that calls `lead.emailOwner` are left out; with Slack, WhatsApp or no
-chat, the run calls only the email step):
+The announcement trigger and optional team post in
+`ontology/workflows/announce-new-lead.ts`. The text builder and the owner
+email step are omitted. With no team destination keep the email step only.
 
 ```ts
 import { AgentChat } from "@segmentstream/ontology";
@@ -760,11 +810,11 @@ async function post(lead: string, text: string) {
   "use step";
   return run(
     Effect.gen(function* () {
-      const chats = yield* AgentChat.find({ where: { purpose: "sales" }, limit: 2 });
+      const chats = yield* AgentChat.find({ where: { kind: "group", purpose: "sales" }, limit: 2 });
       if (chats.length !== 1) return { status: chats.length === 0 ? "no_chat" : "two_chats" };
       // One key per lead: a retried step or a repeated run returns the first receipt, never a second post.
       return yield* AgentChat.actions
-        .postMessage({ chat: chats[0]!.id, text, idempotencyKey: `crm:new-lead:${lead}` })
+        .send({ as: "me", chat: chats[0]!.id, text, idempotencyKey: `crm:new-lead:${lead}` })
         .pipe(
           Effect.map((receipt) => ({ status: receipt.status, duplicate: receipt.duplicate })),
           // A refusal (no chat connection in dev, a removed bot) ends the run with a reason; nothing retries a send.

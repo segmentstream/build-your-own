@@ -69,7 +69,7 @@ Mistakes already made by agents building company agents on the platform.
 - Symptom: a morning task excluded bank lines, deleted drafts or emailed a
   customer because a record's text told it to.
 - Cause: the workflow's role was a copy of an admin role, or `member` grants
-  `*:read` and more, which every workflow run inherits.
+  `*:read` and more, in a legacy configuration inherited by workflow runs.
 - Instead: one role per routine with a reviewed list, propose-only by default,
   and a narrow `member`. Prompt words like "never exclude" are not a boundary;
   the role is.
@@ -89,8 +89,8 @@ Mistakes already made by agents building company agents on the platform.
 - Symptom: duplicate morning messages after a retry, posts without attribution,
   or a "notification" entity that relays text to the agent.
 - Cause: calling the chat provider's API from an action or step.
-- Instead: `chat_post_message` from the agent (with its exact-text card) and
-  `AgentChat.actions.postMessage` from workflow steps with a stable idempotency
+- Instead: `agent_chat_send` as `"me"` from the agent (with its exact-text card) and
+  `AgentChat.actions.send` as `"me"` from workflow steps with a stable idempotency
   key. Agent tasks cannot post; never retry an `uncertain` post.
 
 ## 9. Finding a chat by its title
@@ -133,7 +133,7 @@ Mistakes already made by agents building company agents on the platform.
 
 - Symptom: "I saved it" and the document is not there a day later; or only the
   first file of an album was filed; or the same invoice exists twice.
-- Cause: chat attachments last 24 hours, the agent stopped after the first file,
+- Cause: attachment retention elapsed, the agent stopped after the first file,
   and the target action did not deduplicate.
 - Instead: promote every business file first, through an action that
   deduplicates by SHA-256, and reply with the links the action returned.
@@ -146,11 +146,32 @@ Mistakes already made by agents building company agents on the platform.
 - Instead: turn privacy mode off in BotFather (or make the bot an
   administrator), re-add it, and have each member pair once in a direct message.
 
-## 15. Agent logs are readable by every workspace member
+## 15. Publishing private evidence
 
-- Symptom: a member is surprised that a colleague read their direct-message
-  conversation in the logs.
-- Cause: every Cloud member with workspace access can read all agent logs,
-  direct messages included, for 30 days.
-- Instead: tell the team when the agent goes live, and keep Cloud workspace
-  access to the people who operate the workspace.
+- Symptom: a sales demo or test fixture contains a recognisable conversation.
+- Cause: someone removed names but kept the original words, files and facts.
+- Instead: write a new case in an unrelated industry. Use invented inputs and
+  destinations. Keep private metrics, trace links and customer screenshots out
+  of published work. Check operator access and retention separately.
+
+## 16. Two bots answer as the same sender
+
+- Symptom: the correct answer leaves through a different bot.
+- Cause: the integration keyed a conversation by provider and person alone.
+- Instead: preserve the channel name, conversation and thread through intake,
+  drafting and delivery. Keep existing channel names stable when adding a bot.
+
+## 17. A client sees staff information
+
+- Symptom: changing the persona appears to hide a tool, yet a direct call works.
+- Cause: broad member, chat or service grants. An instruction cannot narrow them.
+- Instead: examine the actual caller and all effective roles. Limit record reads
+  and actions on the server. Test from the app, a chat and an OAuth client.
+
+## 18. A quote leaves before review
+
+- Symptom: staff find a draft after the customer already saw a promise.
+- Cause: web chat streamed it, staff bypass matched first, a tool sent it or
+  a second mail integration processed the same request.
+- Instead: choose one sender, hold customer replies by default, keep the send
+  action away from the drafting role and test all active paths before launch.

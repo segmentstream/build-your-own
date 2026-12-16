@@ -1,0 +1,20 @@
+{
+  "name": "build-your-own-examples",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "tsc --noEmit && vitest run --no-file-parallelism",
+    "check": "node scripts/check.mjs && npm test"
+  },
+  "devDependencies": {
+    "@effect/sql-pg": "4.0.0-rc.113",
+    "@electric-sql/pglite": "0.4.6",
+    "@segmentstream/ontology": "0.292.1",
+    "@types/node": "24.3.0",
+    "effect": "4.0.0-rc.113",
+    "pdf-lib": "1.17.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

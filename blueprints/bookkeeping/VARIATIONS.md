@@ -231,3 +231,21 @@ authorised edit as well as the posted balances.
 
 Departments, projects, classes or locations as tracking options on journal lines,
 with report filters. Not built by default.
+
+## Reconciliation at scale
+
+Apply currency, account, party, date, sign, reference and **remaining**
+balance checks to the full candidate set before truncating a screen. Stream
+pages until exhaustion or the second qualifying candidate. Missing pages,
+ties and stale balances go to review. Re-read balances in the same locked
+transaction as any authorised allocation. Keep the original receipt and its
+caption together for review. A caption can inform a proposal, never post it.
+
+## Prepaid fixed assets
+
+Optionally match a supplier advance to an asset receipt. Preserve separate
+payment, evidence and receipt IDs. On approved receipt clear the advance
+against the asset acquisition using the accountant's account mapping. Only
+an unpaid balance can create a payable. Keep the in-service date separate.
+Reverse by a linked correcting entry in an open period with human approval.
+Confirm tax treatment and depreciation policy with the accountant.

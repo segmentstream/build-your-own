@@ -212,3 +212,11 @@ as test macros so the same expressions execute offline.
     - Test: no action, workflow or destination in this blueprint sends an exclusion, a
       conversion change or a message; `s.describe` lists connections only on
       `ref_ip_ranges`.
+
+## Cross-blueprint access
+
+Invite a reader to one file and a recipient to one envelope. Neither gets a
+traffic role. Request evidence, raw IPs and CSV directly and through the agent.
+Expect no rows or files. Revoke evidence access between report and export and
+expect the same refusal. Aggregate dashboard access alone cannot authorise
+a raw export.

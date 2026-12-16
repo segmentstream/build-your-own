@@ -7,6 +7,66 @@ project's `BLUEPRINTS.md` (see [AGENTS.md](AGENTS.md#updating-a-build)).
 Each entry names the blueprint and its new version, what changed, and what a
 project built from the previous version should do.
 
+## Blueprint format and discovery
+
+Every blueprint now contains executable source and tests in `code/`.
+Read the generated `code` entries in `registry.json` for descriptions,
+limitations, paths and individual commands. The flat `examples` list also
+remains available. Existing applications need no migration for this format
+change. Authors can copy the [tested template](docs/blueprint-template/).
+
+## E-signature 3.0.0 and Drive 3.0.0
+
+Migrate recipients to the explicit `recipient` role. Backfill the visibility
+edge only for released items that remain accessible. Test with a waiting
+recipient, withdrawn envelope and a user whose roles changed before final
+approval. Remove broad legacy grants after verifying replacement access.
+Require a verified interactive decision for signing, compare the full intent
+on retries and verify timestamp trust. Preserve existing evidence. Send
+older pending items lacking the new proof through fresh review.
+
+For Drive, audit time-limited grants, including derived access, direct reads
+and file routes. Disable unsupported timed delivery before promising a strict
+cut-off. Recheck downloads for current, saved and sealed editions. Template
+approval, public editions and background PDF preparation remain optional.
+Run [the local PDF examples](examples/README.md#e-signature).
+
+## Marketing analytics 2.0.0 and Ad fraud detection 2.0.1
+
+Replace unfiltered overview ROAS with the paid-only model metric in the
+dashboard and assistant. Keep channel-specific reports scoped. Compare
+historical results and label the definition change. Enable MER only after
+approval of the order source and net sales policy. Verify that no guest role
+can read raw evidence or export it after a grant expires.
+
+## Bookkeeping 3.3.0 and Email marketing 2.3.0
+
+When proposing a reconciliation, check all candidate pages before deciding
+uniqueness. Confirm asset advance treatment before enabling the option.
+For scheduled sequences recheck consent and approvals at delivery, and
+limit service mail to approved events. Review legacy wildcard grants.
+
+## Shared test harness and examples
+
+Refresh the kernel in existing tests. Verify that explicit roles, earlier
+built-in roles and identity history behave as expected in the installed SDK.
+All eight entries now list runnable examples in `registry.json`. The CI
+check typechecks them and runs them on invented data. Existing end-to-end
+`testedWith` metadata has not been advanced.
+
+## Company agent 0.4.0 and CRM 0.5.0 (preview)
+
+Map each bot, number and mailbox to its own named connection. Keep existing
+channel names stable. Review explicit staff and workflow grants before removing
+an earlier implicit member role. Test the same sender on two channels and a
+role revocation. Check each MCP grant separately. Recheck scheduled posts on
+the installed SDK and restrict their destinations.
+
+For a sales inbox, choose one intake path per message. Before enabling customer
+replies, test stale drafts, recipients, attachments, redelivery and handover
+with invented data. Existing form-only projects can leave the inbox disabled.
+See [agent examples](docs/agent-examples.md).
+
 ## Drive 2.2.0
 
 A PDF preview now lays the page's text layer over the drawn page, so people can

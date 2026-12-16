@@ -9,16 +9,15 @@ a fine answer.
    `defaultTeamAccess`.
    Changes: "everyone reads company documents" gives company folders `viewer`;
    "need to know" gives `restricted` everywhere, so only owners, admins and
-   shares open a document. A company where every member is staff and nobody
-   outside signs in may put the team permissions on `member` instead.
+   shares open a document.
    Default: company folders `viewer`, personal folders `restricted`; employees
    hold `team`.
 
 2. **Do you share documents with people outside the company: clients,
    investors, auditors, contractors? By email only, or also by link? May they
    ever edit?**
-   Why: outsiders become app members with the `guest` role, which forces
-   `member` to read nothing.
+   Why: invited guests need access to the shared item alone. Check
+   earlier projects for implicit reads.
    Changes: "never" drops `guest`, link sharing, the link page, the webhook and
    access requests from outsiders. "Email only" drops links. "They may edit"
    sets `allowOutsideEditors`.
@@ -102,3 +101,13 @@ exact records and people, and waits for confirmation:
 - Shortening the trash retention, or lifting a hold so that a document can be
   deleted.
 - Importing real files from another system into the workspace.
+
+## Optional controls to settle with the owner
+
+- Who approves a template, which clauses vary by party and who may release it?
+  Without review use saved versions. With review require an approved snapshot.
+- Do downloads include current views, retained versions and archives? Confirm
+  which can be downloaded and whether access must stop at an exact instant.
+  Leave timed access off until the serving path can enforce the chosen policy.
+- May any edition be made public? Who can publish or withdraw it? Default
+  to private invitations and no public analytics.

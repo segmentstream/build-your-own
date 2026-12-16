@@ -189,3 +189,27 @@ The basic classes here separate people, agents, crawlers and obvious bots. Paid-
 fraud, invalid-click evidence and tuned rules come from the ad-fraud-detection
 blueprint, which judges the same hits and sessions in its own `silver/traffic_sessions`;
 counting, attribution and `session_report` then read its verdicts.
+
+## Store orders and customer cohorts
+
+Keep order, order line, refund and attribution grains separate. Key by
+store and source ID. Reconcile line discounts, order adjustments and refunds
+once against the source total before attribution. Use the approved tax and
+shipping policy. Recompute affected partitions from the original order for
+late refunds and cancellations. Choose either the server purchase or the
+order feed as the monetary source for a matching business ID.
+
+Optional new-customer CAC uses acquisition spend and distinct first buyers
+for the agreed acquisition window. Label revenue LTV by cohort, net revenue
+policy, horizon and observation date. Compare equally mature cohorts. Mark
+first purchase as first **observed** when history is incomplete. Exclude
+unresolved identities from person counts and show coverage. Consent rules
+still apply.
+
+## Import of prepared history
+
+If reporting days already exist in external tables, check engine support,
+schema, time zone, identity rules and currency first. Reconcile an overlapping
+day against the new source, then establish a single inclusive cutover day for
+the new adapter. Backfills replace partitions. Re-run the boundary test after
+a domain change and update the allowed event origins.

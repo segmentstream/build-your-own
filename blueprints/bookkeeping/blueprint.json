@@ -1,6 +1,6 @@
 {
   "id": "bookkeeping",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "title": "Bookkeeping",
   "tagline": "One general ledger for invoices, bills, expenses with receipts, fixed assets and multi-currency, with the reports your accountant reads.",
   "replaces": [
@@ -46,5 +46,12 @@
   "screens": [],
   "authors": [
     "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "match",
+      "summary": "Propose one matching open balance across several pages.",
+      "limits": "Load eligible rows, lock and recheck balances, then require approval before posting."
+    }
   ]
 }

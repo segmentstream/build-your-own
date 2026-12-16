@@ -1,5 +1,7 @@
 # Drive: design
 
+[Try the code](README.md#run-the-code) · [Setup and limits](../../examples/README.md#more-examples)
+
 ## 1. Purpose
 
 Drive is the company's one place for documents: uploaded files and documents written
@@ -183,8 +185,8 @@ nothing at once. Every Drive action that reads or changes a document calls
 quoting the document. Given another member's roles, it answers "can Grace open
 this?" for mentions and approvers. Role scopes mirror the same rules as the outer
 fence around generic reads (`document_find`, `get`, `include`, MCP tools, file
-downloads; section 4). The fence is wider only for an expired share the sweep has
-not yet marked, for at most one sweep interval.
+downloads; section 4). The materialised fence can lag an expiry if a worker is late.
+See section 5 before enabling timed shares.
 
 ## 3. Actions
 
@@ -206,7 +208,7 @@ rejection names the rule that failed.
 
 | Action | Who | Checks | Changes |
 | --- | --- | --- | --- |
-| `document.draft` | teammates | The caller may add to the folder (company folder of their class, or their own personal folder); a template must be online, `isTemplate`, and at least viewable | Online document owned by the caller, team access from the folder, sections blank or copied from the template's latest `template` version with given `{{variables}}` filled |
+| `document.draft` | teammates | The caller may add to the folder (company folder of their class, or their own personal folder); a template must be online, `isTemplate`, and at least viewable | Online document owned by the caller, team access from the folder, sections blank or copied from the template's latest eligible `template` version (see below) with given `{{variables}}` filled |
 | `document.upload` | teammates | A completed upload of `file` and its `sha256`; folder as for `draft` (default: the caller's personal folder) | File document, version 1 (`upload`). The same `sha256` already live in that folder answers that document with `created: false` |
 | `document.addFileVersion` | editor | A file document; not trashed; lock `none`; no legal hold | New file revision and version; current file facts |
 | `document.open` | viewer | Not trashed unless manager | Records an open (once per person per 15 minutes) and answers what the page shows: details, level, sections, versions, comments the caller may see |
@@ -228,6 +230,18 @@ rejection names the rule that failed.
 | `document.submit` | `submitter`, teammates | Completed upload and `sha256` | Document in the Inbox folder, `restricted`, no owner, `intakeStatus: received`, `submittedBy` |
 | `document.mySubmissions` | `submitter` | Read-only. Own submissions only | Status and reason, nothing else |
 | `document.fileSubmission` | `drive_admin` | `received` or `needsInfo` | Moves, names, links and sets the owner: `filed`; or `needsInfo` with a reason; or `duplicate` of a named document |
+
+### Template selection
+
+By default use the latest saved template. Where review is required, keep
+a decision per immutable template version with reviewer, timestamp and
+snapshot digest. At creation recheck the caller's access and select the
+highest approved version number under the same lock. Refuse when none is
+eligible. Save source version, digest, variable values and resolved clauses
+with the resulting copy. Show changes by stable clause ID and preview each
+party's result. Missing substitutions, ambiguous edits or unresolved
+conditions block release and submission for signature. A later approval
+never edits existing copies. [Try the selection rules](code/edition.test.ts).
 
 ### Versions
 
@@ -255,6 +269,20 @@ For an envelope with several files, give each signed PDF a distinct name and
 offer the certificate separately where provided. The signer's download uses the
 scoped envelope document described in the e-signature blueprint. Selecting an
 edition in the app still requires the corresponding file-read grant.
+
+### Exports and ZIP archives
+
+Accept one explicit selection per document. For the current editable online
+view, capture a consistent revision after `accessOf` and download checks.
+Render only that view without granting history access. For a saved revision,
+check version access and read its own PDF or file revision. Wait or return a
+pending result if the selected print is unfinished. For signed content use
+the sealed bytes and verify their recorded hash. Never reprint a seal.
+
+Apply the same resolver to every ZIP entry and attachment. Recheck rights
+at delivery, reject a changed selection and keep temporary output private.
+Use safe unique filenames without path components. Exclude internal comments
+and personal notes. Do not put any denied file into the archive.
 
 ### Shares and requests
 
@@ -318,9 +346,10 @@ team folder reads cover `general` company folders, their own personal folders an
 shared folders with everything below them. Sections,
 comments, shares, events and notifications have no generic read for `team` or
 `guest`: actions that apply `accessOf` read them. A guest's file download is a
-normal platform download, checked against the same fence.
+normal platform download for persistent shares. Timed access requires the
+additional checks in section 5.
 
-**`member` reads nothing of Drive.** Outsiders are app members too. No role,
+**No implicit Drive reads.** Grant `team` or `guest` explicitly. Outsiders are app members too. No role,
 `member` included, may hold `*:read`, `*:*`, `document:*` or an unscoped read of a
 Drive entity, except the admin roles' reads scoped to their own class: a wildcard
 covers every entity, and an unscoped grant wins over every scope.
@@ -341,7 +370,23 @@ member and confirms every destructive or irreversible action with them.
 
 `saveVersion` raises `latestVersion`, so `printVersion`'s trigger has a document
 edit to fire on; versions other actions freeze (e-signature's) print in the sweep.
-Drive uses 5 of the ontology's 20 action triggers, 1 of 20 webhooks and 1 cron.
+Check the combined workflow limits in the installed SDK's `docs/ontology.md`.
+
+For timed access, schedule a durable wake-up for each grant or extension.
+Use the share ID and expected expiry as the key. At wake-up lock and reload
+the grant. No-op for a superseded deadline, an inactive share or a future end.
+Otherwise clear `activeGrantee` and revoke or narrow dependent access in the
+same transaction. Also recheck ancestor deadlines on every action. Keep
+`expireDue` as recovery and report overdue work.
+
+A scope path to `activeGrantee` cannot check the clock. A late worker can
+leave a direct read or download open. For a strict cut-off, exclude timed
+grants from generic scopes, including derived grants. Serve them only through
+a route that verifies the entire chain on each request, including search,
+agent tools, file bytes and ZIP delivery. If the installed file service cannot
+enforce this, disable that route or timed access. Never promise an exact
+cut-off from a periodic job alone.
+
 Emails are the workspace's own templates in `defineOntology({ emails })`, sent with
 `User.sendSignInLink`, so one click signs the person in and opens the document.
 
@@ -376,6 +421,14 @@ replication.
   "Mutual NDA" with `{{company.name}}`; a document drafted from it; a PDF generated
   in code and uploaded; a 7-day commenter share with `grace@example.com`; a
   comment and a suggestion. Running it twice changes nothing.
+
+### Optional view counts for published editions
+
+Use a stable event name, route template and opaque analytics keys for
+document, edition and publication. Strip access tokens and query strings
+from the path, URL, referrer, payload and logs before collection. Observe
+consent and retention policy. Two anonymous opens mean two views. They
+cannot establish two unique readers or prove anyone read the document.
 
 ## 7. Screens (app)
 

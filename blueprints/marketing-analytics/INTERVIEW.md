@@ -117,10 +117,18 @@ already said.
 ## 12. Who should see the reports, and should everyone see conversion-level rows?
 
 - **Why**: conversion and session rows carry pseudonymous person IDs.
-- **Answers change**: who holds `marketing` and `analytics_admin`; whether `member` keeps
-  analytics reads.
+- **Answers change**: who holds `marketing` and `analytics_admin`; which roles can read
+  individual rows and who receives aggregate reports only.
 - **Default**: the marketing team holds `marketing`; one owner holds `analytics_admin`;
   other members see nothing of analytics.
+
+## 13. What should count as a paid sale and as net revenue?
+
+Agree on paid channels, time zone, currency, click and order dates, returns,
+discounts, cancellations, tax and delivery. Which source owns the final order
+amount? How far back do reliable customer and order records go? Default to
+paid ROAS for the chosen model. Leave MER and acquisition cohorts off until
+order coverage and the net revenue definition are approved.
 
 ## Decisions that need a person every time
 

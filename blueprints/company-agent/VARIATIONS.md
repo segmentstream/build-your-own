@@ -7,15 +7,27 @@ each changes, and the default this blueprint takes.
 
 | Option | Changes |
 | --- | --- |
-| Telegram (default when the team has no preference) | `segmentstream agent init` sets it up; groups, topics, voice, exact posts from routines, file sending back to the chat. |
-| Slack | A Slack app created from the console; conversations live in threads; approvals and questions are buttons only the asked member can press. |
-| WhatsApp | One person per chat, no groups; replies outside Meta's 24-hour window need approved templates. Good for field staff who live in WhatsApp. |
-| Several | One agent, one instructions file; each channel's connection in `segmentstream.json`. |
+| Telegram | One or several bots, direct messages, groups and topics. Choose which groups the bot joins and who can start a turn. |
+| Slack | Connect a Slack app. Preserve the thread when replying. Verify team notices against the declared destination. |
+| WhatsApp | Each number is a channel. Check the provider and adapter. Standard free-form replies are subject to the 24-hour window. Outside it, verify a permitted template or hand off. |
+| Gmail | Each mailbox is a channel. Choose senders and threads to admit, how to treat lists and forwarded mail, and who reviews recipients and replies. |
+| App or website | Members sign in. Optional guests get only explicitly allowed tools and limits. Web replies stream live. |
+| Several | One workspace agent with a distinct name and connection per channel. Keep each reply, draft and attachment bound to its source. |
+| Personal assistant | A separate OAuth grant for the workspace's MCP server. No messaging channel needed. |
 
-Microsoft Teams and email are not agent channels on the platform today; check
-your `docs/agent.md`. Email can still reach the agent's work: a workflow on a
-mailbox connection or a provider webhook stores each message on a record and
-hands the agent a task, whose drafts a member sends.
+Start with one staff channel. Add another when a different sender, queue or
+audience warrants it. Use [the examples](../../docs/agent-examples.md).
+A workspace-defined adapter needs its own delivery and recovery tests.
+
+## Reply review
+
+- Staff-only questions can receive immediate replies. For customer sales,
+  configure `review.default.mode` as `always` and grant exceptions only to
+  verified staff. Review follows roles in declaration order. Keep customer
+  review first where roles overlap. A sales persona alone does not hold drafts.
+- `whenUnsure` permits some replies without a person. Exclude it where every
+  quote requires approval. Keep irreversible actions separately guarded.
+- For web chat, provide public facts and an explicit handoff to staff.
 
 ## Group routing
 
@@ -29,12 +41,14 @@ hands the agent a task, whose drafts a member sends.
 - **Per chat**: `groups.chats` specializes one chat, such as a stricter
   threshold in the all-hands group.
 
-## Session scope (Telegram)
+## Conversation history
 
-- **One session per chat** (default): a reply to a colleague and a fresh
-  message share history, so the agent follows a conversation it started.
-- **One session per thread**: separate histories per reply thread, for groups
-  that run several conversations at once. Slack always works in threads.
+- Keep the supported session scope from the installed SDK. Telegram groups
+  and forum topics can share context among participants. Slack replies stay
+  in their thread. Never rely on a new persona to clear private material.
+- Optional long work needs a job reference, the authorised project and the
+  input revision. After a lost response check the existing job before retrying.
+  Verify the final saved file and current delivery permission separately.
 
 ## File intake
 
@@ -77,7 +91,7 @@ hands the agent a task, whose drafts a member sends.
 
 - **Post to the purpose's chat** (default).
 - **Direct messages**: each addressee gets their own items
-  (`telegram:private:<member id>`), useful when people do not read the group.
+  through a verified, authorised personal destination, useful when people do not read the group.
 - **Record only**: the routine run is kept and shown in the app; nobody is
   messaged. The fallback where the channel cannot take exact posts.
 - **Fewer messages**: one team summary that only links to each job chat's own
@@ -133,11 +147,10 @@ switch between forms.
 
 ## Observability depth
 
-- **Platform logs** (default): redacted tool calls for 30 days, session figures,
-  router evidence.
-- **Full traces**: an eve OpenTelemetry instrumentation that records inputs and
-  outputs explains every wrong answer, but keeps message contents for longer and
-  in more places. Agree on it with the team first.
+- Start with daily counts by channel and audience. Keep private chat text,
+  customer files and contact details out of reports and fixtures.
+- For a reported fault, limit authorised diagnostics to the relevant run.
+  Agree retention, access and redaction before collecting extra traces.
 
 ## Country and time
 
@@ -145,3 +158,18 @@ Nothing in the agent is country-specific. Routines need the company's time
 zone, working days and public holidays; cron expressions are UTC, so a step
 computes the local business day, and a holiday calendar (a small entity or a
 list in code) skips days off.
+
+## A design studio with long-running work
+
+A designer asks for a preview of a room. Save the job ID, project, input
+revision, licensed materials, destination and acceptance criteria before
+starting. On a lost response look up that job and its artifacts. Resume only
+unfinished steps, never a cancelled run. Render a private preview, then reopen
+the exact saved output and verify its digest, dimensions and revision.
+
+A reviewer accepts that output for one audience. At delivery recheck project,
+role, current revision, file access and target chat or topic. Changes require
+fresh review. Editing a project alone cannot delegate its access. Share only
+the approved result or a checked link. Keep source models and failed previews
+private. Test a lost response, cancellation, a swapped file, a revoked grant
+and a changed group before enabling delivery.

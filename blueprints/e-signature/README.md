@@ -42,6 +42,13 @@ It is built to replace DocuSign, Adobe Acrobat Sign and similar tools.
 - Durable workflows for sending, reminders and sealing, and hosting for the
   signing page people outside your company open.
 
+## Run the code
+
+- Record consent to one frozen PDF using an SDK action and a scoped recipient role. [Source](code/ontology.ts) · [Test](code/ontology.test.ts)
+- Embed a local RFC 3161 timestamp and verify the stored PDF byte ranges. [Source](code/timestamp.ts) · [Test](code/timestamp.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- blueprints/e-signature/code`
+
 ## Build it
 
 ```text

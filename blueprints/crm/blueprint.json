@@ -1,6 +1,6 @@
 {
   "id": "crm",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "title": "CRM",
   "tagline": "Leads from your forms, triage, deal pipelines and customers on your own companies and contacts, shaped to how you sell.",
   "replaces": [
@@ -28,7 +28,9 @@
     "optional": [
       "telegram",
       "hubspot",
-      "gmail"
+      "gmail",
+      "slack",
+      "whatsapp"
     ]
   },
   "components": [
@@ -53,5 +55,12 @@
   },
   "authors": [
     "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "review",
+      "summary": "Prevent a stale quote from leaving after a correction in another channel.",
+      "limits": "Read locked server state and reserve delivery atomically in the actual action."
+    }
   ]
 }

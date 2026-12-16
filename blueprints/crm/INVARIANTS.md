@@ -179,7 +179,7 @@ Live metric totals (13) and chat posts (17) are checked again after deploy.
   before the lead has an owner (`no_owner`), then twice after Ada claims it,
   as a retried step would: one `_sign_in_emails` row for Ada with template
   `lead_for_owner` and `return_to` `/leads/<id>`, and the second call returns
-  `already_emailed`. With Telegram posts, after deploy: a test lead posts once
+  `already_emailed`. With a configured staff group, after deploy: a test lead posts once
   with key `crm:new-lead:<lead id>`, and replaying the run gets a
   `duplicate: true` receipt.
 
@@ -232,3 +232,39 @@ Live metric totals (13) and chat posts (17) are checked again after deploy.
 - **Test:** for every workflow role and API key role, assert its permissions
   include none of `deal:markWon`, `deal:markLost`, `deal:correctClosure`,
   `lead:disqualify`, `routingRule:*`, `company:mergeInto`, `user:*`.
+
+## Optional reviewed sales inbox
+
+Run these tests with invented messages, a simulated delivery connection and
+separate staff and customer accounts when the inbox is enabled.
+
+### 23. One incoming message has one intake owner.
+
+A provider can retry an event. Deliver the same message by push and sync.
+Expect one enquiry and one pending reply. Deliver the same provider id on a
+different mailbox. It remains distinct. A later correction on the first
+thread updates the request. A new request needs a separate decision.
+
+### 24. A channel change does not establish customer identity.
+
+Two contacts can share a display name. Start a second chat using that name
+and a forwarded quote number. It reveals no order, private note or contact.
+A verified link can associate both chats with one deal without copying the
+history. A marketplace notice with no verified buyer goes to staff.
+
+### 25. Approval covers the current offer and exact audience.
+
+A stale quote can promise an unavailable date. Change quantity after the
+draft, first in the original thread and then on another linked channel.
+In both cases approval of the old proposal sends nothing. Repeat after a
+staff reply, a price change, a changed attachment and loss of reviewer access.
+An authorised fresh approval sends the reviewed text and files once through
+the original channel to the reviewed recipients. A retry sends nothing more.
+Simulate an uncertain receipt. Leave it for reconciliation.
+
+### 26. Private feedback cannot change public answers on its own.
+
+An edit may be a one-off exception. Return a draft with an internal note.
+The customer sees neither note nor superseded draft. A proposed rule stays
+inactive until a person checks synthetic cases and approves publication.
+Verify rollback, and check that the follow-up created no marketing consent.

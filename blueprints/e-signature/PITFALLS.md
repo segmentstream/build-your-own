@@ -6,11 +6,11 @@ Mistakes already made building signing on the platform. Each is easy to repeat.
 
 - **Symptom:** a customer who signed an NDA can list your companies, deals and
   documents through the API or an MCP client.
-- **Cause:** outside recipients are app members, and the built-in `member` role
-  holds the starter's `*:read`. Every member gets it.
-- **Instead:** `member` grants only the recipient permissions scoped to
+- **Cause:** an earlier implicit `member` or a shared role grants wildcard
+  reads to invited people.
+- **Instead:** `recipient` grants only the recipient permissions scoped to
   envelopes sent to the caller. Put what employees read in a `team` role that
-  every employee holds. Test it with a principal that holds only `member`.
+  every employee holds. Test it with a principal that holds only `recipient`.
 
 ## 2. Scoped permissions surprise in both directions
 
@@ -22,7 +22,7 @@ Mistakes already made building signing on the platform. Each is easy to repeat.
   The opposite: reads inside a handler run with the action's authority, so a
   handler that never writes the scoped row is never checked.
 - **Instead:** put the recipient's acts on `envelope`, scoped to
-  `id in me.envelopeRecipients.envelope`, so the hand-over can write other
+  `id in me.visibleEnvelopes.envelope`, so the hand-over can write other
   recipients' rows. Start every handler by finding the caller's own recipient
   row (`user = principal.id`) and refusing without it.
 
@@ -33,7 +33,7 @@ Mistakes already made building signing on the platform. Each is easy to repeat.
 - **Cause:** file downloads and `Files.open` check the caller's read permission
   and scope on the entity that holds the file. The signer had no read on it.
 - **Instead:** keep the frozen and sealed PDFs on `envelope_document` and grant
-  `member` its read scoped to envelopes sent to the caller. Test the download
+  `recipient` its read scoped to envelopes sent to the caller. Test the download
   as an outside recipient, not as an admin.
 
 ## 4. Sealing waits for a PDF that only a browser can print
@@ -91,12 +91,11 @@ Mistakes already made building signing on the platform. Each is easy to repeat.
 
 ## 9. The IP address and browser come from the browser
 
-- **Symptom:** the certificate shows the IP address the page claimed, or none.
+- **Symptom:** the internal record shows the IP address the page claimed, or none.
 - **Cause:** the page sent `ip` and `userAgent` as form fields.
-- **Instead:** the app's Server Function reads `x-forwarded-for` (first entry)
-  and `user-agent` from the request headers and passes them to the action. The
-  browser sends neither. The action's input description says so, for anyone
-  reading the API.
+- **Instead:** derive the client address from trusted infrastructure, bind
+  evidence to the verified action and reject caller-supplied substitutes.
+  A browser string is a claim. Keep network evidence out of the shared PDF.
 
 ## 10. A seal that proves nothing
 
@@ -106,7 +105,7 @@ Mistakes already made building signing on the platform. Each is easy to repeat.
   changed length when the real offsets were written, moving every byte after
   it; object streams rewrote offsets; or the `/Contents` placeholder was too
   small for a token that carries the authority's certificate chain.
-- **Instead:** check the status, the message imprint and the nonce before
+- **Instead:** check the trust chain, signature, status, imprint and nonce before
   storing. Write `/ByteRange` with fixed-width numbers and pad in place. Save
   without object streams. Reserve at least 16 KB for `/Contents`. Seal one
   document per action, and limit size and pages at `addDocument`, so `prepare`

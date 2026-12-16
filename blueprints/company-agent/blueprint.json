@@ -1,8 +1,8 @@
 {
   "id": "company-agent",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "title": "Company agent",
-  "tagline": "An AI agent in your team's chats that works on your own records, with the permissions of whoever asks.",
+  "tagline": "One workspace agent for your bots, inboxes and web chats, with roles for each person and human review for sales replies.",
   "replaces": [
     "Microsoft 365 Copilot",
     "ChatGPT Enterprise",
@@ -31,7 +31,8 @@
     "optional": [
       "telegram",
       "slack",
-      "whatsapp"
+      "whatsapp",
+      "gmail"
     ]
   },
   "components": [
@@ -50,5 +51,17 @@
   "screens": [],
   "authors": [
     "segmentstream"
+  ],
+  "code": [
+    {
+      "id": "roles",
+      "summary": "Compare an explicit staff role, an invited visitor and legacy grants in the SDK.",
+      "limits": "Exercise channel pairing, server scopes and revocation in your workspace."
+    },
+    {
+      "id": "delivery",
+      "summary": "Check approval against the saved output and chat destination.",
+      "limits": "Load the current permissions and file digest on the server before delivery."
+    }
   ]
 }

@@ -235,3 +235,16 @@ at M1.
       cookie; with a pending choice it sends no ID and sets no cookie; with consent it
       keeps the ID it received. In the browser code, a decline leaves no `ss_aid`, and an
       Accept stores the ID the page's views already carried (`tracker.anonymousId()`).
+
+28. **Paid return has a paid numerator.** Otherwise organic sales inflate
+    the default result. Test spend 100, paid credit 200, organic credit 100
+    and unassigned orders 50. The overview and the agent both report paid
+    ROAS 2 and MER 3.5. Reject 3 as the paid total. Change the model, split
+    click and order dates, introduce a second currency and remove spend.
+    Compare both consumers to the same query, including filters and units.
+
+29. **Optional store and migration feeds reconcile.** Late adjustments and
+    overlapping imports must not multiply orders. Replay a two-line order,
+    refund one line late and import both sides of the cutover twice. Expect
+    one net order, one allocation total per model and an unchanged cohort.
+    Shorten available history and verify the first-observed label.
