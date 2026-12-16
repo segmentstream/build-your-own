@@ -47,7 +47,11 @@
   "authors": [
     "segmentstream"
   ],
-  "examples": [
-    "examples/bookkeeping/match.test.ts"
+  "code": [
+    {
+      "id": "match",
+      "summary": "Propose one matching open balance across several pages.",
+      "limits": "Load eligible rows, lock and recheck balances, then require approval before posting."
+    }
   ]
 }

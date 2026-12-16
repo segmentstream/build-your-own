@@ -56,8 +56,11 @@
   "authors": [
     "segmentstream"
   ],
-  "examples": [
-    "examples/crm/review.test.ts",
-    "examples/crm/review.ts"
+  "code": [
+    {
+      "id": "review",
+      "summary": "Prevent a stale quote from leaving after a correction in another channel.",
+      "limits": "Read locked server state and reserve delivery atomically in the actual action."
+    }
   ]
 }

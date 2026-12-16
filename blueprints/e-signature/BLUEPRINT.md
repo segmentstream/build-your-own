@@ -545,8 +545,8 @@ recipient or decline only on the signing page with a verified human step.
 ## 10. Sketch
 
 The fragments below omit application-specific helpers, imports and fields.
-For executable, narrower examples use [the ontology](../../examples/e-signature/ontology.ts)
-and [PDF timestamp fixture](../../examples/e-signature/timestamp.ts).
+For executable, narrower examples use [the ontology](code/ontology.ts)
+and [PDF timestamp fixture](code/timestamp.ts).
 
 Invented names. Full APIs: your project's `docs/ontology.md` (actions, scoped
 permissions, workflows, file transfers) and `docs/connections.md`.

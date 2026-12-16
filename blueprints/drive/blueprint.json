@@ -43,8 +43,11 @@
   "authors": [
     "segmentstream"
   ],
-  "examples": [
-    "examples/drive/edition.test.ts",
-    "examples/drive/edition.ts"
+  "code": [
+    {
+      "id": "edition",
+      "summary": "Select an approved template and enforce export and expiry rules.",
+      "limits": "Check the complete access path and verify actual file bytes on delivery."
+    }
   ]
 }

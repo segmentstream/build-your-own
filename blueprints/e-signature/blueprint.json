@@ -49,10 +49,16 @@
   "authors": [
     "segmentstream"
   ],
-  "examples": [
-    "examples/e-signature/ontology.test.ts",
-    "examples/e-signature/ontology.ts",
-    "examples/e-signature/timestamp.test.ts",
-    "examples/e-signature/timestamp.ts"
+  "code": [
+    {
+      "id": "ontology",
+      "summary": "Record consent to one frozen PDF using an SDK action and a scoped recipient role.",
+      "limits": "The fixture omits the signing page, proof issuer, storage and notifications."
+    },
+    {
+      "id": "timestamp",
+      "summary": "Embed a local RFC 3161 timestamp and verify the stored PDF byte ranges.",
+      "limits": "Use only newly generated test PDFs. Real signing needs a supported verifier and trust policy."
+    }
   ]
 }

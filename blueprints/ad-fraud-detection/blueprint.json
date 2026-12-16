@@ -65,7 +65,11 @@
   "authors": [
     "segmentstream"
   ],
-  "examples": [
-    "examples/ad-fraud-detection/evidence.test.ts"
+  "code": [
+    {
+      "id": "evidence",
+      "summary": "Decide when a vendor identity check is usable.",
+      "limits": "Supply the IP range check and list freshness from the pipeline."
+    }
   ]
 }

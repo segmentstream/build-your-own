@@ -1,15 +1,9 @@
 import { expect, test } from "vitest";
-import { role, defineOntology } from "@segmentstream/ontology";
-import { openOntology } from "../../kernel/ontology/test/ontology-harness";
+import { staffRoles, visitorRoles, legacyRoles } from "./roles";
+import { openOntology } from "../../../kernel/ontology/test/ontology-harness";
 
 test("a person invited with sales only holds sales", async () => {
-  const db = await openOntology(defineOntology({
-    entities: [],
-    roles: [
-      role("sales", { description: "Sales", permissions: ["user:read"] }),
-      role("team", { description: "Staff", permissions: ["app_feedback:submit"] }),
-    ],
-  }));
+  const db = await openOntology(staffRoles);
   try {
     const actor = await db.member("ada@example.com", ["sales"]);
     expect(actor.roles).toEqual(["sales"]);
@@ -20,13 +14,7 @@ test("a person invited with sales only holds sales", async () => {
   }
 }, 60_000);
 test("a workspace-defined member role is never granted implicitly", async () => {
-  const example = defineOntology({
-    entities: [],
-    roles: [
-      role("visitor", {description: "External reader", permissions: ["app_feedback:submit"]}),
-      role("member", {description: "Staff only", permissions: ["user:read"]})
-    ],
-  });
+  const example = visitorRoles;
   const db = await openOntology(example);
   try {
     const visitor = await db.member("guest@example.com", ["visitor"]);
@@ -40,11 +28,7 @@ test("a workspace-defined member role is never granted implicitly", async () => 
   }
 }, 60_000);
 test("a project that still declares the built-in member keeps its implicit grants", async () => {
-  const example = defineOntology({
-    entities: [],
-    member: {permissions: ["user:read"]},
-    roles: [role("designer", {description: "Designs campaigns", permissions: ["agent_tool:sandbox"]})],
-  });
+  const example = legacyRoles;
   const db = await openOntology(example);
   try {
     const designer = await db.member("designer@example.com", ["designer"]);

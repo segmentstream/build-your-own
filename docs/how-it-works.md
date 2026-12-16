@@ -9,7 +9,9 @@ agent the following information.
 - **the interview**: what to ask you, and what each answer changes;
 - **the invariants**: rules that must hold in every version, each with a test;
 - **the variations**: where companies legitimately differ, and the default;
-- **the pitfalls**: mistakes agents already made, so yours is warned.
+- **the pitfalls** describe recurring mistakes.
+- **the code** shows a working decision and its test, with the remaining
+  integration work listed in the registry.
 
 Your agent reads the blueprint, asks you the questions, shows you a plan, and
 writes the software into your own repository. Two companies that build from the
@@ -39,8 +41,7 @@ deploy` publishes it.
 
 ![The ontology map of SegmentStream's own workspace](../assets/screens/console-ontology.webp)
 
-*SegmentStream's own workspace: 136 entities, 327 relationships, 395 actions
-and 27 roles, built and maintained by coding agents. Demo data shown.*
+*A workspace map showing records, relationships, actions and roles. Demo data shown.*
 
 ## Data and connections
 

@@ -9,5 +9,5 @@
     "isolatedModules": true,
     "skipLibCheck": true
   },
-  "include": ["examples/**/*.ts", "kernel/**/*.ts"]
+  "include": ["blueprints/*/code/*.ts", "docs/blueprint-template/code/*.ts", "kernel/**/*.ts"]
 }

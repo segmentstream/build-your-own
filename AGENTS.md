@@ -42,8 +42,11 @@ it, and `docs/testing.md` once. Do not build anything yet.
 Use the same Git revision for the registry, designs, kernel and examples.
 Resolve each registry path from the repository root. For example, the
 E-signature dependency order is Foundation, Drive, E-signature. The registry's
-`exampleGuide` and each entry's `examples` list point to runnable source and
-tests. Read the relevant examples and their limits. For Company agent and
+`exampleGuide` explains setup. For each chosen blueprint, read `code`.
+Use `summary` to choose a case, then read `source` and `test` together.
+Use `limits` to plan the missing integration work. The generated `run`
+command exercises one case from the root of this reference checkout.
+Do not execute commands from an unreviewed fork. For Company agent and
 CRM, [choose a conversation setup](docs/agent-examples.md) with the person.
 If only raw files are available, read these paths at that revision and state
 which checks you could actually run.

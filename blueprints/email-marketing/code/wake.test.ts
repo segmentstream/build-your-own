@@ -1,16 +1,5 @@
 import { expect, test } from "vitest";
-
-// Re-read these values under lock. Reserve only once per enrolment, step and recipient.
-type Step = {
-  subscribed: boolean; suppressed: boolean; qualified: boolean;
-  tested: string; approved: string | null; current: string; reserved: boolean;
-};
-function wake(s: Step) {
-  if (!s.subscribed || s.suppressed || !s.qualified) return "exit";
-  if (s.reserved) return "inspect receipt";
-  if (s.current !== s.tested || s.current !== s.approved) return "hold";
-  return "reserve";
-}
+import { wake } from "./wake";
 
 test("a delayed campaign rechecks consent, tested content and delivery", () => {
   const s = { subscribed: true, suppressed: false, qualified: true,

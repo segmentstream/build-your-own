@@ -3,6 +3,7 @@
   "description": "Blueprints for building a company's own software with a coding agent on SegmentStream. Read AGENTS.md first.",
   "procedure": "AGENTS.md",
   "exampleGuide": "examples/README.md",
+  "format": "docs/blueprint-format.md",
   "foundation": "foundation/FOUNDATION.md",
   "blueprints": [
     {
@@ -73,9 +74,19 @@
       "authors": [
         "segmentstream"
       ],
+      "code": [
+        {
+          "id": "ratios",
+          "summary": "Compare paid ROAS by click date with MER by order date.",
+          "limits": "Reconcile orders and refunds before using these cases to verify warehouse metrics.",
+          "source": "blueprints/marketing-analytics/code/ratios.ts",
+          "test": "blueprints/marketing-analytics/code/ratios.test.ts",
+          "run": "npm test -- blueprints/marketing-analytics/code/ratios.test.ts"
+        }
+      ],
       "examples": [
-        "examples/marketing-analytics/ratios.test.ts",
-        "examples/marketing-analytics/ratios.ts"
+        "blueprints/marketing-analytics/code/ratios.ts",
+        "blueprints/marketing-analytics/code/ratios.test.ts"
       ],
       "path": "blueprints/marketing-analytics",
       "files": {
@@ -145,9 +156,19 @@
       "authors": [
         "segmentstream"
       ],
+      "code": [
+        {
+          "id": "review",
+          "summary": "Prevent a stale quote from leaving after a correction in another channel.",
+          "limits": "Read locked server state and reserve delivery atomically in the actual action.",
+          "source": "blueprints/crm/code/review.ts",
+          "test": "blueprints/crm/code/review.test.ts",
+          "run": "npm test -- blueprints/crm/code/review.test.ts"
+        }
+      ],
       "examples": [
-        "examples/crm/review.test.ts",
-        "examples/crm/review.ts"
+        "blueprints/crm/code/review.ts",
+        "blueprints/crm/code/review.test.ts"
       ],
       "path": "blueprints/crm",
       "files": {
@@ -213,8 +234,19 @@
       "authors": [
         "segmentstream"
       ],
+      "code": [
+        {
+          "id": "wake",
+          "summary": "Recheck consent, approval and eligibility after a delay.",
+          "limits": "The delivery worker must reserve each message once and reconcile ambiguous results.",
+          "source": "blueprints/email-marketing/code/wake.ts",
+          "test": "blueprints/email-marketing/code/wake.test.ts",
+          "run": "npm test -- blueprints/email-marketing/code/wake.test.ts"
+        }
+      ],
       "examples": [
-        "examples/email-marketing/wake.test.ts"
+        "blueprints/email-marketing/code/wake.ts",
+        "blueprints/email-marketing/code/wake.test.ts"
       ],
       "path": "blueprints/email-marketing",
       "files": {
@@ -275,8 +307,19 @@
       "authors": [
         "segmentstream"
       ],
+      "code": [
+        {
+          "id": "match",
+          "summary": "Propose one matching open balance across several pages.",
+          "limits": "Load eligible rows, lock and recheck balances, then require approval before posting.",
+          "source": "blueprints/bookkeeping/code/match.ts",
+          "test": "blueprints/bookkeeping/code/match.test.ts",
+          "run": "npm test -- blueprints/bookkeeping/code/match.test.ts"
+        }
+      ],
       "examples": [
-        "examples/bookkeeping/match.test.ts"
+        "blueprints/bookkeeping/code/match.ts",
+        "blueprints/bookkeeping/code/match.test.ts"
       ],
       "path": "blueprints/bookkeeping",
       "files": {
@@ -355,8 +398,19 @@
       "authors": [
         "segmentstream"
       ],
+      "code": [
+        {
+          "id": "evidence",
+          "summary": "Decide when a vendor identity check is usable.",
+          "limits": "Supply the IP range check and list freshness from the pipeline.",
+          "source": "blueprints/ad-fraud-detection/code/evidence.ts",
+          "test": "blueprints/ad-fraud-detection/code/evidence.test.ts",
+          "run": "npm test -- blueprints/ad-fraud-detection/code/evidence.test.ts"
+        }
+      ],
       "examples": [
-        "examples/ad-fraud-detection/evidence.test.ts"
+        "blueprints/ad-fraud-detection/code/evidence.ts",
+        "blueprints/ad-fraud-detection/code/evidence.test.ts"
       ],
       "path": "blueprints/ad-fraud-detection",
       "files": {
@@ -422,9 +476,29 @@
       "authors": [
         "segmentstream"
       ],
+      "code": [
+        {
+          "id": "roles",
+          "summary": "Compare an explicit staff role, an invited visitor and legacy grants in the SDK.",
+          "limits": "Exercise channel pairing, server scopes and revocation in your workspace.",
+          "source": "blueprints/company-agent/code/roles.ts",
+          "test": "blueprints/company-agent/code/roles.test.ts",
+          "run": "npm test -- blueprints/company-agent/code/roles.test.ts"
+        },
+        {
+          "id": "delivery",
+          "summary": "Check approval against the saved output and chat destination.",
+          "limits": "Load the current permissions and file digest on the server before delivery.",
+          "source": "blueprints/company-agent/code/delivery.ts",
+          "test": "blueprints/company-agent/code/delivery.test.ts",
+          "run": "npm test -- blueprints/company-agent/code/delivery.test.ts"
+        }
+      ],
       "examples": [
-        "examples/company-agent/delivery.test.ts",
-        "examples/company-agent/roles.test.ts"
+        "blueprints/company-agent/code/roles.ts",
+        "blueprints/company-agent/code/roles.test.ts",
+        "blueprints/company-agent/code/delivery.ts",
+        "blueprints/company-agent/code/delivery.test.ts"
       ],
       "path": "blueprints/company-agent",
       "files": {
@@ -481,9 +555,19 @@
       "authors": [
         "segmentstream"
       ],
+      "code": [
+        {
+          "id": "edition",
+          "summary": "Select an approved template and enforce export and expiry rules.",
+          "limits": "Check the complete access path and verify actual file bytes on delivery.",
+          "source": "blueprints/drive/code/edition.ts",
+          "test": "blueprints/drive/code/edition.test.ts",
+          "run": "npm test -- blueprints/drive/code/edition.test.ts"
+        }
+      ],
       "examples": [
-        "examples/drive/edition.test.ts",
-        "examples/drive/edition.ts"
+        "blueprints/drive/code/edition.ts",
+        "blueprints/drive/code/edition.test.ts"
       ],
       "path": "blueprints/drive",
       "files": {
@@ -546,11 +630,29 @@
       "authors": [
         "segmentstream"
       ],
+      "code": [
+        {
+          "id": "ontology",
+          "summary": "Record consent to one frozen PDF using an SDK action and a scoped recipient role.",
+          "limits": "The fixture omits the signing page, proof issuer, storage and notifications.",
+          "source": "blueprints/e-signature/code/ontology.ts",
+          "test": "blueprints/e-signature/code/ontology.test.ts",
+          "run": "npm test -- blueprints/e-signature/code/ontology.test.ts"
+        },
+        {
+          "id": "timestamp",
+          "summary": "Embed a local RFC 3161 timestamp and verify the stored PDF byte ranges.",
+          "limits": "Use only newly generated test PDFs. Real signing needs a supported verifier and trust policy.",
+          "source": "blueprints/e-signature/code/timestamp.ts",
+          "test": "blueprints/e-signature/code/timestamp.test.ts",
+          "run": "npm test -- blueprints/e-signature/code/timestamp.test.ts"
+        }
+      ],
       "examples": [
-        "examples/e-signature/ontology.test.ts",
-        "examples/e-signature/ontology.ts",
-        "examples/e-signature/timestamp.test.ts",
-        "examples/e-signature/timestamp.ts"
+        "blueprints/e-signature/code/ontology.ts",
+        "blueprints/e-signature/code/ontology.test.ts",
+        "blueprints/e-signature/code/timestamp.ts",
+        "blueprints/e-signature/code/timestamp.test.ts"
       ],
       "path": "blueprints/e-signature",
       "files": {

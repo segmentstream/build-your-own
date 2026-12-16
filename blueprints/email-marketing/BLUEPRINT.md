@@ -1,6 +1,6 @@
 # Email marketing: design
 
-[Run the local example](../../examples/README.md#more-examples) · [wake.test.ts](../../examples/email-marketing/wake.test.ts)
+[Try the code](README.md#run-the-code) · [Setup and limits](../../examples/README.md#more-examples)
 
 ## 1. Purpose
 

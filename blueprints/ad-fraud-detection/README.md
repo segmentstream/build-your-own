@@ -38,6 +38,12 @@ verification contracts whose rules you cannot inspect.
   own production), with backfills, retries and checks.
 - The optional Google Ads connection, with credentials kept by SegmentStream.
 
+## Run the code
+
+- Decide when a vendor identity check is usable. [Source](code/evidence.ts) · [Test](code/evidence.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- blueprints/ad-fraud-detection/code`
+
 ## Build it
 
 ```text

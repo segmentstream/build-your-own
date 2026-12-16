@@ -8,6 +8,12 @@ One or two sentences: what it is, who it is for, and what it replaces.
 
 - Five to eight outcomes a company gets, not features.
 
+## Run the code
+
+- Release only a reviewed revision. [Source](code/release.ts) · [Test](code/release.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- docs/blueprint-template/code`
+
 ## Build it
 
 ```text

@@ -35,6 +35,12 @@ similar small-business accounting tools.
 - Replication into the warehouse, so management reports and metrics read the
   same ledger.
 
+## Run the code
+
+- Propose one matching open balance across several pages. [Source](code/match.ts) · [Test](code/match.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- blueprints/bookkeeping/code`
+
 ## Build it
 
 ```text

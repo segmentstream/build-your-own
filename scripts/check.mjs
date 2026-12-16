@@ -3,8 +3,9 @@
 // private data patterns. Run `node scripts/check.mjs` to check, and
 // `node scripts/check.mjs --write` to regenerate registry.json and llms.txt.
 
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { codeEntries } from "./blueprint-code.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -31,8 +32,17 @@ const COMPONENTS = ["ontology", "app", "pipeline", "connections", "events", "age
 // ---------- Blueprints ----------
 
 const blueprintsDir = join(root, "blueprints");
-const ids = readdirSync(blueprintsDir).filter((name) => statSync(join(blueprintsDir, name)).isDirectory());
+const ids = readdirSync(blueprintsDir).filter((name) => lstatSync(join(blueprintsDir, name)).isDirectory());
 const blueprints = [];
+
+// Keep the starter under the same contract as the published blueprints.
+const template = "docs/blueprint-template";
+try {
+  const meta = JSON.parse(readFileSync(join(root, template, "blueprint.json"), "utf8"));
+  codeEntries(root, template, meta.code);
+} catch (error) {
+  fail(`${template}: ${error.message}`);
+}
 
 for (const id of ids) {
   const dir = join(blueprintsDir, id);
@@ -77,20 +87,12 @@ for (const id of ids) {
   for (const component of meta.components ?? []) {
     if (!COMPONENTS.includes(component)) fail(`${where}: unknown component "${component}"`);
   }
-  // Examples are independent slices. Only a complete workspace earns reference: true.
-  const folder = join(root, "examples", id);
-  const actual = existsSync(folder)
-    ? readdirSync(folder).filter((file) => file.endsWith(".ts")).map((file) => `examples/${id}/${file}`)
-    : [];
-  const examples = meta.examples ?? [];
-  if (!Array.isArray(examples) || examples.some((file) => typeof file !== "string") ||
-      JSON.stringify([...examples].sort()) !== JSON.stringify(actual.sort())) {
-    fail(`${where}: examples must list the TypeScript files in examples/${id}/ exactly once`);
+  try {
+    const code = codeEntries(root, `blueprints/${id}`, meta.code);
+    blueprints.push({ ...meta, code, examples: code.flatMap(({ source, test }) => [source, test]) });
+  } catch (error) {
+    fail(`${where}: ${error.message}`);
   }
-  if (actual.length && !actual.some((file) => file.endsWith(".test.ts"))) {
-    fail(`${where}: runnable examples need a .test.ts file`);
-  }
-  blueprints.push(meta);
 }
 
 const known = new Set(blueprints.map((meta) => meta.id));
@@ -105,12 +107,6 @@ for (const meta of blueprints) {
   }
 }
 
-for (const id of readdirSync(join(root, "examples"))) {
-  if (statSync(join(root, "examples", id)).isDirectory() && !known.has(id)) {
-    fail(`examples/${id}: unknown blueprint`);
-  }
-}
-
 const rank = (id) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
 blueprints.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
 
@@ -122,6 +118,7 @@ const registry = {
     "Blueprints for building a company's own software with a coding agent on SegmentStream. Read AGENTS.md first.",
   procedure: "AGENTS.md",
   exampleGuide: "examples/README.md",
+  format: "docs/blueprint-format.md",
   foundation: "foundation/FOUNDATION.md",
   blueprints: blueprints.map((meta) => ({
     ...meta,
@@ -134,14 +131,14 @@ const registryText = `${JSON.stringify(registry, null, 2)}\n`;
 const llms = [
   "# SegmentStream Build Your Own",
   "",
-  "> Blueprints for building your company's own software with a coding agent: marketing analytics, CRM, email marketing, bookkeeping, ad fraud detection, a company agent, a document drive and e-signature. Each blueprint is a design, an interview, invariants with tests, variations and pitfalls. An agent builds the company's own version on SegmentStream; nothing is installed or forked.",
+  "> Blueprints for building your company's own software with a coding agent: marketing analytics, CRM, email marketing, bookkeeping, ad fraud detection, a company agent, a document drive and e-signature. Each blueprint is a design, an interview, invariants with tests, variations and pitfalls. Each includes source and tests. Build the company project in its own workspace.",
   "",
   "## Start here",
   "",
   `- [AGENTS.md](${RAW}/AGENTS.md): the build procedure a coding agent follows`,
   `- [What the platform supports](${RAW}/docs/platform.md): public pages, sign-up, website guests, your own domain, the framework, where data lives, work that takes minutes, AI models without API keys and pricing, in short answers`,
   `- [registry.json](${RAW}/registry.json): every blueprint with its metadata`,
-  `- [Runnable examples](${RAW}/examples/README.md): SDK role tests, PDF timestamps and decision rules. Use each registry entry's examples array for source paths.`,
+  `- [Runnable examples](${RAW}/examples/README.md): SDK role tests, PDF timestamps and decision rules. Each registry entry lists source, tests, run commands and limits under code.`,
   `- [Company agent examples](${RAW}/docs/agent-examples.md): bots, permissions, email, WhatsApp and external assistants over MCP`,
   `- [Foundation](${RAW}/foundation/FOUNDATION.md): shared companies, contacts, members and conventions`,
   `- [SDKs](${RAW}/SDKS.md): the public SDKs and where they are documented`,
@@ -156,6 +153,12 @@ const llms = [
         meta.replaces.length ? ` Alternative to ${meta.replaces.join(", ")}.` : ""
       }`,
   ),
+  "",
+  "## Source and tests",
+  "",
+  ...blueprints.flatMap(meta => meta.code.map(example =>
+    `- [${meta.title} / ${example.id}](${RAW}/${example.source}) · [Test](${RAW}/${example.test}) — ${example.summary}`
+  )),
   "",
   "## Optional",
   "",
@@ -186,21 +189,21 @@ const alternatives = [
   "",
 ].join("\n");
 
-for (const [file, text] of [
+const generated = [
   ["registry.json", registryText],
   ["llms.txt", llms],
   ["docs/alternatives.md", alternatives],
-]) {
+];
+for (const [file, text] of generated) {
   const path = join(root, file);
-  if (write) writeFileSync(path, text);
-  else if (!existsSync(path) || readFileSync(path, "utf8") !== text) {
+  if (!write && (!existsSync(path) || readFileSync(path, "utf8") !== text)) {
     fail(`${file} is out of date: run node scripts/check.mjs --write`);
   }
 }
 
 // ---------- Private data and links ----------
 
-const SKIP_DIRS = new Set([".git", "node_modules", "assets"]);
+const SKIP_DIRS = new Set([".git", "node_modules"]);
 const SKIP_FILES = new Set(["LICENSE", "scripts/check.mjs"]);
 const TEXT = /\.(md|json|txt|ya?ml|ts|tsx|js|mjs|py|sql|toml)$/;
 
@@ -210,6 +213,10 @@ const PATTERNS = [
   ["organization ID", /\borg_[0-9A-Za-z]{16,}\b/],
   ["email outside example domains", /[\w.+-]+@(?!example\.(?:com|org|net)\b)[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b/],
   ["internal hostname", /\b[\w-]+\.segmentstream\.app\b/],
+  ["private key", /-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----/],
+  ["credential or access token", /\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{25,}|sk-[A-Za-z0-9_-]{24,}|xox[baprs]-[\w-]{20,}|(?:AKIA|ASIA)[A-Z0-9]{16}|\d{7,}:[\w-]{25,})\b/],
+  ["URL containing credentials", /\b(?:https?|postgres(?:ql)?):\/\/[^/\s:@]+:[^/\s@]+@/i],
+  ["local user path", /(?:^|[\s"'\x60])(?:\/(?:Users|home|workspace)\/|[A-Za-z]:\\Users\\)/],
   ["Cyrillic text", /[Ѐ-ӿ]/],
 ];
 // Names of real people and companies are checked by a private scan before each
@@ -218,7 +225,17 @@ const PATTERNS = [
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) return SKIP_DIRS.has(name) ? [] : walk(path);
+    if (SKIP_DIRS.has(name)) return [];
+    const stat = lstatSync(path);
+    if (stat.isSymbolicLink()) {
+      fail("symbolic links are not allowed in published files");
+      return [];
+    }
+    if (stat.isDirectory()) return walk(path);
+    if (/^(?:\.env(?:\..*)?|\.npmrc|\.netrc|id_(?:rsa|ed25519))$|\.(?:pem|p12|pfx|key|sqlite|sqlite3|db|log|dump|jsonl)$/i.test(name)) {
+      fail("private configuration, key or data file found");
+      return [];
+    }
     return [path];
   });
 
@@ -237,7 +254,7 @@ for (const path of walk(root)) {
       const target = match[1].split("#")[0];
       if (!target || /^(?:https?:|mailto:)/.test(target)) continue;
       const resolved = resolve(dirname(path), target);
-      if (!resolved.startsWith(root)) continue; // links into GitHub UI, such as discussions
+      if (!resolved.startsWith(root + "/")) continue; // links into GitHub UI, such as discussions
       if (!existsSync(resolved)) fail(`${file}: broken link ${match[1]}`);
     }
   }
@@ -247,5 +264,8 @@ if (errors.length) {
   console.error(errors.map((message) => `✗ ${message}`).join("\n"));
   console.error(`\n${errors.length} problem(s).`);
   process.exit(1);
+}
+if (write) {
+  for (const [file, text] of generated) writeFileSync(join(root, file), text);
 }
 console.log(`✓ ${blueprints.length} blueprints, registry.json and llms.txt ${write ? "written" : "up to date"}, no private data patterns.`);

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { PDFDocument } from "pdf-lib";
 import { afterAll, beforeAll, expect, test, vi } from "vitest";
-import { openOntology, type TestOntology } from "../../kernel/ontology/test/ontology-harness";
+import { openOntology, type TestOntology } from "../../../kernel/ontology/test/ontology-harness";
 import { signingExample } from "./ontology";
 
 let db: TestOntology;

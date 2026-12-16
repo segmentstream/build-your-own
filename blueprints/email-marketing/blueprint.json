@@ -52,7 +52,11 @@
   "authors": [
     "segmentstream"
   ],
-  "examples": [
-    "examples/email-marketing/wake.test.ts"
+  "code": [
+    {
+      "id": "wake",
+      "summary": "Recheck consent, approval and eligibility after a delay.",
+      "limits": "The delivery worker must reserve each message once and reconcile ambiguous results."
+    }
   ]
 }

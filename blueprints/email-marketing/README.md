@@ -38,6 +38,12 @@ Mailchimp, Klaviyo and similar tools for newsletters and one-off campaigns.
 - A history of every consent change, with who made it, the record you will want
   when a regulator or an unhappy recipient asks.
 
+## Run the code
+
+- Recheck consent, approval and eligibility after a delay. [Source](code/wake.ts) · [Test](code/wake.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- blueprints/email-marketing/code`
+
 ## Build it
 
 ```text

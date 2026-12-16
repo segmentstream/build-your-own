@@ -1,6 +1,6 @@
 # Ad fraud and bot detection: blueprint
 
-[Run the local example](../../examples/README.md#more-examples) · [evidence.test.ts](../../examples/ad-fraud-detection/evidence.test.ts)
+[Try the code](README.md#run-the-code) · [Setup and limits](../../examples/README.md#more-examples)
 
 ## 1. Purpose
 

@@ -52,8 +52,16 @@
   "authors": [
     "segmentstream"
   ],
-  "examples": [
-    "examples/company-agent/delivery.test.ts",
-    "examples/company-agent/roles.test.ts"
+  "code": [
+    {
+      "id": "roles",
+      "summary": "Compare an explicit staff role, an invited visitor and legacy grants in the SDK.",
+      "limits": "Exercise channel pairing, server scopes and revocation in your workspace."
+    },
+    {
+      "id": "delivery",
+      "summary": "Check approval against the saved output and chat destination.",
+      "limits": "Load the current permissions and file digest on the server before delivery."
+    }
   ]
 }

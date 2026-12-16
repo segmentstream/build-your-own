@@ -1,6 +1,6 @@
 # Marketing analytics
 
-[Run the local example](../../examples/README.md#more-examples) · [ratios.test.ts](../../examples/marketing-analytics/ratios.test.ts)
+[Try the code](README.md#run-the-code) · [Setup and limits](../../examples/README.md#more-examples)
 
 ## 1. Purpose
 
@@ -139,7 +139,7 @@ currency, effective date basis, reporting zone and period in the answer.
 Require one currency per ratio and matching day boundaries on both sides.
 If ad account time zones differ, reconcile before aggregation or split the
 report. Show an unavailable result for zero or missing spend. Distinguish
-missing source data from a verified zero. [Run the example](../../examples/marketing-analytics/ratios.test.ts).
+missing source data from a verified zero. [Run the example](code/ratios.test.ts).
 - `conversionRatePurchaseLastClick` = `purchasesLastClick` ÷ `webSession.sessions`,
   aligned on session date and channel group.
 

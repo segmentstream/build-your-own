@@ -28,5 +28,12 @@
   "screens": [],
   "authors": [
     "your-github-handle"
+  ],
+  "code": [
+    {
+      "id": "release",
+      "summary": "Release only a reviewed revision.",
+      "limits": "The application must load the current revision and caller permissions on the server."
+    }
   ]
 }

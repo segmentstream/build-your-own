@@ -26,7 +26,10 @@ invariant tested, and stops there (AGENTS.md step 8).
 
 ## Check a reference before adapting it
 
-[Run the examples](../examples/README.md) in their own checkout. The SDK
+[Run the examples](../examples/README.md) in their own checkout. In the
+registry, choose a `code` entry by summary and use its `run` command. For
+example, `npm test -- blueprints/e-signature/code/ontology.test.ts` exercises
+one recipient. Read the entry's limits before adapting the test. The SDK
 version in the root lockfile covers the reference tests only. Match the
 generated workspace's SDK for your own build. The harness uses
 `resolvePrincipalByIdentity` to exercise real sign-in rules. This may write

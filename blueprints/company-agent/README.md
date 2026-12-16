@@ -50,6 +50,13 @@ The manager can ask a personal assistant about the sales pipeline over MCP.
   company's software without custom integration.
 - Logs of what the agent did, for review.
 
+## Run the code
+
+- Compare an explicit staff role, an invited visitor and legacy grants in the SDK. [Source](code/roles.ts) · [Test](code/roles.test.ts)
+- Check approval against the saved output and chat destination. [Source](code/delivery.ts) · [Test](code/delivery.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- blueprints/company-agent/code`
+
 ## Build it
 
 ```text

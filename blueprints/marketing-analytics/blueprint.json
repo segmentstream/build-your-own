@@ -66,8 +66,11 @@
   "authors": [
     "segmentstream"
   ],
-  "examples": [
-    "examples/marketing-analytics/ratios.test.ts",
-    "examples/marketing-analytics/ratios.ts"
+  "code": [
+    {
+      "id": "ratios",
+      "summary": "Compare paid ROAS by click date with MER by order date.",
+      "limits": "Reconcile orders and refunds before using these cases to verify warehouse metrics."
+    }
   ]
 }

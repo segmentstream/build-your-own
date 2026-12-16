@@ -1,6 +1,6 @@
 # Drive: design
 
-[Run the local example](../../examples/README.md#more-examples) · [edition.test.ts](../../examples/drive/edition.test.ts)
+[Try the code](README.md#run-the-code) · [Setup and limits](../../examples/README.md#more-examples)
 
 ## 1. Purpose
 
@@ -241,7 +241,7 @@ eligible. Save source version, digest, variable values and resolved clauses
 with the resulting copy. Show changes by stable clause ID and preview each
 party's result. Missing substitutions, ambiguous edits or unresolved
 conditions block release and submission for signature. A later approval
-never edits existing copies. [Try the selection rules](../../examples/drive/edition.test.ts).
+never edits existing copies. [Try the selection rules](code/edition.test.ts).
 
 ### Versions
 

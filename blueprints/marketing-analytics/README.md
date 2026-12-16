@@ -43,6 +43,12 @@ platforms.
 - A metrics layer, so reports, the API and the company agent answer from the
   same definitions.
 
+## Run the code
+
+- Compare paid ROAS by click date with MER by order date. [Source](code/ratios.ts) · [Test](code/ratios.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- blueprints/marketing-analytics/code`
+
 ## Build it
 
 ```text

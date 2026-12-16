@@ -16,8 +16,10 @@ npm run check
 
 Installation fetches the locked public packages. The tests run locally
 without a workspace, cloud credentials or external providers. To run a
-single blueprint after installation use `npm test -- examples/e-signature`
-with the chosen folder. Only use this checkout for reference and testing.
+single blueprint after installation use `npm test -- blueprints/e-signature/code`
+with the chosen folder. Each blueprint has a `code/` directory with source and matching tests.
+The `code` entries in [the registry](../registry.json) give the paths, limits and a
+command for running one case. Use this checkout for reference and testing.
 Build the company project in its own directory.
 
 ## E-signature
@@ -26,12 +28,12 @@ Start with [Foundation](../foundation/FOUNDATION.md), [Drive](../blueprints/driv
 and [E-signature](../blueprints/e-signature/BLUEPRINT.md), in that order.
 Two examples isolate different parts of the design.
 
-1. [The ontology](e-signature/ontology.ts) and [its tests](e-signature/ontology.test.ts)
+1. [The ontology](../blueprints/e-signature/code/ontology.ts) and [its tests](../blueprints/e-signature/code/ontology.test.ts)
    run the real SDK, actions, scoped roles and migrations against local PGlite.
    One sender offers a generated PDF to one recipient. Try changing the PDF,
    typed name, deadline, consent or caller. Read the immutable receipt after a
    retry. This isolates parts of invariants 1, 3, 5, 9 and 17.
-2. [The PDF fixture](e-signature/timestamp.ts) and [its test](e-signature/timestamp.test.ts)
+2. [The PDF fixture](../blueprints/e-signature/code/timestamp.ts) and [its test](../blueprints/e-signature/code/timestamp.test.ts)
    create a fresh PDF and timestamp its byte ranges. OpenSSL generates an
    ephemeral signer, verifies an RFC 3161 reply and checks the embedded token
    against the reconstructed ranges. A second nonce and a modified document
@@ -57,13 +59,13 @@ on the test machine. Neither module is a deployable signing service.
 
 | Blueprint | Runnable example | Main check |
 | --- | --- | --- |
-| Company agent | [Roles](company-agent/roles.test.ts) and [design work](company-agent/delivery.test.ts) | Explicit roles and legacy grants in the SDK, followed by an independent delivery decision for saved work |
-| CRM | [Reviewed reply](crm/review.test.ts) | A correction in another channel invalidates an old quote |
-| Drive | [Edition selection](drive/edition.test.ts) | Approved template, signed bytes, expiry through a chain of grants |
-| Marketing analytics | [Paid ROAS and MER](marketing-analytics/ratios.test.ts) | Paid, organic and unattributed sales with different dates and currencies |
-| Bookkeeping | [Open balances](bookkeeping/match.test.ts) | A second match on the next page prevents an ambiguous allocation |
-| Email marketing | [Scheduled step](email-marketing/wake.test.ts) | Recheck consent and the approved content when a sequence wakes |
-| Ad fraud detection | [Evidence](ad-fraud-detection/evidence.test.ts) | A stale or absent check leaves identity unknown |
+| Company agent | [Roles](../blueprints/company-agent/code/roles.test.ts) and [design work](../blueprints/company-agent/code/delivery.test.ts) | Explicit roles and legacy grants in the SDK, followed by an independent delivery decision for saved work |
+| CRM | [Reviewed reply](../blueprints/crm/code/review.test.ts) | A correction in another channel invalidates an old quote |
+| Drive | [Edition selection](../blueprints/drive/code/edition.test.ts) | Approved template, signed bytes, expiry through a chain of grants |
+| Marketing analytics | [Paid ROAS and MER](../blueprints/marketing-analytics/code/ratios.test.ts) | Paid, organic and unattributed sales with different dates and currencies |
+| Bookkeeping | [Open balances](../blueprints/bookkeeping/code/match.test.ts) | A second match on the next page prevents an ambiguous allocation |
+| Email marketing | [Scheduled step](../blueprints/email-marketing/code/wake.test.ts) | Recheck consent and the approved content when a sequence wakes |
+| Ad fraud detection | [Evidence](../blueprints/ad-fraud-detection/code/evidence.test.ts) | A stale or absent check leaves identity unknown |
 
 The small decision examples are independent test cases. Reimplement the
 guards in server actions or warehouse metrics, with live permission checks,

@@ -1,6 +1,6 @@
 # Bookkeeping: design
 
-[Run the local example](../../examples/README.md#more-examples) · [match.test.ts](../../examples/bookkeeping/match.test.ts)
+[Try the code](README.md#run-the-code) · [Setup and limits](../../examples/README.md#more-examples)
 
 ## 1. Purpose
 

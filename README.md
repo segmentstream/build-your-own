@@ -118,8 +118,10 @@ The full procedure your agent follows is in [AGENTS.md](AGENTS.md).
 
 ## Run an open source example
 
-The [examples](examples/README.md) show how to implement and test difficult
-parts of each blueprint. Try the [E-signature example](examples/README.md#e-signature)
+Every blueprint includes a `code/` folder. Open **Run the code** in the
+blueprint README for the source and its tests. The [example guide](examples/README.md)
+explains what each test covers and how to run it. Coding agents can look up
+source files and test commands in [registry.json](registry.json). Try the [E-signature example](examples/README.md#e-signature)
 to see how a changed PDF, wrong recipient or mismatched timestamp is rejected.
 The local tests use invented data and require no SegmentStream account.
 The [agent guide](docs/agent-examples.md) walks through a sale across several
@@ -129,11 +131,9 @@ into a full project.
 ## Taken from software in production
 
 Every `stable` blueprint is taken from custom software running in production
-on the SegmentStream platform. Our own team runs the company on it, from the CRM
-and campaigns to the books, documents and signatures: one workspace with 136
-entities, 395 actions and 27 roles, built and maintained by coding agents, where
-every change goes through the same rules your version will. That is where the
-designs come from; it is not a guarantee about any version built from them.
+on the SegmentStream platform. The examples use invented records so you
+can test a rule locally. Your application still needs its own checks for
+access, integrations and delivery.
 
 ![The ontology map of SegmentStream's own workspace](assets/screens/console-ontology.webp)
 

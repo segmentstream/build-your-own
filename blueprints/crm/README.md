@@ -38,6 +38,12 @@ similar sales CRMs.
 - Replication of deals into the warehouse, so revenue reports and metrics need
   no export.
 
+## Run the code
+
+- Prevent a stale quote from leaving after a correction in another channel. [Source](code/review.ts) · [Test](code/review.test.ts)
+
+[Local setup](../../examples/README.md) · `npm test -- blueprints/crm/code`
+
 ## Build it
 
 ```text

@@ -7,6 +7,14 @@ project's `BLUEPRINTS.md` (see [AGENTS.md](AGENTS.md#updating-a-build)).
 Each entry names the blueprint and its new version, what changed, and what a
 project built from the previous version should do.
 
+## Blueprint format and discovery
+
+Every blueprint now contains executable source and tests in `code/`.
+Read the generated `code` entries in `registry.json` for descriptions,
+limitations, paths and individual commands. The flat `examples` list also
+remains available. Existing applications need no migration for this format
+change. Authors can copy the [tested template](docs/blueprint-template/).
+
 ## E-signature 3.0.0 and Drive 3.0.0
 
 Migrate recipients to the explicit `recipient` role. Backfill the visibility

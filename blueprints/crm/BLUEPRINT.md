@@ -1,6 +1,6 @@
 # CRM blueprint
 
-[Run the local example](../../examples/README.md#more-examples) · [review.test.ts](../../examples/crm/review.test.ts)
+[Try the code](README.md#run-the-code) · [Setup and limits](../../examples/README.md#more-examples)
 
 ## 1. Purpose
 

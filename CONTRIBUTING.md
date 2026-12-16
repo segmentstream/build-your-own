@@ -55,6 +55,7 @@ coding agent interview you:
 git clone https://github.com/segmentstream/build-your-own
 cd build-your-own
 cp -r docs/blueprint-template blueprints/<id>
+npm ci --ignore-scripts
 ```
 
 ```text
@@ -68,6 +69,13 @@ Run node scripts/check.mjs when you are done.
 Your knowledge is the valuable part; the agent handles the format. Expect a few
 rounds of answering its questions.
 
+Replace the starter release rule with a real decision from the new blueprint.
+Update the `code` entries and README links, including the test command for
+your directory. Follow [the executable code format](docs/blueprint-format.md#executable-code).
+Run `node scripts/check.mjs --write` and `npm run check`. Review every changed
+file locally, including images, before publishing a branch. Keep all private
+names and any private scan lists outside this repository.
+
 ### 3. Meet the bar
 
 A blueprint is merged when it is:
@@ -78,6 +86,8 @@ A blueprint is merged when it is:
 - **Universal.** It serves any company in that business. Choices that differ by
   country, size or customer type are written down as variations with a default,
   not built into the design.
+- **Executable.** Include at least one runnable source and test pair with
+  invented fixtures and an explicit account of its limits.
 - **Guarded.** Every rule that would be a bug if broken is an invariant with a test.
   Money, messages to customers, signatures, deletion and access always need a
   human decision.
